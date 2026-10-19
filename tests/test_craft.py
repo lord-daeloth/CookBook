@@ -57,6 +57,35 @@ class CraftTests(unittest.TestCase):
             assert(not controller:attempt(recipe) and #sent==0)
         ''')
 
+    def test_salmon_sub_reference_order_preserves_item_slots(self):
+        self.run_lua('''
+            local recipe
+            for _,r in ipairs(require('data.cooking').recipes) do
+                if r.outputs[1].name=='Salmon Sub' then recipe=r end
+            end
+            assert(recipe)
+            local inventory={free=1,slots={slot(1,4099,1,'Earth Crystal')}}
+            for i=2,#recipe.ingredients do
+                inventory.slots[i]=slot(i,5000+i,1,recipe.ingredients[i].name)
+            end
+            local p=assert(craft.plan(recipe,inventory))
+            -- Reference: Mustard, Vinegar, Bread, Cabbage, Salmon, Tomato.
+            local indices={2,4,3,5,6,7}
+            assert(p[10]==6 and u16(p,6)==4099)
+            for i,index in ipairs(indices) do
+                assert(u16(p,10+(i-1)*2)==5000+index)
+                assert(p[26+i]==index)
+            end
+            assert(p[5]==craft.checksum(4099,5002,6))
+        ''')
+
+    def test_invalid_recipe_message(self):
+        self.run_lua('''assert(controller:attempt(recipe))
+            controller:result(string.rep(string.char(0),4)..string.char(3)..string.rep(string.char(0),31))
+            assert(controller.message:find('server rejected the recipe',1,true))
+            assert(not controller.pending and #sent==1)
+        ''')
+
     def test_unavailable_crystal_locked_bazaar_and_full_bag(self):
         self.run_lua('''
             bag.slots[1].id=4100;assert(not craft.plan(recipe,bag));bag.slots[1].id=4101

@@ -145,6 +145,9 @@ function M.new(env)
         self.results = self.results + 1
         -- Result codes vary across server implementations; leave success/failure wording to the game.
         self.message = 'Synthesis result received (code ' .. data:byte(5) .. '). Check the game log.'
+        if data:byte(5) == 3 then
+            self.message = 'Synthesis cancelled: server rejected the recipe (code 3). Check ingredients and packet order; this is not a normal synthesis break.'
+        end
     end
     function self:observe_synthesis()
         -- A manual synth or another addon must also prevent a second request from this UI.

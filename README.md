@@ -165,6 +165,14 @@ attempts, not output items: normal yield and HQ results determine output quantit
 
 ## Data and provenance
 
+Version 0.8.2 fixes Salmon Sub's outgoing ingredient order. The reference uses
+`La Theine Cbg.` while the wiki uses `La Theine Cabbage`; the order importer now
+recognizes this explicit alias while still requiring identical item quantities
+and crystal. Salmon Sub sends Crying Mustard, Apple Vinegar, Black Bread,
+La Theine Cabbage, Smoked Salmon and Mithran Tomato, with matching inventory
+indices. Code 3 now displays an invalid-recipe rejection instead of a generic
+result message. This packet correction requires an in-game confirmation.
+
 ### Suggested leveling recipes (0.8.0)
 
 The user-saved [CatsEyeXI Crafting Guide](https://www.bg-wiki.com/ffxi/CatseyeXI_Crafting_Guide)
