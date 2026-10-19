@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.6.0'
+addon.version = '0.7.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
@@ -15,10 +15,11 @@ local gathering = require('gather').new({now=os.time,context=game.craft_context,
 local batch = require('batch').new({now=os.time,context=game.craft_context,
     stored=game.gather_inventory,inventory=game.craft_inventory},crafting,gathering)
 local catalog = require('data.catalog')
+local recipes = require('recipes')
 local config = settings.load(T{
     visible = true, craft = 'Cooking', query = '', by_ingredient = false,
     minimum = '', maximum = '', player_level = false, ahead = '5', have = false,
-    attempts = 1,
+    attempts = 1, source = 'All recipes',
     bags = {['0']=true, ['5']=true, ['6']=true, ['7']=true},
 })
 local inventory, inventory_message, next_scan = nil, nil, 0
@@ -45,8 +46,16 @@ local function draw()
     if imgui.Begin('CookBook', open) then
         imgui.SetNextItemWidth(200)
         if imgui.BeginCombo('Crafting skill', config.craft) then
+            if imgui.Selectable('All crafts', config.craft == 'All crafts') then config.craft = 'All crafts'; save() end
             for _, craft in ipairs(game.crafts) do
                 if imgui.Selectable(craft, config.craft == craft) then config.craft = craft; save() end
+            end
+            imgui.EndCombo()
+        end
+        imgui.SetNextItemWidth(200)
+        if imgui.BeginCombo('Recipe source', config.source or 'All recipes') then
+            for _, source in ipairs({'All recipes', 'Standard', 'CatsEyeXI custom'}) do
+                if imgui.Selectable(source, config.source == source) then config.source = source; save() end
             end
             imgui.EndCombo()
         end
@@ -87,25 +96,31 @@ local function draw()
         if batch.active and imgui.Button('Stop crafting') then batch:cancel() end
         if gathering.active and imgui.Button('Cancel gathering') then gathering:cancel() end
         imgui.Separator()
-        local data=catalog[config.craft]
-        if not data then
-            imgui.TextWrapped('Select a crafting skill to browse its recipes.')
-        else
+        local stored = game.gather_inventory(config.bags)
+        local data = {recipes=recipes.list(catalog, stored)}
+        do
             local results, error = filter.select(data.recipes, config, skill, inventory)
             if error then imgui.TextWrapped(error) end
             imgui.Text(('%d / %d recipes'):format(#results, #data.recipes))
             imgui.TextDisabled('Max = synthesis sets from selected bags, including crystals; not output quantity.')
-            local stored = game.gather_inventory(config.bags)
             if imgui.BeginChild('recipes', {0, -65}, true) then
                 for _, recipe in ipairs(results) do
                     local nq = recipe.outputs[1]
                     local maximum = filter.max_sets(recipe, inventory)
                     -- Keep expansion state stable when the visible quantity changes.
-                    local label = ('Lv. %s | %s x%d | %s max###%s'):format(
-                        recipe.level_label, nq.name, nq.count, maximum == nil and '?' or tostring(maximum), recipe.id)
+                    local level = recipe.skills and recipe.skills[config.craft] or recipe.level_label
+                    local label = ('Lv. %s | %s x%d | %s max%s%s###%s'):format(
+                        tostring(level), nq.name, nq.count, maximum == nil and '?' or tostring(maximum),
+                        recipe.source_kind and ' | Custom' or '',
+                        recipe.variant and (' | Using '..recipe.variant) or '', recipe.id)
                     if imgui.CollapsingHeader(label) then
                         if recipe.warning then imgui.TextWrapped(recipe.warning) end
                         imgui.TextWrapped(recipe.requirements)
+                        if recipe.notes and recipe.notes ~= '' then imgui.TextWrapped(recipe.notes) end
+                        if recipe.variant then imgui.TextWrapped('Ingredient option: '..recipe.variant..'. This batch uses only this option.') end
+                        if recipe.ingredients[2] and recipe.ingredients[2].name == 'Any Coffer Key' then
+                            imgui.TextWrapped('Carry a coffer key in a selected bag to show its craftable variant.')
+                        end
                         for _, output in ipairs(recipe.outputs) do
                             imgui.Text(('%s: %s x%d'):format(output.quality, output.name, output.count))
                         end
@@ -141,7 +156,8 @@ local function draw()
                 if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients.') end
             end
             imgui.EndChild()
-            imgui.TextWrapped('Starter source: ' .. data.source .. ' | CatsEyeXI recipes may differ.')
+            imgui.TextWrapped('Standard: PegasusXI wiki | Custom: BG Wiki CatsEyeXI Systems/Synthesis (saved page).')
+            if config.craft == 'All crafts' then imgui.TextWrapped('All crafts: level filters match any listed skill requirement; row level is the first listed skill.') end
             imgui.TextWrapped('Uncertain levels use their lower bound; unknown levels appear only with both level boxes blank.')
         end
     end

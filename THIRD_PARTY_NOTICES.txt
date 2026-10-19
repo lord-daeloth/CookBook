@@ -1,5 +1,12 @@
 CookBook uses the synthesis checksum formula and exact-match recipe ordering from Craft by Mojo (recipes attributed there to BG-Wiki.com).
 
+CatsEyeXI custom recipe data is adapted from BG Wiki contributors:
+https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis
+Imported from a user-saved HTML page; normalized ingredients, skill requirements,
+quantities and notes are in data/catseye.lua (provenance in data/catseye.json in source).
+Standard recipe data comes from the corresponding PegasusXI craft wiki pages;
+see README.md and data/<craft>.json in the source repository for provenance.
+
 
 Craft v1.1.4
 

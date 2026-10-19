@@ -91,7 +91,7 @@ class CookBookTests(unittest.TestCase):
               Begin=function()windows=windows+1;return true end,End=function()windows=windows-1 end,
               BeginChild=function()children=children+1;return true end,EndChild=function()children=children-1 end,
               CollapsingHeader=function(label)
-                if label:find('Lv.',1,true) then recipes_drawn=recipes_drawn+1;assert(label:find(' | 0 max###',1,true)) end
+                if label:find('Lv.',1,true) then recipes_drawn=recipes_drawn+1;assert(label:find(' | 0 max',1,true));assert(label:find('###',1,true)) end
                 return true end}, {__index=function()return function()return false end end})end
             package.loaded.game={crafts={'Cooking','Alchemy'},bags={{0,'Inventory'}},ready=function()return true end,
               skill=function()return 20 end,inventory=function()return {}end,
@@ -100,6 +100,7 @@ class CookBookTests(unittest.TestCase):
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
             require('CookBook');events.d3d_present();assert(children==0 and windows==0)
             assert(test_config.bags['1']==nil)
+            test_config.source='Standard'
             for craft,data in pairs(require('data.catalog')) do
                 test_config.craft=craft;local before=recipes_drawn;events.d3d_present()
                 assert(recipes_drawn-before==#data.recipes)

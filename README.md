@@ -1,6 +1,7 @@
 # CookBook
 
-An Ashita v4 offline recipe browser with 4,134 provisional recipes across eight crafts.
+An Ashita v4 offline recipe browser with 4,134 provisional standard recipes across
+eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternatives).
 
 | Craft | Recipes |
 | --- | ---: |
@@ -36,6 +37,8 @@ through Ashita's settings library.
 
 - Select a craft and search item names (NQ and HQ), or toggle ingredient search.
   Searches are case-insensitive literal substrings; crystals count as ingredients.
+- Recipe source selects **All recipes**, **Standard**, or **CatsEyeXI custom**.
+  Custom entries carry a **Custom** label; standard versions remain separate.
 - Minimum/maximum levels are inclusive. Blank fields mean no bound (0–150).
   Invalid ranges show an explanation rather than silently changing the values.
 - Player level uses the selected craft's base skill through **5 levels above** by
@@ -156,6 +159,48 @@ still gathers one set. Neither button starts crafting. “Sets” means synthesi
 attempts, not output items: normal yield and HQ results determine output quantity.
 
 ## Data and provenance
+
+### CatsEyeXI custom recipes (0.7.0)
+
+Custom recipes come from the user-saved BG Wiki
+[CatsEyeXI Systems/Synthesis](https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis)
+page. The importer reads Custom Materials, Food, Equipment, Guild NMs and Jug Pet
+tables: 96 source rows, excluding one desynthesis row, produce 95 synthesis recipes.
+Three ingredient alternatives produce 98 runtime entries. Equipment-stat tables
+and furnishings explicitly marked as having unchanged ingredients are not imported.
+Hidden item tooltips are stripped, while visible requirements and acquisition notes
+are preserved. Unlabeled HQ results are marked **HQ (listed)** rather than guessing
+their HQ tier. An omitted output quantity is treated as one.
+
+Multi-skill custom recipes appear under every listed skill. The selected craft's
+requirement controls its displayed level and level filtering. For example,
+Fjoturangon appears at Woodworking 94, Smithing 40 and Goldsmithing 40. **All crafts**
+matches a level range against any listed requirement; its row shows the first
+listed skill's level. Player-level filtering requires a specific craft. Requirements
+are displayed, not checked before synthesis.
+
+Explicit ingredient alternatives appear as separate **Using ...** entries: Arioch
+or Bastet Fang, Strider or Trotter Boots, and Herald's or Crier's Gaiters. Each entry's
+counts, gathering and batch use only that ingredient choice. They do not pool stocks
+across alternatives or switch ingredients during a batch.
+
+Blank Key's **Any Coffer Key** becomes one entry per coffer-key item found in
+Inventory or selected Satchel/Sack/Case bags. Selection uses the client's English
+item names ending in ` Coffer Key`; chest keys are excluded. Each entry consumes
+only its named key. Without a recognized key, the placeholder remains browsable
+but cannot be gathered or crafted. No item IDs are guessed for custom materials:
+the usual client-resource lookup and missing/ambiguous-name checks still apply.
+
+`data/catseye.json` records source URL, saved-file hash, import time, section counts
+and exclusions. Regenerate both JSON and runtime Lua with:
+
+```powershell
+python tools/import_catseye.py --html sources/catseye-synthesis.html
+```
+
+Custom recipes have automated coverage but still need an in-game smoke test.
+
+### Standard recipe sources
 
 The requested sources are the eight BG Wiki craft pages listed below. On
 2026-10-19 BG Wiki direct access was blocked, and Cooking browser access was also

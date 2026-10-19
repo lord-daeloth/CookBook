@@ -43,12 +43,27 @@ function M.range(options, skill)
     return low, high
 end
 function M.select(recipes, options, skill, inventory)
+    if options.player_level and options.craft == 'All crafts' then
+        return {}, 'Choose a specific craft to use your player skill level.'
+    end
     local low, high, error = M.range(options, skill)
     if error then return {}, error end
     local result, query = {}, (options.query or ''):lower()
     for _, recipe in ipairs(recipes) do
-        local unknown = recipe.level < 0 and not options.player_level and options.minimum == '' and options.maximum == ''
-        if recipe.craft == options.craft and (unknown or (recipe.level >= low and recipe.level <= high)) then
+        local level = recipe.skills and recipe.skills[options.craft] or recipe.level
+        local unknown = level < 0 and not options.player_level and options.minimum == '' and options.maximum == ''
+        local level_match = unknown or (level >= low and level <= high)
+        if options.craft == 'All crafts' and recipe.skills then
+            level_match = false
+            for _, required in pairs(recipe.skills) do
+                if required >= low and required <= high then level_match = true end
+            end
+        end
+        local craft_match = options.craft == 'All crafts' or recipe.craft == options.craft
+            or (recipe.skills and recipe.skills[options.craft] ~= nil)
+        local source_match = not options.source or options.source == 'All recipes'
+            or options.source == (recipe.source_kind or 'Standard')
+        if craft_match and source_match and level_match then
             local matches = query == ''
             for _, entry in ipairs(options.by_ingredient and recipe.ingredients or recipe.outputs) do
                 if entry.name:lower():find(query, 1, true) then matches = true end

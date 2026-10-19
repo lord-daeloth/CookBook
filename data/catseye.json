@@ -1,0 +1,4675 @@
+{
+  "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+  "retrieved_at": "2026-10-19T16:10:34.694719+00:00",
+  "source_sha256": "68f66ae0d1595714899d5b6b82d5f3cd566e42881a7998ef33d8cc756380f5db",
+  "section_rows": {
+    "Custom Materials": 16,
+    "Custom Recipes (Food)": 2,
+    "Custom Recipes (Equipment)": 48,
+    "Custom Recipes (Guild NMs)": 29,
+    "Custom Recipes (Jug Pet)": 1
+  },
+  "excluded": [
+    {
+      "section": "Custom Recipes (Equipment)",
+      "reason": "Desynthesis, not synthesis",
+      "output": "NQ: Goblin Powder HQ1: Goblin Powder x2 HQ2: Gem HQ3: Earring"
+    }
+  ],
+  "recipe_count": 98,
+  "recipes": [
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 55
+      },
+      "level": 55,
+      "level_label": "55",
+      "level_max": 55,
+      "outputs": [
+        {
+          "name": "Blank Key",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Blank Key",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Blank Key",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Blank Key",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Any Coffer Key",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 55",
+      "notes": "",
+      "id": "ce-a1233087d280"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Alchemy",
+      "skills": {
+        "Alchemy": 60
+      },
+      "level": 60,
+      "level_label": "60",
+      "level_max": 60,
+      "outputs": [
+        {
+          "name": "Aether Key",
+          "count": 3,
+          "quality": "NQ"
+        },
+        {
+          "name": "Aether Key",
+          "count": 6,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Aether Key",
+          "count": 9,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Aether Key",
+          "count": 12,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Blank Key",
+          "count": 1
+        },
+        {
+          "name": "Aether Dust",
+          "count": 1
+        }
+      ],
+      "requirements": "Alchemy 60",
+      "notes": "* Obtained from Domain Invasion or Ventures",
+      "id": "ce-41ada9eb1006"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Alchemy",
+      "skills": {
+        "Alchemy": 90
+      },
+      "level": 90,
+      "level_label": "90",
+      "level_max": 90,
+      "outputs": [
+        {
+          "name": "Prismatic Key",
+          "count": 3,
+          "quality": "NQ"
+        },
+        {
+          "name": "Prismatic Key",
+          "count": 6,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Prismatic Key",
+          "count": 9,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Prismatic Key",
+          "count": 12,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Blank Key",
+          "count": 1
+        },
+        {
+          "name": "Prismatic Cluster",
+          "count": 1
+        }
+      ],
+      "requirements": "Alchemy 90",
+      "notes": "* Obtained from Synergy Furnace or Garrison Points or EXP Venture Points",
+      "id": "ce-dee02b10f35d"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 105
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Fable Cloth",
+          "count": 1,
+          "quality": "NQ"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Fable Thread",
+          "count": 3
+        }
+      ],
+      "requirements": "Clothcraft 105",
+      "notes": "Upgrade material for Dragonslaying",
+      "id": "ce-2b68513e80ac"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Dragon Powder",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Dragon Bone",
+          "count": 4
+        }
+      ],
+      "requirements": "Bonecraft 94",
+      "notes": "",
+      "id": "ce-efc2a4863f46"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 103
+      },
+      "level": 103,
+      "level_label": "103",
+      "level_max": 103,
+      "outputs": [
+        {
+          "name": "Dragon Powder",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Wyrm Scale",
+          "count": 8
+        }
+      ],
+      "requirements": "Bonecraft 103",
+      "notes": "",
+      "id": "ce-5bad6cf65e6e"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 104
+      },
+      "level": 104,
+      "level_label": "104",
+      "level_max": 104,
+      "outputs": [
+        {
+          "name": "Dragon Powder",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Wyrm Tooth",
+          "count": 8
+        }
+      ],
+      "requirements": "Bonecraft 104",
+      "notes": "",
+      "id": "ce-54019c7eff7a"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Alchemy",
+      "skills": {
+        "Alchemy": 92
+      },
+      "level": 92,
+      "level_label": "92",
+      "level_max": 92,
+      "outputs": [
+        {
+          "name": "Dragon Essence",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dragon Essence",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Dragon Essence",
+          "count": 2,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Dragon Essence",
+          "count": 2,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 1
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 2
+        }
+      ],
+      "requirements": "Alchemy 92",
+      "notes": "Upgrade material Final-Tier Venture Battles",
+      "id": "ce-7971de24b54e"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Elementium Ingot",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 1,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 2,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 2,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Fire Ore",
+          "count": 1
+        },
+        {
+          "name": "Ice Ore",
+          "count": 1
+        },
+        {
+          "name": "Wind Ore",
+          "count": 1
+        },
+        {
+          "name": "Earth Ore",
+          "count": 1
+        },
+        {
+          "name": "Lightning Ore",
+          "count": 1
+        },
+        {
+          "name": "Water Ore",
+          "count": 1
+        },
+        {
+          "name": "Light Ore",
+          "count": 1
+        },
+        {
+          "name": "Dark Ore",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 94",
+      "notes": "",
+      "id": "ce-f90821b1ccda"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 95
+      },
+      "level": 95,
+      "level_label": "95",
+      "level_max": 95,
+      "outputs": [
+        {
+          "name": "Refined Elementium",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Elementium Ingot",
+          "count": 4
+        }
+      ],
+      "requirements": "Goldsmithing 95",
+      "notes": "",
+      "id": "ce-a2bc734e9f89"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Woodworking",
+      "skills": {
+        "Woodworking": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Animated Lumber",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Animated Lumber",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Animated Lumber",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Animated Lumber",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Bloodwood Log",
+          "count": 1
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 1
+        }
+      ],
+      "requirements": "Woodworking 94",
+      "notes": "",
+      "id": "ce-1d908e9cf1ff"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Embersteel Rivet",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Embersteel Rivet",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Embersteel Rivet",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Embersteel Rivet",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Embersteel Ingot",
+          "count": 1
+        }
+      ],
+      "requirements": "Smithing 94",
+      "notes": "",
+      "id": "ce-e5ef010a412f"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Elementium Stud",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Elementium Stud",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Elementium Stud",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Elementium Stud",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 1
+        }
+      ],
+      "requirements": "Smithing 94",
+      "notes": "",
+      "id": "ce-df3d6fe087c7"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Elementium Thread",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 3,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 4,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Fable Thread",
+          "count": 1
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 94",
+      "notes": "",
+      "id": "ce-483b152464f9"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Alchemy",
+      "skills": {
+        "Alchemy": 102
+      },
+      "level": 102,
+      "level_label": "102",
+      "level_max": 102,
+      "outputs": [
+        {
+          "name": "Ochre Dye",
+          "count": 1,
+          "quality": "NQ"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Water Crystal",
+          "count": 1
+        },
+        {
+          "name": "Dragon Powder",
+          "count": 2
+        },
+        {
+          "name": "Fine Ochre",
+          "count": 1
+        }
+      ],
+      "requirements": "Alchemy 102",
+      "notes": "* Drops from T2 Wyrms through the Dragonslaying system",
+      "id": "ce-578f1103574a"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Materials",
+      "craft": "Alchemy",
+      "skills": {
+        "Alchemy": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Goblin Powder",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Goblin Stone",
+          "count": 1
+        }
+      ],
+      "requirements": "Alchemy 94",
+      "notes": "* Obtained from Goblin Daily Quests",
+      "id": "ce-017c017587c6"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Food)",
+      "craft": "Cooking",
+      "skills": {
+        "Cooking": 85
+      },
+      "level": 85,
+      "level_label": "85",
+      "level_max": 85,
+      "outputs": [
+        {
+          "name": "Dragon Fruit Pie",
+          "count": 1,
+          "quality": "NQ"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Pie Dough",
+          "count": 2
+        },
+        {
+          "name": "Bird Egg",
+          "count": 1
+        },
+        {
+          "name": "Honey",
+          "count": 1
+        },
+        {
+          "name": "Dragon Fruit",
+          "count": 4
+        }
+      ],
+      "requirements": "Cooking 85",
+      "notes": "",
+      "id": "ce-05ecc6d43385"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Food)",
+      "craft": "Cooking",
+      "skills": {
+        "Cooking": 85
+      },
+      "level": 85,
+      "level_label": "85",
+      "level_max": 85,
+      "outputs": [
+        {
+          "name": "Rolanberry Cheesecake",
+          "count": 1,
+          "quality": "NQ"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Ice Crystal",
+          "count": 1
+        },
+        {
+          "name": "Yogurt",
+          "count": 4
+        },
+        {
+          "name": "Kitron",
+          "count": 2
+        },
+        {
+          "name": "Wizard Cookie",
+          "count": 1
+        },
+        {
+          "name": "Rolanberry",
+          "count": 1
+        }
+      ],
+      "requirements": "Cooking 85",
+      "notes": "",
+      "id": "ce-3d7584e7d586"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 100
+      },
+      "level": 100,
+      "level_label": "100",
+      "level_max": 100,
+      "outputs": [
+        {
+          "name": "Swith Cape",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Swith Cape +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Sparkstrand",
+          "count": 1
+        },
+        {
+          "name": "Wyrdweave",
+          "count": 2
+        }
+      ],
+      "requirements": "Clothcraft 100",
+      "notes": "",
+      "id": "ce-837545824f5c"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 100
+      },
+      "level": 100,
+      "level_label": "100",
+      "level_max": 100,
+      "outputs": [
+        {
+          "name": "Urja Trousers",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Sthira Trousers",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Buffalo Leather",
+          "count": 2
+        },
+        {
+          "name": "Squamous Hide",
+          "count": 2
+        }
+      ],
+      "requirements": "Leathercraft 100",
+      "notes": "",
+      "id": "ce-d6331c700b75"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 105
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Visionary Obi",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Visionary Obi +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Arachne Obi",
+          "count": 1
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 3
+        },
+        {
+          "name": "Sparkstrand",
+          "count": 4
+        }
+      ],
+      "requirements": "Clothcraft 105",
+      "notes": "",
+      "id": "ce-42b5f9583b67"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 105
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Companion Belt",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Companion Belt +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Life Belt",
+          "count": 1
+        },
+        {
+          "name": "Embersteel Rivet",
+          "count": 3
+        },
+        {
+          "name": "Ph. Gold Ingot",
+          "count": 4
+        }
+      ],
+      "requirements": "Goldsmithing 105",
+      "notes": "",
+      "id": "ce-b1b131c8cb3d"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 87,
+        "Goldsmithing": 33
+      },
+      "level": 87,
+      "level_label": "87",
+      "level_max": 87,
+      "outputs": [
+        {
+          "name": "Anima Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Anima Earring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Dark Crystal",
+          "count": 1
+        },
+        {
+          "name": "Tiger Eye",
+          "count": 1
+        },
+        {
+          "name": "Yel. Brass Chain",
+          "count": 1
+        },
+        {
+          "name": "Photoanima",
+          "count": 1
+        },
+        {
+          "name": "Arioch Fang",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 87 Goldsmithing 33",
+      "notes": "",
+      "variant": "Arioch Fang",
+      "id": "ce-4cefeb5b13c0"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 87,
+        "Goldsmithing": 33
+      },
+      "level": 87,
+      "level_label": "87",
+      "level_max": 87,
+      "outputs": [
+        {
+          "name": "Anima Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Anima Earring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Dark Crystal",
+          "count": 1
+        },
+        {
+          "name": "Tiger Eye",
+          "count": 1
+        },
+        {
+          "name": "Yel. Brass Chain",
+          "count": 1
+        },
+        {
+          "name": "Photoanima",
+          "count": 1
+        },
+        {
+          "name": "Bastet Fang",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 87 Goldsmithing 33",
+      "notes": "",
+      "variant": "Bastet Fang",
+      "id": "ce-2923fa95b423"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Alchemy",
+      "skills": {
+        "Alchemy": 85
+      },
+      "level": 85,
+      "level_label": "85",
+      "level_max": 85,
+      "outputs": [
+        {
+          "name": "Elementium Torque",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Elementium Trq. +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Torque +1",
+          "count": 1
+        },
+        {
+          "name": "Refined Elementium",
+          "count": 1
+        }
+      ],
+      "requirements": "Alchemy 85",
+      "notes": "",
+      "id": "ce-8b35a46c99c0"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 100
+      },
+      "level": 100,
+      "level_label": "100",
+      "level_max": 100,
+      "outputs": [
+        {
+          "name": "Evader Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Evader Earring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "P. Brass Ingot",
+          "count": 2
+        }
+      ],
+      "requirements": "Goldsmithing 100",
+      "notes": "",
+      "id": "ce-9a6d0b7ae686"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Alchemy",
+      "skills": {
+        "Alchemy": 99
+      },
+      "level": 99,
+      "level_label": "99",
+      "level_max": 99,
+      "outputs": [
+        {
+          "name": "Saida Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Eshmun's Ring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Holy Water",
+          "count": 2
+        },
+        {
+          "name": "Hallowed Water",
+          "count": 1
+        },
+        {
+          "name": "Orichalcum Ring",
+          "count": 1
+        }
+      ],
+      "requirements": "Alchemy 99",
+      "notes": "",
+      "id": "ce-9cc90bbf9ca6"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 70
+      },
+      "level": 70,
+      "level_label": "70",
+      "level_max": 70,
+      "outputs": [
+        {
+          "name": "Corsair Bulletx33",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Corsair Bulletx66",
+          "count": 1,
+          "quality": "HQ1"
+        },
+        {
+          "name": "Corsair Bulletx99",
+          "count": 1,
+          "quality": "HQ2"
+        },
+        {
+          "name": "Corsair Bulletx99",
+          "count": 1,
+          "quality": "HQ3"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Darksteel Ingot",
+          "count": 1
+        },
+        {
+          "name": "Firesand",
+          "count": 1
+        }
+      ],
+      "requirements": "Smithing 70",
+      "notes": "",
+      "id": "ce-729b83add5cd"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Woodworking",
+      "skills": {
+        "Woodworking": 94,
+        "Smithing": 40,
+        "Goldsmithing": 40
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Fjoturangon",
+          "count": 6,
+          "quality": "NQ"
+        },
+        {
+          "name": "Fjoturangon",
+          "count": 8,
+          "quality": "HQ (listed)"
+        },
+        {
+          "name": "Fjoturangon",
+          "count": 10,
+          "quality": "HQ (listed)"
+        },
+        {
+          "name": "Fjoturangon",
+          "count": 12,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Stl. Wal. Lumber",
+          "count": 1
+        },
+        {
+          "name": "Molybden. Ingot",
+          "count": 1
+        },
+        {
+          "name": "Orpiment",
+          "count": 1
+        },
+        {
+          "name": "Karakul Thread",
+          "count": 1
+        },
+        {
+          "name": "Mistmelt",
+          "count": 1
+        }
+      ],
+      "requirements": "Woodworking 94 Smithing 40 Goldsmithing 40",
+      "notes": "",
+      "id": "ce-8b3767950db4"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Areion Boots",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Areion Boots +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Strider Boots",
+          "count": 1
+        },
+        {
+          "name": "Serica Cloth",
+          "count": 1
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 3
+        }
+      ],
+      "requirements": "Clothcraft 106",
+      "notes": "* Trotter Boots can also be used ** Drops from Brjota (Dragonslaying)",
+      "variant": "Strider Boots",
+      "id": "ce-dc100ede2b60"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Areion Boots",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Areion Boots +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Trotter Boots",
+          "count": 1
+        },
+        {
+          "name": "Serica Cloth",
+          "count": 1
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 3
+        }
+      ],
+      "requirements": "Clothcraft 106",
+      "notes": "* Trotter Boots can also be used ** Drops from Brjota (Dragonslaying)",
+      "variant": "Trotter Boots",
+      "id": "ce-157c8cdd9c8e"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 108
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Harbinger's Gaiters",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Harbinger's Gaiters +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Herald's Gaiters",
+          "count": 1
+        },
+        {
+          "name": "Embersteel Rivet",
+          "count": 2
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 2
+        },
+        {
+          "name": "Ochre Dye",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 108",
+      "notes": "* Crier's Gaiters can also be used",
+      "variant": "Herald's Gaiters",
+      "id": "ce-c0707b27610d"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 108
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Harbinger's Gaiters",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Harbinger's Gaiters +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Crier's Gaiters",
+          "count": 1
+        },
+        {
+          "name": "Embersteel Rivet",
+          "count": 2
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 2
+        },
+        {
+          "name": "Ochre Dye",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 108",
+      "notes": "* Crier's Gaiters can also be used",
+      "variant": "Crier's Gaiters",
+      "id": "ce-a8b8ff69d789"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 108,
+        "Alchemy": 60
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Flame Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Vulcan's Earring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Carnelian",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2
+        },
+        {
+          "name": "Triumph Earring",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 108 Alchemy 60",
+      "notes": "",
+      "id": "ce-50c18668328b"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 108,
+        "Alchemy": 60
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Thunder Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Jupiter's Earring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Fulmenite",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2
+        },
+        {
+          "name": "Adroit Earring",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 108 Alchemy 60",
+      "notes": "",
+      "id": "ce-368f373587c8"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 108,
+        "Alchemy": 60
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Soil Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Terra's Earring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Heliodor",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2
+        },
+        {
+          "name": "Robust Earring",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 108 Alchemy 60",
+      "notes": "",
+      "id": "ce-c2fd128ca554"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 108,
+        "Alchemy": 60
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Breeze Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Auster's Earring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Aventurine",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2
+        },
+        {
+          "name": "Nimble Earring",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 108 Alchemy 60",
+      "notes": "",
+      "id": "ce-b5fc2a1dccfc"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 108,
+        "Alchemy": 60
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Snow Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Aquilo's Earring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Clarite",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2
+        },
+        {
+          "name": "Omn. Earring",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 108 Alchemy 60",
+      "notes": "",
+      "id": "ce-3f6dfd22c05a"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 108,
+        "Alchemy": 60
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Aqua Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Neptune's Earring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Larimar",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2
+        },
+        {
+          "name": "Cmn. Earring",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 108 Alchemy 60",
+      "notes": "",
+      "id": "ce-ff00e432f3fb"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 108,
+        "Alchemy": 60
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Light Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Apollo's Earring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Selenite",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2
+        },
+        {
+          "name": "Heavens Earring",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 108 Alchemy 60",
+      "notes": "",
+      "id": "ce-3d384256b738"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 108,
+        "Alchemy": 60
+      },
+      "level": 108,
+      "level_label": "108",
+      "level_max": 108,
+      "outputs": [
+        {
+          "name": "Darkness Earring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Pluto's Earring",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Tenebrite",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 2
+        },
+        {
+          "name": "Hades Earring",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 108 Alchemy 60",
+      "notes": "",
+      "id": "ce-c0d3b905e0b8"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 114,
+        "Clothcraft": 60
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Voluspa Mantle",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Voluspa Mantle +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Ice Crystal",
+          "count": 1
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 1
+        },
+        {
+          "name": "Cehuetzi Pelt",
+          "count": 1
+        },
+        {
+          "name": "Prism Cape",
+          "count": 1
+        }
+      ],
+      "requirements": "Leathercraft 114 Clothcraft 60",
+      "notes": "* Obtained: Domain Coffer +1",
+      "id": "ce-bc3e06cad862"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 105,
+        "Alchemy": 60
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Norn's Grip",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Norn's Grip +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Cerberus Hide",
+          "count": 1
+        },
+        {
+          "name": "Cehuetzi Pelt",
+          "count": 1
+        },
+        {
+          "name": "Bugard Strap +1",
+          "count": 1
+        }
+      ],
+      "requirements": "Leathercraft 105 Alchemy 60",
+      "notes": "* Obtained: Domain Coffer +1",
+      "id": "ce-8da2ef3b65ce"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 110
+      },
+      "level": 110,
+      "level_label": "110",
+      "level_max": 110,
+      "outputs": [
+        {
+          "name": "Ydalir Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Ydalir Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Khimaira Horn",
+          "count": 1
+        },
+        {
+          "name": "Cehuetzi Claw",
+          "count": 1
+        },
+        {
+          "name": "Behemoth Ring +1",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 110",
+      "notes": "* Obtained: Domain Coffer, Kumhau and Domain Shards",
+      "id": "ce-c6ff375818e3"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 114,
+        "Bonecraft": 60
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Yetshila",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Yetshila +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Animal Glue",
+          "count": 1
+        },
+        {
+          "name": "Waktza Rostrum",
+          "count": 1
+        },
+        {
+          "name": "Waktza Crest",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 114 Bonecraft 60",
+      "notes": "* Obtained: Domain Coffer, Hurkan and Domain Shards ** Obtained: Domain Coffer +1",
+      "id": "ce-53f722ac2374"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 105,
+        "Goldsmithing": 60
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Titan's Grip",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Titan's Grip +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Khimaira Tail",
+          "count": 1
+        },
+        {
+          "name": "Yggdreant Root",
+          "count": 1
+        },
+        {
+          "name": "Platinum Grip +1",
+          "count": 1
+        }
+      ],
+      "requirements": "Leathercraft 105 Goldsmithing 60",
+      "notes": "* Obtained: Domain Coffer +1",
+      "id": "ce-d30e24d1495e"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Woodworking",
+      "skills": {
+        "Woodworking": 105,
+        "Alchemy": 60
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Valar Bow",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Valar Bow +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Khimaira Mane",
+          "count": 1
+        },
+        {
+          "name": "Yggdreant Bole",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        },
+        {
+          "name": "Eurytos' Bow",
+          "count": 1
+        }
+      ],
+      "requirements": "Woodworking 105 Alchemy 60",
+      "notes": "* Obtained: Domain Coffer, Yumcax and Domain Shards",
+      "id": "ce-fb7021bec428"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 109
+      },
+      "level": 109,
+      "level_label": "109",
+      "level_max": 109,
+      "outputs": [
+        {
+          "name": "Hjaldr Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Hjaldr Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Matamata Shell",
+          "count": 1
+        },
+        {
+          "name": "Gabbrath Horn",
+          "count": 1
+        },
+        {
+          "name": "Merman's Ring",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 109",
+      "notes": "* Obtained: Domain Coffer, Achuka and Domain Shards",
+      "id": "ce-14b07e914707"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 111
+      },
+      "level": 111,
+      "level_label": "111",
+      "level_max": 111,
+      "outputs": [
+        {
+          "name": "Longbeard's Grip",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Longbeard's Grip +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Raaz Leather",
+          "count": 1
+        },
+        {
+          "name": "Rockfin Fin",
+          "count": 1
+        },
+        {
+          "name": "Raptor Strap +1",
+          "count": 1
+        }
+      ],
+      "requirements": "Leathercraft 111",
+      "notes": "* Obtained: Domain Coffer +1",
+      "id": "ce-b5bd1a50f24f"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Woodworking",
+      "skills": {
+        "Woodworking": 110,
+        "Goldsmithing": 60
+      },
+      "level": 110,
+      "level_label": "110",
+      "level_max": 110,
+      "outputs": [
+        {
+          "name": "Conjurer's Crook",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Conjurer's Crook +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Tanzanite Jewel",
+          "count": 1
+        },
+        {
+          "name": "Urunday Lumber",
+          "count": 2
+        },
+        {
+          "name": "Rockfin Tooth",
+          "count": 1
+        },
+        {
+          "name": "Iridal Staff",
+          "count": 1
+        }
+      ],
+      "requirements": "Woodworking 110 Goldsmithing 60",
+      "notes": "* Obtained: Domain Coffer +1 ** Obtained: Synergy Furnace",
+      "id": "ce-7fad686d7c76"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 93,
+        "Clothcraft": 32
+      },
+      "level": 93,
+      "level_label": "93",
+      "level_max": 93,
+      "outputs": [
+        {
+          "name": "Reflexive Grip",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Reflexive Grip +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Raaz Leather",
+          "count": 1
+        },
+        {
+          "name": "Bztavian Wing",
+          "count": 1
+        },
+        {
+          "name": "Omni Grip",
+          "count": 1
+        }
+      ],
+      "requirements": "Leathercraft 93 Clothcraft 32",
+      "notes": "* Obtained: Domain Coffer +1 ** Obtained: Synergy Furnace",
+      "id": "ce-5284e8c76b58"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 113,
+        "Alchemy": 60
+      },
+      "level": 113,
+      "level_label": "113",
+      "level_max": 113,
+      "outputs": [
+        {
+          "name": "Starfall",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Starfall +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Urunday Lumber",
+          "count": 1
+        },
+        {
+          "name": "Bztavian Stinger",
+          "count": 1
+        },
+        {
+          "name": "Darksteel Maul +1",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 113 Alchemy 60",
+      "notes": "* Obtained: Domain Coffer, Achuka and Domain Shards",
+      "id": "ce-ab6f80d6b1a8"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 93,
+        "Clothcraft": 44,
+        "Alchemy": 44
+      },
+      "level": 93,
+      "level_label": "93",
+      "level_max": 93,
+      "outputs": [
+        {
+          "name": "Stormlord Shawl",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Stormlord Shawl +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 1
+        },
+        {
+          "name": "Amphisbaena Hide",
+          "count": 1
+        },
+        {
+          "name": "Amemet Mantle +1",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Leathercraft 93 Clothcraft 44 Alchemy 44",
+      "notes": "",
+      "id": "ce-a1d1aac5e160"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 93,
+        "Alchemy": 44
+      },
+      "level": 93,
+      "level_label": "93",
+      "level_max": 93,
+      "outputs": [
+        {
+          "name": "Chunin Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Chunin Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Battosai Fang",
+          "count": 1
+        },
+        {
+          "name": "Wivre Ring +1",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 93 Alchemy 44",
+      "notes": "",
+      "id": "ce-9d3d161a9597"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 93,
+        "Smithing": 44,
+        "Alchemy": 44
+      },
+      "level": 93,
+      "level_label": "93",
+      "level_max": 93,
+      "outputs": [
+        {
+          "name": "Askalaphos",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Askalaphos +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "name": "Tortuga Shell",
+          "count": 1
+        },
+        {
+          "name": "Acheron Shield +1",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 93 Smithing 44 Alchemy 44",
+      "notes": "",
+      "id": "ce-b9807a4ba2d2"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 95
+      },
+      "level": 95,
+      "level_label": "95",
+      "level_max": 95,
+      "outputs": [
+        {
+          "name": "Dux Visor",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dux Visor +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Runic Scales",
+          "count": 1
+        },
+        {
+          "name": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "name": "Matamata Shell",
+          "count": 1
+        },
+        {
+          "name": "Elementium Stud",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 95",
+      "notes": "",
+      "id": "ce-6b39c63213f6"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 100
+      },
+      "level": 100,
+      "level_label": "100",
+      "level_max": 100,
+      "outputs": [
+        {
+          "name": "Dux Scale Mail",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dux Scale Mail +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Runic Scales",
+          "count": 2
+        },
+        {
+          "name": "Titanium Ingot",
+          "count": 2
+        },
+        {
+          "name": "Matamata Shell",
+          "count": 2
+        },
+        {
+          "name": "Elementium Stud",
+          "count": 1
+        },
+        {
+          "name": "Squamous Hide",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 100",
+      "notes": "",
+      "id": "ce-202e51c03916"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 96
+      },
+      "level": 96,
+      "level_label": "96",
+      "level_max": 96,
+      "outputs": [
+        {
+          "name": "Dux Finger Gauntlets",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dux Finger Gauntlets +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Runic Scales",
+          "count": 1
+        },
+        {
+          "name": "Titanium Ingotx2",
+          "count": 1
+        },
+        {
+          "name": "Matamata Shell",
+          "count": 2
+        },
+        {
+          "name": "Elementium Stud",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 96",
+      "notes": "",
+      "id": "ce-10d61dd1b2e3"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 97
+      },
+      "level": 97,
+      "level_label": "97",
+      "level_max": 97,
+      "outputs": [
+        {
+          "name": "Dux Cuisses",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dux Cuisses +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Runic Scales",
+          "count": 2
+        },
+        {
+          "name": "Titanium Ingot",
+          "count": 2
+        },
+        {
+          "name": "Matamata Shell",
+          "count": 1
+        },
+        {
+          "name": "Elementium Stud",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 97",
+      "notes": "",
+      "id": "ce-02caf950e071"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Dux Greaves",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Dux Greaves +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Runic Scales",
+          "count": 1
+        },
+        {
+          "name": "Titanium Ingot",
+          "count": 2
+        },
+        {
+          "name": "Matamata Shell",
+          "count": 1
+        },
+        {
+          "name": "Elementium Stud",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 94",
+      "notes": "",
+      "id": "ce-8d83719d5cba"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 95
+      },
+      "level": 95,
+      "level_label": "95",
+      "level_max": 95,
+      "outputs": [
+        {
+          "name": "Tempest Bonnet",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Tempest Bonnet +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Geoweave",
+          "count": 1
+        },
+        {
+          "name": "Fable Cloth",
+          "count": 1
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 1
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 95",
+      "notes": "",
+      "id": "ce-222418da798e"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 95
+      },
+      "level": 95,
+      "level_label": "95",
+      "level_max": 95,
+      "outputs": [
+        {
+          "name": "Tempest Jacket",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Tempest Jacket +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Geoweave",
+          "count": 2
+        },
+        {
+          "name": "Fable Cloth",
+          "count": 2
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 2
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 1
+        },
+        {
+          "name": "Gold Thread",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 95",
+      "notes": "",
+      "id": "ce-34d218d62bd1"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 96
+      },
+      "level": 96,
+      "level_label": "96",
+      "level_max": 96,
+      "outputs": [
+        {
+          "name": "Tempest Wrists",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Tempest Wrists +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Geoweave",
+          "count": 1
+        },
+        {
+          "name": "Fable Cloth",
+          "count": 2
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 2
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 96",
+      "notes": "",
+      "id": "ce-bbd01976bb34"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 97
+      },
+      "level": 97,
+      "level_label": "97",
+      "level_max": 97,
+      "outputs": [
+        {
+          "name": "Tempest Kecks",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Tempest Kecks +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Geoweave",
+          "count": 2
+        },
+        {
+          "name": "Fable Cloth",
+          "count": 2
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 1
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 97",
+      "notes": "",
+      "id": "ce-be1e2e328af8"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 94
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Tempest Gamashes",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Tempest Gamashes +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Geoweave",
+          "count": 1
+        },
+        {
+          "name": "Fable Cloth",
+          "count": 2
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 1
+        },
+        {
+          "name": "Elementium Thread",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 94",
+      "notes": "",
+      "id": "ce-ac3c4930d803"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 105,
+        "Woodworking": 50
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Blurred Crossbow",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Blurred Cross. +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Adaman Ingot",
+          "count": 1
+        },
+        {
+          "name": "Wolfram Steel",
+          "count": 1
+        },
+        {
+          "name": "Kapor Lumber",
+          "count": 2
+        },
+        {
+          "name": "Spectral Ore",
+          "count": 2
+        },
+        {
+          "name": "Rpt. Crossbow",
+          "count": 1
+        }
+      ],
+      "requirements": "Smithing 105 Woodworking 50",
+      "notes": "* Obtained: Fomor Kings",
+      "id": "ce-96f57375352b"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 105,
+        "Bonecraft": 50
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Blurred Claws",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Blurred Claws +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Adaman Ingot",
+          "count": 1
+        },
+        {
+          "name": "Wolfram Steel",
+          "count": 1
+        },
+        {
+          "name": "Mammoth Tusk",
+          "count": 2
+        },
+        {
+          "name": "Spectral Ore",
+          "count": 2
+        },
+        {
+          "name": "Dragon Claws",
+          "count": 1
+        }
+      ],
+      "requirements": "Smithing 105 Bonecraft 50",
+      "notes": "* Obtained: Fomor Kings",
+      "id": "ce-e41b3208a1a9"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Equipment)",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 105,
+        "Goldsmithing": 50
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Blurred Rod",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Blurred Rod +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Adaman Ingot",
+          "count": 1
+        },
+        {
+          "name": "Wolfram Steel",
+          "count": 1
+        },
+        {
+          "name": "Thokcha Ingot",
+          "count": 2
+        },
+        {
+          "name": "Spectral Ore",
+          "count": 2
+        },
+        {
+          "name": "Scepter",
+          "count": 1
+        }
+      ],
+      "requirements": "Smithing 105 Goldsmithing 50",
+      "notes": "* Obtained: Fomor Kings",
+      "id": "ce-8982cea4f5fc"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Woodworking",
+      "skills": {
+        "Woodworking": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Exalted Bow",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Exalted Bow +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 1
+        },
+        {
+          "name": "Akaso Cloth",
+          "count": 1
+        },
+        {
+          "name": "Exalted Lumber",
+          "count": 2
+        }
+      ],
+      "requirements": "Woodworking 106",
+      "notes": "",
+      "id": "ce-c2ae89d2a0d7"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Woodworking",
+      "skills": {
+        "Woodworking": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Exalted C.bow",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Exalted C.bow +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 1
+        },
+        {
+          "name": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "name": "Exalted Lumber",
+          "count": 1
+        }
+      ],
+      "requirements": "Woodworking 106",
+      "notes": "",
+      "id": "ce-57f9a4bcdecb"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Woodworking",
+      "skills": {
+        "Woodworking": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Exalted Spear",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Exalted Spear +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Akaso Thread",
+          "count": 1
+        },
+        {
+          "name": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "name": "Exalted Lumber",
+          "count": 1
+        }
+      ],
+      "requirements": "Woodworking 106",
+      "notes": "",
+      "id": "ce-cb8120eabcc1"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Woodworking",
+      "skills": {
+        "Woodworking": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Exalted Staff",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Exalted Staff +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Exalted Lumber",
+          "count": 2
+        }
+      ],
+      "requirements": "Woodworking 106",
+      "notes": "",
+      "id": "ce-7e59fa1404d0"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Alchemy",
+      "skills": {
+        "Alchemy": 94,
+        "Smithing": 43
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Bismuth Bullet",
+          "count": 33,
+          "quality": "NQ"
+        },
+        {
+          "name": "Bismuth Bullet",
+          "count": 99,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Firesand",
+          "count": 1
+        },
+        {
+          "name": "Bismuth Ingot",
+          "count": 1
+        }
+      ],
+      "requirements": "Alchemy 94 Smithing 43",
+      "notes": "",
+      "id": "ce-8a0c35790b82"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Beryllium Kris",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Beryllium Kris +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "name": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "name": "Northern Pearl",
+          "count": 1
+        }
+      ],
+      "requirements": "Smithing 106",
+      "notes": "",
+      "id": "ce-9f01c4c7c9fc"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Beryllium Sword",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Bery. Sword +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Urunday Lumber",
+          "count": 1
+        },
+        {
+          "name": "Raaz Leather",
+          "count": 1
+        },
+        {
+          "name": "Beryllium Ingot",
+          "count": 3
+        }
+      ],
+      "requirements": "Smithing 106",
+      "notes": "",
+      "id": "ce-d7393ea54148"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Beryllium Pick",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Beryllium Pick +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Urunday Lumber",
+          "count": 1
+        },
+        {
+          "name": "Beryllium Ingot",
+          "count": 1
+        }
+      ],
+      "requirements": "Smithing 106",
+      "notes": "",
+      "id": "ce-fbce9fcbfe1b"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Smithing",
+      "skills": {
+        "Smithing": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Beryllium Mace",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Beryllium Mace +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Beryllium Ingot",
+          "count": 3
+        }
+      ],
+      "requirements": "Smithing 106",
+      "notes": "",
+      "id": "ce-39db42fc8e62"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 114
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Carbuncle Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Carbuncle Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Carbutear",
+          "count": 1
+        },
+        {
+          "name": "Rhodium Ring",
+          "count": 1
+        },
+        {
+          "name": "Light Ring",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 114",
+      "notes": "",
+      "id": "ce-e00b6ebc6628"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 114
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Fenrir Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Fenrir Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Fenritear",
+          "count": 1
+        },
+        {
+          "name": "Rhodium Ring",
+          "count": 1
+        },
+        {
+          "name": "Dark Ring",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 114",
+      "notes": "",
+      "id": "ce-64214f516ea4"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 114
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Garuda Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Garuda Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Garutear",
+          "count": 1
+        },
+        {
+          "name": "Rhodium Ring",
+          "count": 1
+        },
+        {
+          "name": "Breeze Ring",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 114",
+      "notes": "",
+      "id": "ce-cb605d38ac7e"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 114
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Ifrit Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Ifrit Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Ifritear",
+          "count": 1
+        },
+        {
+          "name": "Rhodium Ring",
+          "count": 1
+        },
+        {
+          "name": "Flame Ring",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 114",
+      "notes": "",
+      "id": "ce-7ee9b673fba0"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 114
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Leviathan Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Leviathan Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Leviatear",
+          "count": 1
+        },
+        {
+          "name": "Rhodium Ring",
+          "count": 1
+        },
+        {
+          "name": "Aqua Ring",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 114",
+      "notes": "",
+      "id": "ce-1adf7e9bf46d"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 114
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Ramuh Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Ramuh Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Ramutear",
+          "count": 1
+        },
+        {
+          "name": "Rhodium Ring",
+          "count": 1
+        },
+        {
+          "name": "Thunder Ring",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 114",
+      "notes": "",
+      "id": "ce-121c67a7746c"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 114
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Shiva Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Shiva Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Shivatear",
+          "count": 1
+        },
+        {
+          "name": "Rhodium Ring",
+          "count": 1
+        },
+        {
+          "name": "Snow Ring",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 114",
+      "notes": "",
+      "id": "ce-c486b30a6ea0"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 114
+      },
+      "level": 114,
+      "level_label": "114",
+      "level_max": 114,
+      "outputs": [
+        {
+          "name": "Titan Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Titan Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Light Crystal",
+          "count": 1
+        },
+        {
+          "name": "Titatear",
+          "count": 1
+        },
+        {
+          "name": "Rhodium Ring",
+          "count": 1
+        },
+        {
+          "name": "Soil Ring",
+          "count": 1
+        },
+        {
+          "name": "Goblin Powder",
+          "count": 1
+        }
+      ],
+      "requirements": "Goldsmithing 114",
+      "notes": "",
+      "id": "ce-8df992d1f693"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Hepatizon Rapier",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Hepatizon Rapier +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Ocl. Ingot",
+          "count": 1
+        },
+        {
+          "name": "Iolite",
+          "count": 1
+        },
+        {
+          "name": "Hepatizon Ingot",
+          "count": 2
+        }
+      ],
+      "requirements": "Goldsmithing 106",
+      "notes": "",
+      "id": "ce-b1993e39d019"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Goldsmithing",
+      "skills": {
+        "Goldsmithing": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Hepatizon Baghnakhs",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Hepatizon Baghnakhs +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Raaz Leather",
+          "count": 1
+        },
+        {
+          "name": "Hepatizon Ingot",
+          "count": 1
+        },
+        {
+          "name": "Maliya. Coral Orb",
+          "count": 3
+        }
+      ],
+      "requirements": "Goldsmithing 106",
+      "notes": "",
+      "id": "ce-391645508827"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Verse Strap",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Verse Strap +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Behemoth Pelt",
+          "count": 2
+        }
+      ],
+      "requirements": "Leathercraft 106",
+      "notes": "",
+      "id": "ce-837b34c8d661"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Leathercraft",
+      "skills": {
+        "Leathercraft": 106
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Gatta Strap",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Gatta Strap +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Behemoth Hide",
+          "count": 1
+        },
+        {
+          "name": "Behemoth Pelt",
+          "count": 1
+        }
+      ],
+      "requirements": "Leathercraft 106",
+      "notes": "",
+      "id": "ce-d57dc15129d6"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 106,
+        "Alchemy": 40
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Yacuruna Ring",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Yacuruna Ring +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Yggdreant Root",
+          "count": 1
+        },
+        {
+          "name": "Maliya. Coral",
+          "count": 2
+        }
+      ],
+      "requirements": "Bonecraft 106 Alchemy 40",
+      "notes": "",
+      "id": "ce-3dc49dc71300"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Bonecraft",
+      "skills": {
+        "Bonecraft": 106,
+        "Smithing": 50,
+        "Leathercraft": 50
+      },
+      "level": 106,
+      "level_label": "106",
+      "level_max": 106,
+      "outputs": [
+        {
+          "name": "Maliya Sickle",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Maliya Sickle +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Wind Crystal",
+          "count": 1
+        },
+        {
+          "name": "Urunday Lumber",
+          "count": 1
+        },
+        {
+          "name": "Raaz Leather",
+          "count": 1
+        },
+        {
+          "name": "Maliya. Coral",
+          "count": 1
+        },
+        {
+          "name": "Beryllium Ingot",
+          "count": 1
+        }
+      ],
+      "requirements": "Bonecraft 106 Smithing 50 Leathercraft 50",
+      "notes": "",
+      "id": "ce-9d4251bea0b4"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Cooking",
+      "skills": {
+        "Cooking": 105
+      },
+      "level": 105,
+      "level_label": "105",
+      "level_max": 105,
+      "outputs": [
+        {
+          "name": "Marzipan Cake",
+          "count": 1,
+          "quality": "NQ"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Fire Crystal",
+          "count": 1
+        },
+        {
+          "name": "Selbina Butter",
+          "count": 1
+        },
+        {
+          "name": "Maple Sugar",
+          "count": 1
+        },
+        {
+          "name": "Imperial Flour",
+          "count": 1
+        },
+        {
+          "name": "Apkallu Egg",
+          "count": 1
+        },
+        {
+          "name": "Marzipan",
+          "count": 1
+        }
+      ],
+      "requirements": "Cooking 105",
+      "notes": "",
+      "id": "ce-a4634490e034"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 95,
+        "Smithing": 40,
+        "Leathercraft": 40
+      },
+      "level": 95,
+      "level_label": "95",
+      "level_max": 95,
+      "outputs": [
+        {
+          "name": "Sage's Hat",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Sage's Hat +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Southern Pearl",
+          "count": 1
+        },
+        {
+          "name": "Siren's Hair",
+          "count": 1
+        },
+        {
+          "name": "Wyrdweave",
+          "count": 2
+        },
+        {
+          "name": "Northern Pearl",
+          "count": 1
+        },
+        {
+          "name": "Crimsonweave",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 95 Smithing 40 Leathercraft 40",
+      "notes": "",
+      "id": "ce-270a81067540"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 95,
+        "Smithing": 40,
+        "Leathercraft": 40
+      },
+      "level": 95,
+      "level_label": "95",
+      "level_max": 95,
+      "outputs": [
+        {
+          "name": "Sage's Coat",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Sage's Coat +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Gold Chain",
+          "count": 1
+        },
+        {
+          "name": "Behem. Leather",
+          "count": 1
+        },
+        {
+          "name": "Eltoro Leather",
+          "count": 1
+        },
+        {
+          "name": "Wyrdweave",
+          "count": 2
+        },
+        {
+          "name": "Sif's Macrame",
+          "count": 1
+        },
+        {
+          "name": "Crimsonweave",
+          "count": 2
+        }
+      ],
+      "requirements": "Clothcraft 95 Smithing 40 Leathercraft 40",
+      "notes": "",
+      "id": "ce-cfff1d2b882b"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 96,
+        "Leathercraft": 40
+      },
+      "level": 96,
+      "level_label": "96",
+      "level_max": 96,
+      "outputs": [
+        {
+          "name": "Sage's Cuffs",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Sage's Cuffs +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Eltoro Leather",
+          "count": 1
+        },
+        {
+          "name": "Wyrdweave",
+          "count": 2
+        },
+        {
+          "name": "Sif's Macrame",
+          "count": 1
+        },
+        {
+          "name": "Crimsonweave",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 96 Leathercraft 40",
+      "notes": "",
+      "id": "ce-023147d21d58"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 97,
+        "Leathercraft": 40
+      },
+      "level": 97,
+      "level_label": "97",
+      "level_max": 97,
+      "outputs": [
+        {
+          "name": "Sage's Pants",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Sage's Pants +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Behem. Leather",
+          "count": 1
+        },
+        {
+          "name": "Eltoro Leather",
+          "count": 1
+        },
+        {
+          "name": "Wyrdweave",
+          "count": 2
+        },
+        {
+          "name": "Sif's Macrame",
+          "count": 1
+        },
+        {
+          "name": "Crimsonweave",
+          "count": 2
+        }
+      ],
+      "requirements": "Clothcraft 97 Leathercraft 40",
+      "notes": "",
+      "id": "ce-8cdf3f7949ca"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Guild NMs)",
+      "craft": "Clothcraft",
+      "skills": {
+        "Clothcraft": 94,
+        "Leathercraft": 40
+      },
+      "level": 94,
+      "level_label": "94",
+      "level_max": 94,
+      "outputs": [
+        {
+          "name": "Sage's Sabots",
+          "count": 1,
+          "quality": "NQ"
+        },
+        {
+          "name": "Sage's Sabots +1",
+          "count": 1,
+          "quality": "HQ (listed)"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Earth Crystal",
+          "count": 1
+        },
+        {
+          "name": "Behem. Leather",
+          "count": 1
+        },
+        {
+          "name": "Eltoro Leather",
+          "count": 1
+        },
+        {
+          "name": "Wyrdweave",
+          "count": 1
+        },
+        {
+          "name": "Sif's Macrame",
+          "count": 1
+        },
+        {
+          "name": "Crimsonweave",
+          "count": 1
+        }
+      ],
+      "requirements": "Clothcraft 94 Leathercraft 40",
+      "notes": "",
+      "id": "ce-114c246c4dc1"
+    },
+    {
+      "source_kind": "CatsEyeXI custom",
+      "source": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis",
+      "section": "Custom Recipes (Jug Pet)",
+      "craft": "Cooking",
+      "skills": {
+        "Cooking": 97
+      },
+      "level": 97,
+      "level_label": "97",
+      "level_max": 97,
+      "outputs": [
+        {
+          "name": "Fun Dip",
+          "count": 1,
+          "quality": "NQ"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "Water Crystal",
+          "count": 1
+        },
+        {
+          "name": "Mand. Sprout",
+          "count": 2
+        },
+        {
+          "name": "G. Sheep Meat",
+          "count": 1
+        },
+        {
+          "name": "Isleracea",
+          "count": 1
+        }
+      ],
+      "requirements": "Cooking 97",
+      "notes": "",
+      "id": "ce-351dcac8062d"
+    }
+  ]
+}

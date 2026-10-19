@@ -12,6 +12,7 @@ function M.ready()
     return ok and ready
 end
 function M.skill(craft)
+    if not skill_ids[craft] then return nil end
     if not M.ready() then return nil end
     local ok, value = pcall(function() return AshitaCore:GetMemoryManager():GetPlayer():GetCraftSkill(skill_ids[craft]):GetSkill() end)
     if ok and type(value) == 'number' and value >= 0 and value <= 110 then return value end
