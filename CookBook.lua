@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.3.0'
+addon.version = '0.4.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
@@ -106,7 +106,14 @@ local function draw()
                         local gather_clicked=imgui.Button('Gather ingredients##'..recipe.id)
                         if not can_gather then imgui.PopStyleVar() end
                         if gather_clicked and can_gather then gathering:start(recipe,config.bags);next_scan=0 end
+                        imgui.SameLine()
+                        local can_max=not gathering:busy() and not crafting:reason()
+                        if not can_max then imgui.PushStyleVar(ImGuiStyleVar_Alpha,0.45) end
+                        local max_clicked=imgui.Button('Gather max sets##'..recipe.id)
+                        if not can_max then imgui.PopStyleVar() end
+                        if max_clicked and can_max then gathering:start(recipe,config.bags,'max');next_scan=0 end
                         imgui.TextDisabled('Gather uses selected Satchel/Sack/Case bags; does not craft automatically.')
+                        imgui.TextDisabled('Max sets includes crystals and existing Inventory; limited to what fits.')
                         imgui.TextDisabled('Uses ingredients in Inventory. One synthesis attempt per click.')
                     end
                 end

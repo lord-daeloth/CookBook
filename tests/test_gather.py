@@ -132,4 +132,62 @@ class GatherTests(unittest.TestCase):
             now=10;events.d3d_present();assert(synths==1 and #sent==1)
         ''')
 
+    def test_max_sets_user_example_and_existing_inventory(self):
+        self.run_lua('''
+            recipe={ingredients={{name='Water Crystal',count=1},{name='A',count=1},{name='B',count=1}}}
+            snapshot={inventory={free=4,slots={slot(1,4101,12,'Water Crystal'),slot(2,100,2,'A'),slot(3,101,1,'B')}},
+                bags={[5]={slots={slot(1,100,4,'A'),slot(2,101,12,'B')}}}}
+            local p=assert(g.plan(recipe,snapshot,'max'))
+            assert(p.sets==6 and p.missing==9 and p.move.count==4 and not p.space_limited)
+            controller:start(recipe,{['5']=true},'max');assert(sent[1][5]==4)
+            snapshot.inventory.slots[2].count=6;snapshot.bags[5].slots[1].count=0
+            now=1;controller:update();now=2;controller:update()
+            assert(sent[2][5]==5 and sent[2][11]==2)
+            snapshot.inventory.slots[3].count=6;snapshot.bags[5].slots[2].count=7
+            now=3;controller:update();now=4;controller:update()
+            assert(not controller.active and #sent==2 and controller.message:find('6 complete'))
+        ''')
+
+    def test_max_sets_ratios_crystals_duplicates_and_surplus(self):
+        self.run_lua('''
+            local p=assert(g.plan(recipe,snapshot,'max'));assert(p.sets==4 and p.missing==11)
+            snapshot.inventory.slots[1].count=2
+            p=assert(g.plan(recipe,snapshot,'max'));assert(p.sets==2 and p.missing==5)
+            recipe.ingredients={{name='Water Crystal',count=1},{name='Salt',count=1},{name='Salt',count=2}}
+            assert(g.plan(recipe,snapshot,'max').sets==2)
+            snapshot.inventory.slots[2].count=10
+            p=assert(g.plan(recipe,snapshot,'max'));assert(p.sets==2 and not p.move)
+            assert(snapshot.inventory.slots[2].count==10)
+            snapshot.inventory.slots[1].flags=1;assert(not g.plan(recipe,snapshot,'max'))
+        ''')
+
+    def test_max_sets_limited_to_complete_batches_that_fit(self):
+        self.run_lua('''
+            recipe={ingredients={{name='Water Crystal',count=1},{name='A',count=1},{name='B',count=1}}}
+            snapshot={inventory={free=5,slots={slot(1,4101,12,'Water Crystal')}},bags={[5]={slots={}}}}
+            for i=1,6 do table.insert(snapshot.bags[5].slots,slot(i,100,1,'A',1)) end
+            for i=1,13 do table.insert(snapshot.bags[5].slots,slot(i+6,101,1,'B',1)) end
+            local p=assert(g.plan(recipe,snapshot,'max'))
+            assert(p.sets==2 and p.available_sets==6 and p.space_limited)
+            snapshot.inventory.free=2;assert(not g.plan(recipe,snapshot,'max'))
+            assert(not controller:start(recipe,{['5']=true},'max') and #sent==0)
+        ''')
+
+    def test_max_target_fixed_and_shortage_stops(self):
+        self.run_lua('''
+            assert(controller:start(recipe,{['5']=true,['7']=true},'max'))
+            assert(controller.active.sets==4 and sent[1][5]==11)
+            snapshot.inventory.slots[2].count=12;snapshot.bags[5].slots[1].count=1
+            snapshot.bags[7]={slots={slot(1,936,99,'Salt',99)}}
+            now=1;controller:update();now=2;controller:update()
+            assert(not controller.active and #sent==1)
+            now=10;snapshot.inventory.slots[2].count=1;snapshot.bags[7]=nil
+            snapshot.bags[5].slots[1].count=12
+            controller:start(recipe,{['5']=true},'max')
+            snapshot.inventory.slots[2].count=12;snapshot.bags[5].slots[1].count=1
+            now=11;controller:update()
+            snapshot.inventory.slots[1].count=1
+            now=12;controller:update();assert(not controller.active and #sent==2)
+        ''')
+
 if __name__=='__main__': unittest.main()

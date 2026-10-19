@@ -99,6 +99,25 @@ during a transfer. Bag data may be unavailable or server access may reject a mov
 in that case the operation stops with a message. Real transfers still require an
 in-game smoke test.
 
+### Gather max sets (0.4.0)
+
+**Gather max sets** calculates the maximum number of complete synthesis sets from
+usable items in Inventory plus the selected Satchel/Sack/Case bags. It includes
+one crystal per synthesis and honors ingredient quantities. For a recipe needing
+one A and one B, 6 A and 13 B yield 6 sets (provided you also have 6 crystals).
+For two A per synthesis, those same stocks yield 3 sets.
+
+Only missing quantities are moved. If Inventory already has 2 A and 1 B toward a
+six-set target, the addon pulls 4 A and 5 B. Surplus already in Inventory stays
+there; the addon never moves it out to balance totals. If the batch does not fit,
+it gathers the largest complete batch that fits while leaving one result slot
+free. The status message reports the target set count and any space limit.
+
+The target is fixed when you click, then revalidated between transfers; new stock
+arriving later does not expand the batch. The ordinary Gather ingredients button
+still gathers one set. Neither button starts crafting. “Sets” means synthesis
+attempts, not output items: normal yield and HQ results determine output quantity.
+
 ## Data and provenance
 
 The requested source is [BG Wiki Cooking](https://www.bg-wiki.com/ffxi/Cooking).

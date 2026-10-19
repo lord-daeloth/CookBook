@@ -6,7 +6,7 @@ local function total(bag, id)
     for _,s in ipairs(bag and bag.slots or {}) do if s.id==id then n=n+s.count end end
     return n
 end
-function M.plan(recipe, snapshot)
+function M.plan(recipe, snapshot, sets)
     if not snapshot then return nil, 'Inventory is unavailable.' end
     local names, needs, order, stacks = {}, {}, {}, {}
     local function index(bag)
@@ -32,6 +32,36 @@ function M.plan(recipe, snapshot)
         needs[id]=needs[id]+ing.count
     end
     if units>9 then return nil,'Recipe exceeds one synthesis.' end
+    if units<1 then return nil,'Recipe has no ingredients.' end
+    if sets=='max' then
+        local maximum=math.huge
+        for _,id in ipairs(order) do
+            local stock=0
+            local function count(bag)
+                for _,s in ipairs(bag and bag.slots or {}) do
+                    if s.id==id and usable(s) then stock=stock+s.count end
+                end
+            end
+            count(snapshot.inventory)
+            for _,bag in ipairs({5,6,7}) do count(snapshot.bags[bag]) end
+            maximum=math.min(maximum,math.floor(stock/needs[id]))
+        end
+        if maximum<1 then return nil,'Not enough ingredients for one complete set.' end
+        -- Capacity grows monotonically with set count. Keep the largest complete
+        -- batch that fits, reserving a result slot just like single-set gathering.
+        local low,high,best=1,maximum,nil
+        while low<=high do
+            local mid=math.floor((low+high)/2)
+            local candidate=M.plan(recipe,snapshot,mid)
+            if candidate then best=candidate;low=mid+1 else high=mid-1 end
+        end
+        if not best then return nil,'Not enough Inventory space for one complete set plus a free result slot.' end
+        best.available_sets=maximum
+        best.space_limited=best.sets<maximum
+        return best
+    end
+    sets=sets or 1
+    if type(sets)~='number' or sets<1 or sets%1~=0 or sets==math.huge then return nil,'Invalid set count.' end
     local first, extra_slots, missing = nil,0,0
     for _,id in ipairs(order) do
         local have,room,target=0,0,nil
@@ -43,7 +73,7 @@ function M.plan(recipe, snapshot)
                 if space>0 and not target then target={slot=s.slot,room=space} end
             end
         end
-        local deficit=math.max(0,needs[id]-have)
+        local deficit=math.max(0,needs[id]*sets-have)
         if deficit>0 then
             missing=missing+deficit
             local stock,source=0,nil
@@ -64,7 +94,7 @@ function M.plan(recipe, snapshot)
         end
     end
     if snapshot.inventory.free < extra_slots+1 then return nil,'Not enough Inventory space; gathering must leave one slot free for crafting.' end
-    return {move=first,missing=missing}
+    return {move=first,missing=missing,sets=sets}
 end
 function M.packet(move)
     local n=move.count
@@ -81,17 +111,19 @@ function M.new(env)
             self.active.cancelled=true;self.message='Stopping after the in-flight transfer settles...'
         elseif self.active then self:stop('Gathering cancelled. Already moved items remain in Inventory.') end
     end
-    function self:start(recipe,selected)
+    function self:start(recipe,selected,mode)
         if self:busy() then return false end
         local reason=env.blocked(); if reason then self.message=reason;return false end
         local context=env.context()
         if not context or not context.idle then self.message='Player state unavailable or busy.';return false end
         local bags={};for k,v in pairs(selected) do bags[k]=v end
-        local plan,error=M.plan(recipe,env.snapshot(bags))
+        local plan,error=M.plan(recipe,env.snapshot(bags),mode=='max' and 'max' or 1)
         if not plan then self.message=error;return false end
-        if not plan.move then self.message='Ingredients are already in Inventory.';return false end
-        self.active={recipe=recipe,bags=bags,id=context.id,zone=context.zone,next_tick=0}
-        self.message='Gathering ingredients for one synthesis...';self:update();return true
+        if not plan.move then self.message=('Ingredients for %d complete set(s) are already in Inventory.'):format(plan.sets);return false end
+        self.active={recipe=recipe,bags=bags,id=context.id,zone=context.zone,next_tick=0,sets=plan.sets}
+        self.message=('Gathering %d complete set(s)%s...'):format(plan.sets,
+            plan.space_limited and (' (Inventory space limits the '..plan.available_sets..' available sets)') or '')
+        self:update();return true
     end
     function self:update()
         local a=self.active;if not a or env.now()<a.next_tick then return end
@@ -109,7 +141,7 @@ function M.new(env)
                 and total(snapshot.bags[p.move.bag],p.move.id)<=p.source-p.move.count then
                 a.pending=nil
                 if a.cancelled then self:stop('Gathering cancelled. Already moved items remain in Inventory.');return end
-                self.message='Transfer confirmed; checking remaining ingredients...'
+                self.message=('Transfer confirmed; gathering %d complete set(s)...'):format(a.sets)
                 return -- allow an additional tick for auto-sort to settle
             elseif env.now()>=p.deadline then
                 self:stop('Transfer not confirmed; gathering stopped without retrying. Check your bags.')
@@ -117,11 +149,11 @@ function M.new(env)
             end
             return
         end
-        local plan,error=M.plan(a.recipe,snapshot)
+        local plan,error=M.plan(a.recipe,snapshot,a.sets)
         if not plan then self:stop(error);return end
-        if not plan.move then self:stop('Ingredients gathered. Ready for Craft once.');return end
+        if not plan.move then self:stop(('Ingredients for %d complete set(s) gathered. Ready for Craft once.'):format(a.sets));return end
         local fresh=env.snapshot(a.bags)
-        local verify=M.plan(a.recipe,fresh)
+        local verify=M.plan(a.recipe,fresh,a.sets)
         local current=env.context()
         if not verify or not verify.move or not current or not current.idle or current.id~=a.id or current.zone~=a.zone then
             self:stop('Inventory or player state changed; gathering stopped.');return
