@@ -4,7 +4,7 @@ import re
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ('CookBook.lua', 'craft.lua', 'gather.lua', 'filter.lua', 'game.lua',
+FILES = ('CookBook.lua', 'craft.lua', 'batch.lua', 'gather.lua', 'filter.lua', 'game.lua',
          'data/cooking.lua', 'data/craft_order.lua', 'THIRD_PARTY_NOTICES.txt')
 
 def main():

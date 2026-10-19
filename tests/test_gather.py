@@ -120,7 +120,7 @@ class GatherTests(unittest.TestCase):
             package.preload.imgui=function()return setmetatable({Begin=function()return true end,
                 BeginChild=function()return true end,CollapsingHeader=function()return true end,
                 Button=function(label)return label:find('Gather ingredients',1,true)~=nil
-                    or label:find('Craft once',1,true)~=nil end},
+                    or label:find('Craft##',1,true)~=nil end},
                 {__index=function()return function()return false end end})end
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
             require('CookBook');events.d3d_present();now=3;events.d3d_present()

@@ -103,8 +103,8 @@ end
 function M.new(env)
     local self={active=nil,message='',cooldown=0}
     function self:busy() return self.active~=nil or env.now()<self.cooldown end
-    function self:stop(message)
-        self.active=nil;self.message=message;self.cooldown=env.now()+4
+    function self:stop(message,outcome)
+        self.active=nil;self.message=message;self.outcome=outcome or 'stopped';self.cooldown=env.now()+4
     end
     function self:cancel()
         if self.active and self.active.pending then
@@ -117,9 +117,14 @@ function M.new(env)
         local context=env.context()
         if not context or not context.idle then self.message='Player state unavailable or busy.';return false end
         local bags={};for k,v in pairs(selected) do bags[k]=v end
-        local plan,error=M.plan(recipe,env.snapshot(bags),mode=='max' and 'max' or 1)
+        local sets=mode or 1
+        if sets~='max' and (type(sets)~='number' or sets<1 or sets>6 or sets%1~=0) then
+            self.message='Craft gathering must be between 1 and 6 sets.';return false
+        end
+        self.outcome=nil
+        local plan,error=M.plan(recipe,env.snapshot(bags),sets)
         if not plan then self.message=error;return false end
-        if not plan.move then self.message=('Ingredients for %d complete set(s) are already in Inventory.'):format(plan.sets);return false end
+        if not plan.move then self.message=('Ingredients for %d complete set(s) are already in Inventory.'):format(plan.sets);self.outcome='complete';return false end
         self.active={recipe=recipe,bags=bags,id=context.id,zone=context.zone,next_tick=0,sets=plan.sets}
         self.message=('Gathering %d complete set(s)%s...'):format(plan.sets,
             plan.space_limited and (' (Inventory space limits the '..plan.available_sets..' available sets)') or '')
@@ -151,7 +156,7 @@ function M.new(env)
         end
         local plan,error=M.plan(a.recipe,snapshot,a.sets)
         if not plan then self:stop(error);return end
-        if not plan.move then self:stop(('Ingredients for %d complete set(s) gathered. Ready for Craft once.'):format(a.sets));return end
+        if not plan.move then self:stop(('Ingredients for %d complete set(s) gathered.'):format(a.sets),'complete');return end
         local fresh=env.snapshot(a.bags)
         local verify=M.plan(a.recipe,fresh,a.sets)
         local current=env.context()

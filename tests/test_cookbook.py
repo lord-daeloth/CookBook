@@ -95,7 +95,8 @@ class CookBookTests(unittest.TestCase):
                 return true end}, {__index=function()return function()return false end end})end
             package.loaded.game={crafts={'Cooking','Alchemy'},bags={{0,'Inventory'}},ready=function()return true end,
               skill=function()return 20 end,inventory=function()return {}end,
-              craft_context=function()return nil end,craft_inventory=function()return nil end}
+              craft_context=function()return nil end,craft_inventory=function()return nil end,
+              gather_inventory=function()return nil end}
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
             require('CookBook');events.d3d_present();assert(children==0 and windows==0)
             local e={command='/cb hide'};events.command(e);assert(e.blocked)

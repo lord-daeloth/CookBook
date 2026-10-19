@@ -87,7 +87,7 @@ local function same_position(a, b)
         and a.x == b.x and a.y == b.y and a.z == b.z
 end
 function M.new(env)
-    local self = {message='', pending=nil, cooldown=env.now() + 2, stationary_since=env.now()}
+    local self = {message='', pending=nil, results=0, cooldown=env.now() + 2, stationary_since=env.now()}
     function self:update()
         local now, context = env.now(), env.context()
         if not context or not context.idle or not same_position(self.context, context) then self.stationary_since = now end
@@ -120,11 +120,11 @@ function M.new(env)
         local fresh_context = env.context()
         local fresh, error = M.plan(recipe, env.snapshot())
         if not fresh_context or not fresh_context.idle or not same_position(context, fresh_context) then
-            self.message = 'Player state changed; click Craft once again when idle.'; return false
+            self.message = 'Player state changed; click Craft again when idle.'; return false
         end
         if not fresh then self.message = error; return false end
         for i = 1, 36 do
-            if fresh[i] ~= packet[i] then self.message = 'Inventory changed; click Craft once again.'; return false end
+            if fresh[i] ~= packet[i] then self.message = 'Inventory changed; click Craft again.'; return false end
         end
         -- Lock before send; even an exception may happen after the request was queued.
         self.pending = {id=context.id, zone=context.zone, deadline=env.now() + 30}
@@ -142,6 +142,7 @@ function M.new(env)
         self:update()
         if not self.pending then return end
         self.pending = nil; self.cooldown = env.now() + 4
+        self.results = self.results + 1
         -- Result codes vary across server implementations; leave success/failure wording to the game.
         self.message = 'Synthesis result received (code ' .. data:byte(5) .. '). Check the game log.'
     end

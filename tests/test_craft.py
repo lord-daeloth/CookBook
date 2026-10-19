@@ -181,11 +181,12 @@ class CraftTests(unittest.TestCase):
             local bag={free=1,slots={slot(1,4096,1,'Fire Crystal'),slot(2,4490,1,'Millioncorn')}}
             package.loaded.game={crafts={'Cooking'},bags={{0,'Inventory'}},ready=function()return true end,
                 skill=function()return 10 end,inventory=function()return {}end,craft_context=context,
-                craft_inventory=function()return bag end,send_synthesis=env.send}
+                craft_inventory=function()return bag end,send_synthesis=env.send,
+                gather_inventory=function()return {inventory=bag,bags={}}end}
             package.preload.imgui=function()return setmetatable({
                 Begin=function()return true end,BeginChild=function()return true end,
                 CollapsingHeader=function()return true end,
-                Button=function(label)return label:find('Craft once',1,true)~=nil end},
+                Button=function(label)return label:find('Craft##',1,true)~=nil end},
                 {__index=function()return function()return false end end})end
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
             require('CookBook');events.d3d_present();assert(#sent==0)

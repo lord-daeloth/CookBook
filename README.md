@@ -15,6 +15,7 @@ Extract the release ZIP into `Ashita/addons`, or copy this folder to
 /cb show
 /cb hide
 /cb refresh
+/cb stop
 ```
 
 The window opens on load. `/cookbook` also works. Filters and visibility persist
@@ -32,7 +33,7 @@ through Ashita's settings library.
   initially; Safe, Safe 2, Storage and Locker can be included. Counts refresh every
   two seconds while visible and can be refreshed manually.
 - Expand a recipe for NQ/HQ yields, requirements, owned ingredient counts and a
-  **Craft once** button (version 0.2.0).
+  **Craft** button. The shared Craft attempts slider selects 1–6 attempts (0.5.0).
 - Recipe titles show the ingredient-limited maximum, e.g.
   `Lv. 3 | Sweet Lizard x1 | 13 max` (version 0.4.1). This counts complete
   synthesis sets, including crystals, across the selected browsing bags. It
@@ -47,13 +48,24 @@ are matched against English short and singular resource names; unmatched wiki na
 conservatively count as missing. Key items, subcrafts and access restrictions are
 displayed but not validated.
 
-## Craft once
+## Craft: 1–6 attempts with auto-gather (0.5.0)
 
-Move the crystal and all ingredients into **Inventory**, leave at least one free
-Inventory slot, and stand idle for two seconds. The button becomes available when
-those checks pass. Clicking sends one normal synthesis request; it can consume
-materials and the usual success/failure/HQ rules apply. A grey button explains what
-is missing. Storage filters affect browsing, not where crafting takes materials.
+Set **Craft attempts** to 1–6 and click **Craft** on a recipe. One click starts one
+bounded batch: the target is the smaller of the selected count and the complete
+sets available in Inventory plus selected Satchel/Sack/Case bags, also limited by
+Inventory capacity. The UI shows that target. Setting 1 gives one attempt.
+
+Missing ingredients and crystals are gathered for the entire target first. Crafting
+starts only after the transfers are confirmed and Inventory has settled. Inventory
+is always included, even if excluded from browsing; nonportable bags remain
+browse-only. Leave room for ingredients plus one result slot and stand idle for
+two seconds. Normal success/failure/HQ rules apply and materials can be consumed.
+
+The six-attempt ceiling is enforced in the batch controller, not just the slider.
+Failures count as attempts. A running batch cannot be extended by clicking again,
+changing the slider, or adding stock. There is no refill loop, persistent queue or
+automatic restart. Standalone Gather max sets may gather more than six sets, but
+Craft can only send up to six synthesis requests per explicit click.
 
 The addon reserves exact quantities across stacks, excludes locked/equipped and
 bazaar items, and re-reads player state and inventory slots immediately before
@@ -63,14 +75,19 @@ crafting for that recipe. Packet ingredients preserve wiki order except for exac
 matches with the supplied Windower Craft reference; `data/craft_order.lua` records
 those reference order corrections without changing recipe ingredients.
 
-Only one request can be pending. CookBook waits for a result, then allows four
-seconds for inventory updates. A missing result times out after 30 seconds with a
-message; it never retries automatically. Manual/other-addon synth requests also
-temporarily disable this button. Results do not suppress or replace game messages.
-Use the game log to confirm the outcome. Reloading the addon resets local tracking;
-avoid reloading during a synthesis.
+Only one synthesis can be pending. Before each remaining attempt, CookBook waits
+for a result, at least four seconds for inventory updates, confirmed crystal
+consumption, and an idle player. It then revalidates the recipe against current
+Inventory. A normal failed synthesis may continue if ingredients remain. Missing
+results, unconfirmed consumption, shortages, full Inventory, movement or zone
+changes stop the remaining batch. Failed/uncertain sends are never retried.
 
-This version does not open clusters, queue multiple crafts, select HQ
+**Stop crafting** or `/cb stop` cancels remaining work; an in-flight synthesis or
+transfer may finish. The latter command also cancels standalone gathering. The
+bounded batch continues if the window is hidden. Reloading/unloading discards the
+batch; it never resumes automatically. Results remain in the game's normal log.
+
+This version does not open clusters, select HQ
 crystals, or verify key items/subcrafts. Recipes remain provisional and the server
 decides whether a synthesis is valid. Packet behavior is covered by offline tests;
 actual synthesis still needs in-game testing. Start with a familiar inexpensive
