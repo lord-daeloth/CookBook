@@ -165,6 +165,14 @@ attempts, not output items: normal yield and HQ results determine output quantit
 
 ## Data and provenance
 
+Version 0.8.4 adds an exact-variant packet-order correction for level-28 Vegetable
+Gruel (Tarutaru Rice/Batagreens). Its upstream LandSandBoat reference and item
+sequence are recorded in `data/craft_order_extra.json`; the order importer validates
+craft, level, output, crystal and ingredient quantities before applying it. The
+level-26 flour/Beaugreens recipe is unaffected. Item IDs and inventory slots move
+together, and the checksum is calculated after ordering. The upstream reference
+is not a CatsEye server export; in-game confirmation is still needed.
+
 Version 0.8.3 recognizes `San d'Or. Flour` as `San d'Orian Flour` across inventory
 counts, gathering and crafting, along with the cabbage alias. Matching uses an
 explicit shared alias table, not fuzzy name guesses; two different item IDs that

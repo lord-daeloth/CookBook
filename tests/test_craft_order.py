@@ -3,9 +3,17 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from import_craft_order import ingredient_order
+from import_craft_order import ingredient_order, supplemental_orders
+import json
 
 class OrderTests(unittest.TestCase):
+    def test_supplemental_variant_validation(self):
+        root=Path(__file__).resolve().parents[1]
+        recipes=json.loads((root/'data/cooking.json').read_text(encoding='utf-8'))['recipes']
+        refs=json.loads((root/'data/craft_order_extra.json').read_text(encoding='utf-8'))
+        self.assertEqual(supplemental_orders(recipes,refs),{'3d6b8e4e83d5':[3,1,4,2,5,6]})
+        refs[0]['ingredients'][0]='San d\'Orian Flour'
+        with self.assertRaises(ValueError):supplemental_orders(recipes,refs)
     def test_explicit_alias_and_duplicate_allocation(self):
         self.assertEqual(ingredient_order(["San d'Orian Flour",'Salt'],['Salt',"San d'Or. Flour"]),[2,1])
         self.assertEqual(ingredient_order(

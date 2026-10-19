@@ -86,6 +86,25 @@ class CraftTests(unittest.TestCase):
             assert(not controller.pending and #sent==1)
         ''')
 
+    def test_level_28_gruel_reference_packet_and_checksum(self):
+        self.run_lua('''local recipe
+            for _,r in ipairs(require('data.cooking').recipes) do
+                if r.outputs[1].name=='Vegetable Gruel' and r.level==28 then recipe=r end
+            end
+            local inventory={free=1,slots={slot(1,4096,1,'Fire Crystal'),
+                slot(2,636,1,'Chamomile'),slot(3,4382,1,'Frost Turnip'),
+                slot(4,620,1,'Tarutaru Rice'),slot(5,4367,1,'Batagreens'),
+                slot(6,4444,1,'Rarab Tail'),slot(7,4509,1,'Distilled Water')}}
+            local p=assert(craft.plan(recipe,inventory))
+            local ids={620,636,4367,4382,4444,4509};local slots={4,2,5,3,6,7}
+            assert(p[10]==6 and u16(p,6)==4096)
+            for i,id in ipairs(ids) do
+                assert(u16(p,10+(i-1)*2)==id and p[26+i]==slots[i])
+            end
+            assert(p[5]==((83*620+73+(26+(620-1)*35)*5)%127))
+            assert(not require('data.craft_order')['bf52dcf8fd21'])
+        ''')
+
     def test_tortilla_short_flour_name_crafting_and_gathering(self):
         self.run_lua('''local recipe
             for _,r in ipairs(require('data.cooking').recipes) do

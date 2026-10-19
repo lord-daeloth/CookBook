@@ -1,0 +1,14 @@
+[
+  {
+    "source": "https://github.com/LandSandBoat/server/blob/base/sql/synth_recipes.sql",
+    "checked_at": "2026-10-19",
+    "source_recipe_id": 71021,
+    "note": "Upstream reference, not a CatsEye server export. Item IDs cross-checked against local oddq item resources.",
+    "craft": "Cooking",
+    "level": 28,
+    "output": "Vegetable Gruel",
+    "crystal": "Fire Crystal",
+    "ingredient_ids": [620, 636, 4367, 4382, 4444, 4509],
+    "ingredients": ["Tarutaru Rice", "Chamomile", "Batagreens", "Frost Turnip", "Rarab Tail", "Distilled Water"]
+  }
+]
