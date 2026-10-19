@@ -1,0 +1,24 @@
+"""Build a runtime-only release ZIP and verify every archived file."""
+from pathlib import Path
+import re
+from zipfile import ZipFile, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = ('CookBook.lua', 'craft.lua', 'filter.lua', 'game.lua',
+         'data/cooking.lua', 'data/craft_order.lua', 'THIRD_PARTY_NOTICES.txt')
+
+def main():
+    version = re.search(r"addon.version = '([^']+)'", (ROOT / 'CookBook.lua').read_text())[1]
+    output = ROOT.parent / f'CookBook-{version}.zip'
+    with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
+        for name in FILES:
+            archive.write(ROOT / name, 'CookBook/' + name)
+    with ZipFile(output) as archive:
+        assert archive.testzip() is None
+        assert set(archive.namelist()) == {'CookBook/' + name for name in FILES}
+        for name in FILES:
+            assert archive.read('CookBook/' + name) == (ROOT / name).read_bytes()
+    print(f'Verified {output}: {len(FILES)} runtime/license files, {output.stat().st_size:,} bytes')
+
+if __name__ == '__main__':
+    main()

@@ -5,8 +5,9 @@ Bonecraft, Leathercraft, Clothcraft, Goldsmithing, Smithing and Woodworking are 
 
 ## Install and use
 
-Copy this folder to `Ashita/addons/CookBook` (only the Lua files and `data/cooking.lua`
-are required). In game:
+Extract the release ZIP into `Ashita/addons`, or copy this folder to
+`Ashita/addons/CookBook`. Runtime files are the root Lua files, `data/cooking.lua`,
+`data/craft_order.lua` and `THIRD_PARTY_NOTICES.txt`. In game:
 
 ```text
 /addon load CookBook
@@ -30,14 +31,44 @@ through Ashita's settings library.
   aggregated across selected bags. Inventory, Satchel, Sack and Case are selected
   initially; Safe, Safe 2, Storage and Locker can be included. Counts refresh every
   two seconds while visible and can be refreshed manually.
-- Expand a recipe for NQ/HQ yields, requirements and owned ingredient counts.
+- Expand a recipe for NQ/HQ yields, requirements, owned ingredient counts and a
+  **Craft once** button (version 0.2.0).
 
 Storage reflects client-loaded data; remote bags can be incomplete or stale until
 the game loads them. Items must be moved to Inventory before synthesis. Temporary
 items, wardrobes, delivery boxes and other characters are not scanned. Item names
 are matched against English short and singular resource names; unmatched wiki names
 conservatively count as missing. Key items, subcrafts and access restrictions are
-displayed but not validated. No items are moved and no synthesis packets are sent.
+displayed but not validated.
+
+## Craft once
+
+Move the crystal and all ingredients into **Inventory**, leave at least one free
+Inventory slot, and stand idle for two seconds. The button becomes available when
+those checks pass. Clicking sends one normal synthesis request; it can consume
+materials and the usual success/failure/HQ rules apply. A grey button explains what
+is missing. Storage filters affect browsing, not where crafting takes materials.
+
+The addon reserves exact quantities across stacks, excludes locked/equipped and
+bazaar items, and re-reads player state and inventory slots immediately before
+sending. Crafting name matches are exact English short/singular resource names
+(case/spacing ignored), not fuzzy matches. An unknown or ambiguous name disables
+crafting for that recipe. Packet ingredients preserve wiki order except for exact
+matches with the supplied Windower Craft reference; `data/craft_order.lua` records
+those reference order corrections without changing recipe ingredients.
+
+Only one request can be pending. CookBook waits for a result, then allows four
+seconds for inventory updates. A missing result times out after 30 seconds with a
+message; it never retries automatically. Manual/other-addon synth requests also
+temporarily disable this button. Results do not suppress or replace game messages.
+Use the game log to confirm the outcome. Reloading the addon resets local tracking;
+avoid reloading during a synthesis.
+
+This version does not move items, open clusters, queue multiple crafts, select HQ
+crystals, or verify key items/subcrafts. Recipes remain provisional and the server
+decides whether a synthesis is valid. Packet behavior is covered by offline tests;
+actual synthesis still needs in-game testing. Start with a familiar inexpensive
+recipe such as Roasted Corn (Fire Crystal + Millioncorn).
 
 ## Data and provenance
 
@@ -67,6 +98,8 @@ Requires Python 3 and `pip install -r requirements-dev.txt` (lupa is for tests).
 python tools/import_cooking.py
 # Or use a saved, rendered BG Wiki page when automated access is blocked:
 python tools/import_cooking.py --html sources/Cooking.html --url https://www.bg-wiki.com/ffxi/Cooking
+# Optional: rebuild exact-match ordering from the supplied Windower addon:
+python tools/import_craft_order.py path/to/craft/recipes.lua
 ```
 
 The default URL is BG Wiki. The importer accepts rendered HTML, not MediaWiki
@@ -79,11 +112,13 @@ wiki and contributors. Review source licensing before redistributing scraped dat
 
 ```powershell
 python -m unittest discover -s tests -v
+python tools/package_addon.py
 ```
 
-Tests cover parsing, Lua 5.1 loading, filters, quantities, alternate recipes, storage
-aggregation, zoning and a mocked addon render/command lifecycle. Live Ashita UI and
-client storage behavior still require an in-game smoke test.
+Tests cover parsing, Lua 5.1 loading, filters, quantities, alternate recipes, storage,
+packet layout/checksum, stack allocation, revalidation, movement/zoning, duplicate
+clicks, result/timeout handling and mocked addon rendering. Live Ashita UI and
+client synthesis behavior still require an in-game smoke test.
 
 ## Future craft sources
 

@@ -1,0 +1,200 @@
+import json
+import unittest
+from pathlib import Path
+from lupa.lua51 import LuaRuntime
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class CraftTests(unittest.TestCase):
+    def setUp(self):
+        self.lua = LuaRuntime(unpack_returned_tuples=True)
+        self.lua.execute('package.path = ' + json.dumps(ROOT.as_posix() + '/?.lua;') + ' .. package.path')
+        self.lua.execute('''
+            craft=require('craft')
+            recipe={outputs={{name='Worm Paste'}},ingredients={
+                {name='Water Crystal',count=1},{name='Cupid Worm',count=2},
+                {name='La Theine Millet',count=1},{name='Lizard Egg',count=1},{name='Distilled Water',count=1}}}
+            function slot(index,id,count,name)
+                return {slot=index,id=id,count=count,names={name},flags=0,price=0}
+            end
+            bag={free=1,slots={slot(1,4101,12,'Water Crystal'),slot(2,17396,1,'Cupid Worm'),
+                slot(3,17396,1,'Cupid Worm'),slot(4,1840,1,'La Theine Millet'),
+                slot(5,4362,1,'Lizard Egg'),slot(6,4509,1,'Distilled Water')}}
+            now=10;sent={};position={id=123,zone=230,idle=true,x=1,y=2,z=3}
+            function context()
+                if not position then return nil end
+                local copy={};for k,v in pairs(position)do copy[k]=v end;return copy
+            end
+            env={now=function()return now end,context=context,snapshot=function()return bag end,
+                send=function(p)sent[#sent+1]=p end}
+            controller=craft.new(env);controller:update();now=13;controller:update()
+            function u16(p,offset)return p[offset+1]+p[offset+2]*256 end
+        ''')
+
+    def run_lua(self, code):
+        self.lua.execute(code)
+
+    def test_packet_layout_and_split_stacks(self):
+        self.run_lua('''
+            local p=assert(craft.plan(recipe,bag));assert(#p==36)
+            assert(u16(p,6)==4101 and p[9]==1 and p[10]==5)
+            assert(u16(p,10)==17396 and u16(p,12)==17396 and u16(p,14)==1840)
+            assert(p[27]==2 and p[28]==3 and p[29]==4 and p[30]==5 and p[31]==6)
+            assert(p[1]==0 and p[6]==0 and p[35]==0 and p[36]==0)
+            assert(bag.slots[2].count==1) -- allocation never mutates inventory snapshots
+        ''')
+        # Independently evaluate the known Windower formula, including first ingredient and quantity.
+        c = ((4101 % 6506) % 4238) % 4096
+        expected = (((c + 1) * 6 + 77) * 17396 + (c + 1) * 42 + 31 +
+                    (8*c + 26 + (17396-1)*(c+35))*4) % 127
+        self.assertEqual(self.lua.eval('craft.plan(recipe,bag)[5]'), expected)
+
+    def test_same_stack_repeated_units_and_shortage(self):
+        self.run_lua('''
+            bag.slots[2].count=2;table.remove(bag.slots,3)
+            local p=assert(craft.plan(recipe,bag));assert(p[27]==2 and p[28]==2)
+            bag.slots[2].count=1;assert(not craft.plan(recipe,bag))
+            assert(not controller:attempt(recipe) and #sent==0)
+        ''')
+
+    def test_unavailable_crystal_locked_bazaar_and_full_bag(self):
+        self.run_lua('''
+            bag.slots[1].id=4100;assert(not craft.plan(recipe,bag));bag.slots[1].id=4101
+            bag.slots[2].flags=1;assert(not craft.plan(recipe,bag));bag.slots[2].flags=0
+            bag.slots[2].price=1;assert(not craft.plan(recipe,bag));bag.slots[2].price=0
+            bag.free=0;assert(not craft.plan(recipe,bag));assert(not craft.plan(recipe,nil))
+        ''')
+
+    def test_ambiguous_names_and_bad_quantities(self):
+        self.run_lua('''
+            table.insert(bag.slots,slot(7,9999,1,'Cupid Worm'))
+            assert(not craft.plan(recipe,bag));table.remove(bag.slots)
+            recipe.ingredients[2].count=1.5;assert(not craft.plan(recipe,bag))
+            recipe.ingredients[2].count=9;assert(not craft.plan(recipe,bag))
+            recipe.ingredients[2].count=0;assert(not craft.plan(recipe,bag))
+            recipe.ingredients[2].count=2;recipe.ingredients[1].count=2;assert(not craft.plan(recipe,bag))
+        ''')
+
+    def test_eight_ingredient_limit_and_missing_crystal(self):
+        self.run_lua('''
+            bag.slots[2].count=20
+            recipe.ingredients={{name='Water Crystal',count=1},{name='Cupid Worm',count=8}}
+            assert(craft.plan(recipe,bag))
+            table.insert(recipe.ingredients,{name='Cupid Worm',count=1});assert(not craft.plan(recipe,bag))
+            recipe.ingredients={{name='Cupid Worm',count=1}};assert(not craft.plan(recipe,bag))
+        ''')
+
+    def test_one_click_one_request_result_and_cooldown(self):
+        self.run_lua('''
+            assert(controller:attempt(recipe));assert(#sent==1)
+            assert(not controller:attempt(recipe));assert(#sent==1)
+            controller:result('short');assert(controller.pending)
+            controller:result(string.rep(string.char(0),36));assert(not controller.pending)
+            assert(not controller:attempt(recipe));now=18
+            assert(controller:attempt(recipe));assert(#sent==2)
+        ''')
+
+    def test_movement_busy_and_zoning(self):
+        self.run_lua('''
+            position.x=4;assert(not controller:attempt(recipe));now=16
+            position.idle=false;assert(not controller:attempt(recipe));position.idle=true
+            controller:update();now=19;assert(controller:attempt(recipe));assert(#sent==1)
+            position=nil;controller:update();assert(not controller.pending)
+            assert(not controller:attempt(recipe));assert(#sent==1)
+        ''')
+
+    def test_changed_slots_between_preview_and_send(self):
+        self.run_lua('''
+            local reads=0
+            env.snapshot=function()
+                reads=reads+1
+                if reads==2 then bag.slots[2].slot=8 end
+                return bag
+            end
+            assert(not controller:attempt(recipe));assert(#sent==0)
+            assert(controller.message:find('Inventory changed'))
+        ''')
+
+    def test_changed_context_before_send(self):
+        self.run_lua('''
+            local reads=0
+            env.context=function()reads=reads+1;if reads==2 then position.x=99 end;return context()end
+            assert(not controller:attempt(recipe));assert(#sent==0)
+        ''')
+
+    def test_timeout_send_error_and_manual_synthesis(self):
+        self.run_lua('''
+            env.send=function()error('queue error')end
+            assert(not controller:attempt(recipe));assert(controller.pending)
+            now=42;controller:update();assert(controller.pending)
+            now=44;controller:update();assert(not controller.pending)
+            assert(not controller:attempt(recipe));assert(#sent==0)
+            now=49;controller:observe_synthesis();assert(not controller:attempt(recipe))
+        ''')
+
+    def test_game_snapshot_and_send_adapter(self):
+        self.run_lua('''
+            game=require('game');game.ready=function()return true end
+            local rows={{Id=4101,Count=12,Flags=0,Price=0},{Id=0}}
+            local inventory={GetContainerCountMax=function()return 2 end,GetContainerItem=function(_,bag,slot)
+                assert(bag==0);return rows[slot]end}
+            local memory={GetInventory=function()return inventory end,
+                GetParty=function()return {GetMemberTargetIndex=function()return 1 end,
+                    GetMemberServerId=function()return 123 end,GetMemberZone=function()return 230 end}end,
+                GetEntity=function()return {GetStatus=function()return 0 end,GetHPPercent=function()return 100 end,
+                    GetLocalPositionX=function()return 1 end,GetLocalPositionY=function()return 2 end,
+                    GetLocalPositionZ=function()return 3 end}end}
+            AshitaCore={GetMemoryManager=function()return memory end,
+                GetResourceManager=function()return {GetItemById=function()return {Name={[1]='Water Crystal'},
+                    LogNameSingular={[1]='water crystal'}}end}end,
+                GetPacketManager=function()return {AddOutgoingPacket=function(_,id,p)
+                    assert(id==0x096 and #p==36);sent[#sent+1]=p end}end}
+            local s=game.craft_inventory();assert(s.free==1 and #s.slots==1 and s.slots[1].id==4101)
+            rows[1].Count=1;assert(s.slots[1].count==12)
+            assert(game.craft_context().idle)
+            game.send_synthesis(assert(craft.plan(recipe,bag)));assert(#sent==1)
+            rows[2]=nil;assert(game.craft_inventory()==nil)
+        ''')
+
+    def test_reference_order_keeps_ids_and_slots_together(self):
+        self.run_lua('''
+            local recipe
+            for _,r in ipairs(require('data.cooking').recipes)do
+                if r.outputs[1].name=='Boiled Crayfish' then recipe=r;break end
+            end
+            local bag={free=1,slots={slot(1,4096,1,'Fire Crystal'),slot(2,4472,1,'Crayfish'),
+                slot(3,936,1,'Rock Salt'),slot(4,4509,1,'Distilled Water')}}
+            local p=assert(craft.plan(recipe,bag))
+            -- Reference: Rock Salt, Crayfish, Distilled Water; wiki lists Crayfish first.
+            assert(u16(p,10)==936 and u16(p,12)==4472 and u16(p,14)==4509)
+            assert(p[27]==3 and p[28]==2 and p[29]==4)
+            assert(p[5]==craft.checksum(4096,936,3))
+        ''')
+
+    def test_button_click_sends_once_through_addon(self):
+        self.run_lua('''
+            os.time=function()return now end
+            addon={};T=function(x)return x end;ImGuiCond_FirstUseEver=1;ImGuiStyleVar_Alpha=1
+            package.preload.common=function()return {}end
+            package.preload.settings=function()return {load=function(x)x.query='Roasted Corn';return x end,
+                save=function()end,register=function()end}end
+            local bag={free=1,slots={slot(1,4096,1,'Fire Crystal'),slot(2,4490,1,'Millioncorn')}}
+            package.loaded.game={crafts={'Cooking'},bags={{0,'Inventory'}},ready=function()return true end,
+                skill=function()return 10 end,inventory=function()return {}end,craft_context=context,
+                craft_inventory=function()return bag end,send_synthesis=env.send}
+            package.preload.imgui=function()return setmetatable({
+                Begin=function()return true end,BeginChild=function()return true end,
+                CollapsingHeader=function()return true end,
+                Button=function(label)return label:find('Craft once',1,true)~=nil end},
+                {__index=function()return function()return false end end})end
+            events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
+            require('CookBook');events.d3d_present();assert(#sent==0)
+            now=16;events.d3d_present();assert(#sent==1)
+            events.d3d_present();assert(#sent==1)
+            events.packet_in({id=0x06F,data_modified=string.rep(string.char(0),36)})
+            events.d3d_present();assert(#sent==1)
+            events.packet_out({id=0x096});now=21;events.d3d_present();assert(#sent==1)
+        ''')
+
+if __name__ == '__main__':
+    unittest.main()

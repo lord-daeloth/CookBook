@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.1.0'
+addon.version = '0.2.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
@@ -8,6 +8,8 @@ local imgui = require('imgui')
 local settings = require('settings')
 local filter = require('filter')
 local game = require('game')
+local crafting = require('craft').new({now=os.time, context=game.craft_context,
+    snapshot=game.craft_inventory, send=game.send_synthesis})
 local data = require('data.cooking')
 local config = settings.load(T{
     visible = true, craft = 'Cooking', query = '', by_ingredient = false,
@@ -29,6 +31,7 @@ local function input(label, key, width)
     if imgui.InputText(label, value, 128) then config[key] = value[1]; save() end
 end
 local function draw()
+    local craft_inventory = game.craft_inventory()
     imgui.SetNextWindowSize({780, 620}, ImGuiCond_FirstUseEver)
     local open = {config.visible}
     if imgui.Begin('CookBook', open) then
@@ -63,6 +66,7 @@ local function draw()
         if imgui.Button('Refresh inventory') then next_scan = 0 end
         if os.time() >= next_scan then inventory, inventory_message = game.inventory(config.bags); next_scan = os.time() + 2 end
         if inventory_message then imgui.TextWrapped(inventory_message) end
+        if crafting.message ~= '' then imgui.TextWrapped(crafting.message) end
         imgui.Separator()
         if config.craft ~= 'Cooking' then
             imgui.TextWrapped(config.craft .. ' recipes are planned. Only Cooking data is included in this version.')
@@ -86,6 +90,13 @@ local function draw()
                             imgui.Text(('%s x%d | Have: %d'):format(ingredient.name, ingredient.count, owned))
                         end
                         imgui.TextDisabled('Key items and subcraft requirements are displayed, not checked.')
+                        local packet, reason = crafting:preview(recipe, craft_inventory)
+                        if not packet then imgui.PushStyleVar(ImGuiStyleVar_Alpha, 0.45) end
+                        local clicked = imgui.Button('Craft once##' .. recipe.id)
+                        if not packet then imgui.PopStyleVar() end
+                        if clicked and packet then crafting:attempt(recipe); next_scan = 0 end
+                        if reason then imgui.TextWrapped(reason) end
+                        imgui.TextDisabled('Uses ingredients in Inventory. One synthesis attempt per click.')
                     end
                 end
                 if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients.') end
@@ -110,7 +121,16 @@ ashita.events.register('command', 'cookbook_command', function(e)
     save()
 end)
 ashita.events.register('d3d_present', 'cookbook_present', function()
+    crafting:update()
     if not game.ready() then inventory = nil; next_scan = 0; return end
     if config.visible then draw() end
+end)
+ashita.events.register('packet_in', 'cookbook_synthesis_result', function(e)
+    if e.id == 0x06F and not e.blocked and not e.injected then
+        crafting:result(e.data_modified or e.data); next_scan = 0
+    end
+end)
+ashita.events.register('packet_out', 'cookbook_synthesis_observer', function(e)
+    if e.id == 0x096 and not e.blocked then crafting:observe_synthesis() end
 end)
 ashita.events.register('unload', 'cookbook_unload', save)

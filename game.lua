@@ -49,4 +49,46 @@ function M.inventory(selected)
     end
     return counts, #unavailable > 0 and ('Unavailable bags excluded: ' .. table.concat(unavailable, ', ')) or nil
 end
+function M.craft_context()
+    if not M.ready() then return nil end
+    local ok, context = pcall(function()
+        local memory = AshitaCore:GetMemoryManager()
+        local party, entity = memory:GetParty(), memory:GetEntity()
+        local index = party:GetMemberTargetIndex(0)
+        return {id=party:GetMemberServerId(0), zone=party:GetMemberZone(0),
+            idle=entity:GetStatus(index) == 0 and entity:GetHPPercent(index) > 0,
+            x=entity:GetLocalPositionX(index), y=entity:GetLocalPositionY(index), z=entity:GetLocalPositionZ(index)}
+    end)
+    if ok and context.id and context.id > 0 and context.zone and context.zone > 0 then return context end
+end
+function M.craft_inventory()
+    if not M.ready() then return nil end
+    local ok, snapshot = pcall(function()
+        local inv, resources = AshitaCore:GetMemoryManager():GetInventory(), AshitaCore:GetResourceManager()
+        local maximum = inv:GetContainerCountMax(0)
+        assert(maximum and maximum > 0 and maximum <= 80)
+        local result = {slots={}, free=0}
+        for slot = 1, maximum do
+            local item = inv:GetContainerItem(0, slot)
+            assert(item, 'Inventory slot unavailable')
+            if item.Id == 0 then result.free = result.free + 1
+            else
+                local resource = resources:GetItemById(item.Id)
+                assert(resource, 'Item resource unavailable')
+                local names = {}
+                for _, field in ipairs({'Name', 'LogNameSingular'}) do
+                    local name = resource[field] and resource[field][1]
+                    if name and name ~= '.' then names[#names + 1] = name end
+                end
+                result.slots[#result.slots + 1] = {slot=slot, id=item.Id, count=item.Count,
+                    flags=item.Flags, price=item.Price, names=names}
+            end
+        end
+        return result
+    end)
+    if ok then return snapshot end
+end
+function M.send_synthesis(packet)
+    return AshitaCore:GetPacketManager():AddOutgoingPacket(0x096, packet)
+end
 return M
