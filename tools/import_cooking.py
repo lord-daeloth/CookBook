@@ -1,4 +1,4 @@
-"""Import the rendered Cooking Crafted Items tables; never silently skip a recipe."""
+"""Import rendered Crafted Items tables for any of the eight crafts; never silently skip a recipe."""
 import argparse
 import hashlib
 import json
@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_URL = 'https://www.bg-wiki.com/ffxi/Cooking'
+CRYSTALS = {element+' Crystal' for element in ('Fire','Ice','Wind','Earth','Lightning','Water','Light','Dark')}
 
 def text(node):
     return ' '.join(node.get_text(' ', strip=True).split())
@@ -21,11 +22,13 @@ def item(value):
     name, count = match.groups()
     return {'name': name.strip(), 'count': int(count or 1)}
 
-def parse(html):
+def parse(html, craft='Cooking'):
     soup = BeautifulSoup(html, 'html.parser')
-    start = soup.find(id='Cooking_Crafted_Items')
+    start = soup.find(id=craft+'_Crafted_Items')
+    if start is None and craft=='Bonecraft':
+        start=soup.find(id='Bonecrafting_Crafted_Items')
     if start is None:
-        raise ValueError('Cooking Crafted Items section missing (possibly a challenge page).')
+        raise ValueError(craft+' Crafted Items section missing (possibly a challenge page).')
     recipes, errors, candidates = [], [], 0
     for element in start.parent.find_next_siblings():
         if element.name == 'h1':
@@ -41,9 +44,10 @@ def parse(html):
                 if len(cells) != 3:
                     raise ValueError('Expected three recipe columns')
                 requirements = text(cells[1])
-                level = re.search(r'Main Craft:\s*Cooking\s*-\s*\(([^)]*)\)', requirements)
+                craft_pattern='(?:Smithing|Blacksmithing)' if craft=='Smithing' else re.escape(craft)
+                level = re.search(r'Main Craft:\s*'+craft_pattern+r'\s*-\s*\(([^)]*)\)', requirements)
                 if not level:
-                    raise ValueError('Missing Cooking level: ' + requirements)
+                    raise ValueError('Missing '+craft+' level: ' + requirements)
                 label = level[1].strip()
                 if label and not re.fullmatch(r'\d+(?:\+|~\d+)?', label):
                     raise ValueError('Unrecognized level: ' + label)
@@ -56,13 +60,16 @@ def parse(html):
                 if not outputs or outputs[0]['quality'] != 'NQ':
                     raise ValueError('Missing NQ output')
                 ingredients = [item(text(li)) for li in cells[2].find_all('li')]
-                crystals = [x for x in ingredients if x['name'].endswith(' Crystal')]
+                crystals = [x for x in ingredients if x['name'] in CRYSTALS]
                 if len(crystals) != 1 or len(ingredients) < 2:
                     raise ValueError('Missing/ambiguous crystal or ingredients')
-                recipe = {'craft': 'Cooking', 'level': numbers[0] if numbers else -1,
+                recipe = {'craft': craft, 'level': numbers[0] if numbers else -1,
                           'level_label': label or 'Unknown',
                           'level_max': numbers[-1] if numbers else -1, 'outputs': outputs,
                           'ingredients': ingredients, 'requirements': requirements}
+                units=sum(x['count'] for x in ingredients if x['name'] not in CRYSTALS)
+                if units>8:
+                    recipe['warning']='Source lists more than eight ingredient units. Crafting is unavailable pending recipe verification.'
                 signature = json.dumps(recipe, sort_keys=True, ensure_ascii=False)
                 recipe['id'] = hashlib.sha256(signature.encode()).hexdigest()[:12]
                 recipes.append(recipe)
@@ -88,19 +95,23 @@ def lua(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--html', type=Path, help='Saved rendered HTML; avoids any network request')
-    parser.add_argument('--url', default=DEFAULT_URL, help='Actual source URL (also recorded for saved HTML)')
+    parser.add_argument('--craft', default='Cooking', choices=['Cooking','Alchemy','Bonecraft','Leathercraft','Clothcraft','Goldsmithing','Smithing','Woodworking'])
+    parser.add_argument('--url', help='Actual source URL (also recorded for saved HTML)')
     args = parser.parse_args()
+    preferred='https://www.bg-wiki.com/ffxi/'+args.craft
+    args.url=args.url or preferred
     raw = args.html.read_bytes() if args.html else urlopen(Request(args.url, headers={'User-Agent': 'CookBook recipe importer/0.1'}), timeout=30).read()
-    recipes, candidates = parse(raw)
-    data = {'source': args.url, 'preferred_source': DEFAULT_URL,
+    recipes, candidates = parse(raw,args.craft)
+    data = {'source': args.url, 'preferred_source': preferred,
             'retrieved_at': datetime.now(timezone.utc).isoformat(),
             'source_sha256': hashlib.sha256(raw).hexdigest(),
             'candidate_rows': candidates, 'recipe_count': len(recipes), 'recipes': recipes}
     output = ROOT / 'data'
     output.mkdir(exist_ok=True)
     # Parse and serialize everything before touching the last known good files.
-    serialized = {'cooking.json': json.dumps(data, ensure_ascii=False, indent=2) + '\n',
-                  'cooking.lua': '-- Generated by tools/import_cooking.py; see cooking.json for provenance.\nreturn ' + lua(data) + '\n'}
+    stem=args.craft.lower()
+    serialized = {stem+'.json': json.dumps(data, ensure_ascii=False, indent=2) + '\n',
+                  stem+'.lua': '-- Generated by tools/import_cooking.py; see corresponding JSON for provenance.\nreturn ' + lua(data) + '\n'}
     for name, content in serialized.items():
         temporary = output / (name + '.tmp')
         temporary.write_text(content, encoding='utf-8')

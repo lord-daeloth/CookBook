@@ -59,7 +59,7 @@ class CookBookTests(unittest.TestCase):
             AshitaCore={GetMemoryManager=function()return memory end,GetResourceManager=function()return {
               GetItemById=function()return {Name={[1]='Salt'},LogNameSingular={[1]='Salt'}}end}end}
             game=require('game');assert(game.skill('Cooking')==42)
-            local counts,msg=game.inventory({['0']=true,['5']=true,['7']=true})
+            local counts,msg=game.inventory({['0']=true,['5']=true,['7']=true,['1']=true,['2']=true,['4']=true,['9']=true})
             assert(counts.salt==6 and msg:find('Case'))
             counts=game.inventory({});assert(next(counts)==nil)
             player.GetIsZoning=function()return 1 end
@@ -85,13 +85,13 @@ class CookBookTests(unittest.TestCase):
         self.lua.execute('''
             addon={};T=function(x)return x end;ImGuiCond_FirstUseEver=1
             package.preload.common=function()return {}end
-            package.preload.settings=function()return {load=function(x)return x end,save=function()end,register=function()end}end
-            local children,windows=0,0
+            package.preload.settings=function()return {load=function(x)test_config=x;x.bags['1']=true;return x end,save=function()end,register=function()end}end
+            local children,windows,recipes_drawn=0,0,0
             package.preload.imgui=function()return setmetatable({
               Begin=function()windows=windows+1;return true end,End=function()windows=windows-1 end,
               BeginChild=function()children=children+1;return true end,EndChild=function()children=children-1 end,
               CollapsingHeader=function(label)
-                if label:find('Lv.',1,true) then assert(label:find(' | 0 max###',1,true)) end
+                if label:find('Lv.',1,true) then recipes_drawn=recipes_drawn+1;assert(label:find(' | 0 max###',1,true)) end
                 return true end}, {__index=function()return function()return false end end})end
             package.loaded.game={crafts={'Cooking','Alchemy'},bags={{0,'Inventory'}},ready=function()return true end,
               skill=function()return 20 end,inventory=function()return {}end,
@@ -99,6 +99,11 @@ class CookBookTests(unittest.TestCase):
               gather_inventory=function()return nil end}
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
             require('CookBook');events.d3d_present();assert(children==0 and windows==0)
+            assert(test_config.bags['1']==nil)
+            for craft,data in pairs(require('data.catalog')) do
+                test_config.craft=craft;local before=recipes_drawn;events.d3d_present()
+                assert(recipes_drawn-before==#data.recipes)
+            end
             local e={command='/cb hide'};events.command(e);assert(e.blocked)
             events.d3d_present();events.command({command='/cb show'});events.d3d_present()
             assert(children==0 and windows==0)

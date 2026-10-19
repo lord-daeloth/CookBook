@@ -2,7 +2,7 @@ local normalize = require('filter').normalize
 local M = {}
 M.crafts = {'Cooking', 'Alchemy', 'Bonecraft', 'Leathercraft', 'Clothcraft', 'Goldsmithing', 'Smithing', 'Woodworking'}
 local skill_ids = {Woodworking=1, Smithing=2, Goldsmithing=3, Clothcraft=4, Leathercraft=5, Bonecraft=6, Alchemy=7, Cooking=8}
-M.bags = {{0,'Inventory'}, {5,'Satchel'}, {6,'Sack'}, {7,'Case'}, {1,'Mog Safe'}, {9,'Mog Safe 2'}, {2,'Storage'}, {4,'Mog Locker'}}
+M.bags = {{0,'Inventory'}, {5,'Satchel'}, {6,'Sack'}, {7,'Case'}}
 function M.ready()
     local ok, ready = pcall(function()
         local memory = AshitaCore:GetMemoryManager()
@@ -63,6 +63,7 @@ function M.craft_context()
 end
 function M.craft_inventory(container)
     container = container or 0
+    if container~=0 and container~=5 and container~=6 and container~=7 then return nil end
     if not M.ready() then return nil end
     local ok, snapshot = pcall(function()
         local inv, resources = AshitaCore:GetMemoryManager():GetInventory(), AshitaCore:GetResourceManager()

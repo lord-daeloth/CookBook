@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 from lupa.lua51 import LuaRuntime
+from import_cooking import CRYSTALS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,16 +18,18 @@ def main():
     # The reference is a data table. Give its chunk no globals or file/network APIs.
     read_table = lua.eval('function(s) local f=assert(loadstring(s));setfenv(f,{});return f() end')
     reference = read_table(raw.decode('utf-8-sig'))
-    data = json.loads((ROOT / 'data/cooking.json').read_text(encoding='utf-8'))
+    recipes=[]
+    for craft in ('cooking','alchemy','bonecraft','leathercraft','clothcraft','goldsmithing','smithing','woodworking'):
+        recipes.extend(json.loads((ROOT / ('data/'+craft+'.json')).read_text(encoding='utf-8'))['recipes'])
     overrides, matches = {}, 0
-    for recipe in data['recipes']:
+    for recipe in recipes:
         other = reference[recipe['outputs'][0]['name']]
         if other is None:
             continue
-        crystals = [x['name'] for x in recipe['ingredients'] if x['name'].endswith(' Crystal')]
+        crystals = [x['name'] for x in recipe['ingredients'] if x['name'] in CRYSTALS]
         if crystals != [other['crystal']]:
             continue
-        ingredients = [x['name'] for x in recipe['ingredients'] if not x['name'].endswith(' Crystal') for _ in range(x['count'])]
+        ingredients = [x['name'] for x in recipe['ingredients'] if x['name'] not in CRYSTALS for _ in range(x['count'])]
         original = [other['ingredients'][i] for i in range(1, len(other['ingredients']) + 1)]
         if Counter(ingredients) != Counter(original):
             continue

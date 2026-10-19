@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.5.0'
+addon.version = '0.6.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
@@ -14,7 +14,7 @@ local gathering = require('gather').new({now=os.time,context=game.craft_context,
     snapshot=game.gather_inventory,send=game.send_move,blocked=function()return crafting:reason()end})
 local batch = require('batch').new({now=os.time,context=game.craft_context,
     stored=game.gather_inventory,inventory=game.craft_inventory},crafting,gathering)
-local data = require('data.cooking')
+local catalog = require('data.catalog')
 local config = settings.load(T{
     visible = true, craft = 'Cooking', query = '', by_ingredient = false,
     minimum = '', maximum = '', player_level = false, ahead = '5', have = false,
@@ -22,9 +22,13 @@ local config = settings.load(T{
     bags = {['0']=true, ['5']=true, ['6']=true, ['7']=true},
 })
 local inventory, inventory_message, next_scan = nil, nil, 0
+local function remove_restricted_bags()
+    for _,id in ipairs({'1','2','4','9'}) do config.bags[id]=nil end
+end
+remove_restricted_bags()
 local function save() settings.save() end
 settings.register('settings', 'cookbook_settings', function(updated)
-    if updated then config = updated; inventory = nil; next_scan = 0 end
+    if updated then config = updated; remove_restricted_bags(); inventory = nil; next_scan = 0 end
 end)
 local function checkbox(label, key)
     local value = {config[key]}
@@ -72,7 +76,7 @@ local function draw()
                 if imgui.Checkbox(bag[2], value) then config.bags[key] = value[1]; next_scan = 0; save() end
                 if bag[1] ~= 7 and bag[1] ~= 4 then imgui.SameLine() end
             end
-            imgui.TextWrapped('Counts client-visible items across selected bags. Move stored ingredients into Inventory to synthesize. Remote bags may be incomplete until loaded by the game. Temporary items and wardrobes are excluded.')
+            imgui.TextWrapped('Counts items across selected Inventory, Satchel, Sack and Case bags. Gathering moves ingredients into Inventory before crafting.')
         end
         if imgui.Button('Refresh inventory') then next_scan = 0 end
         if os.time() >= next_scan then inventory, inventory_message = game.inventory(config.bags); next_scan = os.time() + 2 end
@@ -83,9 +87,9 @@ local function draw()
         if batch.active and imgui.Button('Stop crafting') then batch:cancel() end
         if gathering.active and imgui.Button('Cancel gathering') then gathering:cancel() end
         imgui.Separator()
-        if config.craft ~= 'Cooking' then
-            imgui.TextWrapped(config.craft .. ' recipes are planned. Only Cooking data is included in this version.')
-            imgui.TextWrapped('Reference: https://www.bg-wiki.com/ffxi/' .. config.craft)
+        local data=catalog[config.craft]
+        if not data then
+            imgui.TextWrapped('Select a crafting skill to browse its recipes.')
         else
             local results, error = filter.select(data.recipes, config, skill, inventory)
             if error then imgui.TextWrapped(error) end
@@ -100,6 +104,7 @@ local function draw()
                     local label = ('Lv. %s | %s x%d | %s max###%s'):format(
                         recipe.level_label, nq.name, nq.count, maximum == nil and '?' or tostring(maximum), recipe.id)
                     if imgui.CollapsingHeader(label) then
+                        if recipe.warning then imgui.TextWrapped(recipe.warning) end
                         imgui.TextWrapped(recipe.requirements)
                         for _, output in ipairs(recipe.outputs) do
                             imgui.Text(('%s: %s x%d'):format(output.quality, output.name, output.count))

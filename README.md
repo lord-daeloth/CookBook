@@ -1,13 +1,26 @@
 # CookBook
 
-An Ashita v4 offline recipe browser. Cooking has 516 starter recipes; Alchemy,
-Bonecraft, Leathercraft, Clothcraft, Goldsmithing, Smithing and Woodworking are placeholders.
+An Ashita v4 offline recipe browser with 4,134 provisional recipes across eight crafts.
+
+| Craft | Recipes |
+| --- | ---: |
+| Cooking | 516 |
+| Alchemy | 560 |
+| Bonecraft | 363 |
+| Leathercraft | 446 |
+| Clothcraft | 519 |
+| Goldsmithing | 628 |
+| Smithing | 596 |
+| Woodworking | 506 |
+
+All crafts support searching, skill filters, ingredient counts, gathering and the
+bounded Craft button. Key items/subcraft requirements are displayed, not validated.
 
 ## Install and use
 
 Extract the release ZIP into `Ashita/addons`, or copy this folder to
-`Ashita/addons/CookBook`. Runtime files are the root Lua files, `data/cooking.lua`,
-`data/craft_order.lua` and `THIRD_PARTY_NOTICES.txt`. In game:
+`Ashita/addons/CookBook`. Runtime files are the root Lua files, all `data/*.lua`
+files and `THIRD_PARTY_NOTICES.txt`. In game:
 
 ```text
 /addon load CookBook
@@ -30,7 +43,7 @@ through Ashita's settings library.
   not a guarantee of skillups or synthesis success; gear/support are not included.
 - Have ingredients includes the crystal and required quantities for one synthesis,
   aggregated across selected bags. Inventory, Satchel, Sack and Case are selected
-  initially; Safe, Safe 2, Storage and Locker can be included. Counts refresh every
+  initially; these are the only supported bags. Counts refresh every
   two seconds while visible and can be refreshed manually.
 - Expand a recipe for NQ/HQ yields, requirements, owned ingredient counts and a
   **Craft** button. The shared Craft attempts slider selects 1–6 attempts (0.5.0).
@@ -41,8 +54,9 @@ through Ashita's settings library.
   It is not the output quantity or a success guarantee. Unlike Gather max sets,
   it does not cap the count for Inventory space or restrict it to portable bags.
 
-Storage reflects client-loaded data; remote bags can be incomplete or stale until
-the game loads them. Items must be moved to Inventory before synthesis. Temporary
+Storage reflects client-loaded data. Version 0.6.0 removes Mog Safe, Safe 2, Storage
+and Locker entirely, including old saved selections. No browsing, gathering or
+crafting scan uses those bags. Items must be in Inventory before synthesis. Temporary
 items, wardrobes, delivery boxes and other characters are not scanned. Item names
 are matched against English short and singular resource names; unmatched wiki names
 conservatively count as missing. Key items, subcrafts and access restrictions are
@@ -57,8 +71,8 @@ Inventory capacity. The UI shows that target. Setting 1 gives one attempt.
 
 Missing ingredients and crystals are gathered for the entire target first. Crafting
 starts only after the transfers are confirmed and Inventory has settled. Inventory
-is always included, even if excluded from browsing; nonportable bags remain
-browse-only. Leave room for ingredients plus one result slot and stand idle for
+is always included, even if excluded from browsing. Leave room for ingredients
+plus one result slot and stand idle for
 two seconds. Normal success/failure/HQ rules apply and materials can be consumed.
 
 The six-attempt ceiling is enforced in the batch controller, not just the slider.
@@ -99,8 +113,8 @@ Expand a recipe and click **Gather ingredients** to bring the missing crystal an
 ingredient quantities for **one synthesis** into Inventory. Enable the desired
 Satchel, Sack and Case bags under Storage selection; they are considered in that
 order. Inventory is always counted, even when excluded from the browsing filter.
-Safe, Safe 2, Storage and Locker remain browse-only in this version because their
-access depends on location. Gathering never opens clusters or starts crafting.
+Safe, Safe 2, Storage and Locker are unsupported. Standalone gathering never opens
+clusters or starts crafting.
 
 Before moving anything, CookBook checks that all materials are present and there
 is capacity for the ingredients plus one free slot for the result. It uses existing
@@ -143,16 +157,17 @@ attempts, not output items: normal yield and HQ results determine output quantit
 
 ## Data and provenance
 
-The requested source is [BG Wiki Cooking](https://www.bg-wiki.com/ffxi/Cooking).
-During initial development on 2026-10-19, both direct access (HTTP 403) and browser
-access were blocked by site verification. The bundled **provisional** dataset was
-therefore imported from [PegasusXI Cooking](https://pegasusxi.com/wiki/Cooking),
-which exposes the same three-column Cooking Crafted Items layout. It has **not**
+The requested sources are the eight BG Wiki craft pages listed below. On
+2026-10-19 BG Wiki direct access was blocked, and Cooking browser access was also
+blocked by site verification. The bundled **provisional** datasets were therefore
+imported from the corresponding PegasusXI craft pages (for example,
+[Cooking](https://pegasusxi.com/wiki/Cooking) and [Alchemy](https://pegasusxi.com/wiki/Alchemy)),
+which expose the three-column Crafted Items layout. The data has **not**
 been verified against BG Wiki or CatsEyeXI server recipes. This fallback is labeled
 in the UI and in the data, not represented as a successful BG Wiki scrape.
 
-`data/cooking.json` is the readable normalized dataset. `data/cooking.lua` is the
-generated runtime version, requiring no network or Python in game. Metadata records
+Each `data/<craft>.json` is a readable normalized dataset. Its `.lua` counterpart
+is the generated runtime version, requiring no network or Python in game. Metadata records
 the actual URL, preferred URL, retrieval timestamp, source SHA-256 and row counts.
 Ingredients retain quantities, alternate recipes retain separate stable IDs, and
 the complete requirements text preserves key items and subcrafts.
@@ -161,12 +176,18 @@ Uncertain level labels such as `98+` and `105~106` remain visible; filtering use
 their lower bound. Unknown levels appear only with both manual bounds blank and
 player-level mode off. Retail/tome recipes above 110 remain in the source data.
 
-## Refreshing the Cooking data
+The source's Nagan recipe lists nine ingredient units; it is retained with a visible
+warning and cannot be crafted or gathered until verified. Elemental synthesis
+crystals are distinguished from materials such as Emerald Crystal. Source errors
+are not silently corrected. Desynthesis and Crafted Sets sections are not imported.
+
+## Refreshing recipe data
 
 Requires Python 3 and `pip install -r requirements-dev.txt` (lupa is for tests).
 
 ```powershell
 python tools/import_cooking.py
+python tools/import_cooking.py --craft Alchemy
 # Or use a saved, rendered BG Wiki page when automated access is blocked:
 python tools/import_cooking.py --html sources/Cooking.html --url https://www.bg-wiki.com/ffxi/Cooking
 # Optional: rebuild exact-match ordering from the supplied Windower addon:
@@ -191,7 +212,7 @@ packet layout/checksum, stack allocation, revalidation, movement/zoning, duplica
 clicks, result/timeout handling and mocked addon rendering. Live Ashita UI and
 client synthesis behavior still require an in-game smoke test.
 
-## Future craft sources
+## Preferred craft sources
 
 - https://www.bg-wiki.com/ffxi/Alchemy
 - https://www.bg-wiki.com/ffxi/Bonecraft
