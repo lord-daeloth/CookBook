@@ -70,6 +70,20 @@ class CookBookTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             importer.parse('<html>Just a moment...</html>')
 
+    def test_flour_resource_aliases_count_each_stack_once(self):
+        self.lua.execute('''
+            local game=require('game');game.ready=function()return true end
+            AshitaCore={GetMemoryManager=function()return {GetInventory=function()return {
+                GetContainerCountMax=function()return 1 end,
+                GetContainerItem=function()return {Id=1,Count=12}end}end}end,
+                GetResourceManager=function()return {GetItemById=function()return {
+                    Name={[1]="San d'Or. Flour"},LogNameSingular={[1]="San d'Orian Flour"}}end}end}
+            local counts=game.inventory({['0']=true})
+            assert(counts[f.normalize("San d'Orian Flour")]==12)
+            assert(f.normalize("San d'Or. Flour")==f.normalize("San d'Orian Flour"))
+            assert(f.normalize("San d'Or. Flour")~=f.normalize('Imperial Flour'))
+        ''')
+
     def test_import_variants_and_uncertainty(self):
         def row(level, ingredient):
             return f'<tr><td><ul><li>NQ: Food x2</li><li>HQ1: Better Food x 4</li></ul></td><td>Main Craft: Cooking - ({level}) Key Item: Test</td><td><ul><li>Fire Crystal</li><li>{ingredient}</li></ul></td></tr>'

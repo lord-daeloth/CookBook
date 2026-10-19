@@ -4,9 +4,7 @@ local reference_order = require('data.craft_order')
 local crystals = {['Fire Crystal']=4096, ['Ice Crystal']=4097, ['Wind Crystal']=4098,
     ['Earth Crystal']=4099, ['Lightning Crystal']=4100, ['Water Crystal']=4101,
     ['Light Crystal']=4102, ['Dark Crystal']=4103}
-local function key(name)
-    return (name or ''):lower():gsub('^%s+', ''):gsub('%s+$', ''):gsub('%s+', ' ')
-end
+local key = require('item_names').key
 local function integer(n, low, high)
     return type(n) == 'number' and n == math.floor(n) and n >= low and n <= high
 end

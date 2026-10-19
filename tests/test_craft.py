@@ -86,6 +86,30 @@ class CraftTests(unittest.TestCase):
             assert(not controller.pending and #sent==1)
         ''')
 
+    def test_tortilla_short_flour_name_crafting_and_gathering(self):
+        self.run_lua('''local recipe
+            for _,r in ipairs(require('data.cooking').recipes) do
+                if r.outputs[1].name=='Tortilla' then recipe=r end
+            end
+            assert(recipe)
+            local inventory={free=10,slots={}};local counts={};local flour
+            local f=require('filter')
+            for i,ing in ipairs(recipe.ingredients) do
+                local name=ing.name
+                if name=="San d'Orian Flour" then name="San d'Or. Flour";flour=i end
+                inventory.slots[i]=slot(i,i==1 and 4096 or 5000+i,12,name)
+                inventory.slots[i].stack=12
+                counts[f.normalize(name)]=12
+            end
+            assert(flour and f.have(recipe,counts) and f.max_sets(recipe,counts)==12)
+            assert(craft.plan(recipe,inventory))
+            local stored={inventory={free=10,slots={}},bags={[5]=inventory}}
+            local g=require('gather');assert(g.plan(recipe,stored,6))
+            -- Distinct IDs sharing a canonical name remain ambiguous, not interchangeable.
+            inventory.slots[#inventory.slots+1]=slot(20,9999,1,"San d'Orian Flour")
+            assert(not craft.plan(recipe,inventory));assert(not g.plan(recipe,stored,1))
+        ''')
+
     def test_unavailable_crystal_locked_bazaar_and_full_bag(self):
         self.run_lua('''
             bag.slots[1].id=4100;assert(not craft.plan(recipe,bag));bag.slots[1].id=4101

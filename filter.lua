@@ -1,7 +1,8 @@
 local M = {}
 local leveling = require('leveling')
+local item_names = require('item_names')
 function M.normalize(value)
-    return (value or ''):lower():gsub('[%p%s]', '')
+    return item_names.key(value):gsub('[%p%s]', '')
 end
 function M.required(recipe)
     local result = {}

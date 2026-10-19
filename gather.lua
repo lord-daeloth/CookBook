@@ -1,5 +1,5 @@
 local M = {}
-local function key(s) return s:lower():gsub('^%s+', ''):gsub('%s+$', ''):gsub('%s+', ' ') end
+local key = require('item_names').key
 local function usable(s) return s.flags == 0 and s.price == 0 and s.count > 0 end
 local function total(bag, id)
     local n=0

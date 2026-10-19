@@ -7,6 +7,7 @@ from import_craft_order import ingredient_order
 
 class OrderTests(unittest.TestCase):
     def test_explicit_alias_and_duplicate_allocation(self):
+        self.assertEqual(ingredient_order(["San d'Orian Flour",'Salt'],['Salt',"San d'Or. Flour"]),[2,1])
         self.assertEqual(ingredient_order(
             ['Black Bread','Apple Vinegar','La Theine Cabbage'],
             ['Apple Vinegar','Black Bread','La Theine Cbg.']),[2,1,3])

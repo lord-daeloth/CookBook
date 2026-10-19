@@ -10,7 +10,7 @@ from import_cooking import CRYSTALS
 ROOT = Path(__file__).resolve().parents[1]
 
 # Explicit full/short item-name equivalences only; never fuzzy-match ingredients.
-ALIASES = {'La Theine Cbg.': 'La Theine Cabbage'}
+ALIASES = {'La Theine Cbg.': 'La Theine Cabbage', "San d'Or. Flour": "San d'Orian Flour"}
 
 def ingredient_order(ingredients, original):
     ingredients = [ALIASES.get(name, name) for name in ingredients]

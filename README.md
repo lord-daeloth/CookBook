@@ -165,6 +165,13 @@ attempts, not output items: normal yield and HQ results determine output quantit
 
 ## Data and provenance
 
+Version 0.8.3 recognizes `San d'Or. Flour` as `San d'Orian Flour` across inventory
+counts, gathering and crafting, along with the cabbage alias. Matching uses an
+explicit shared alias table, not fuzzy name guesses; two different item IDs that
+resolve to the same name still block actions as ambiguous. Resource short/long
+names do not double-count a stack. Reference packet orders are also regenerated
+with the flour alias, without changing recipe ingredients or quantities.
+
 Version 0.8.2 fixes Salmon Sub's outgoing ingredient order. The reference uses
 `La Theine Cbg.` while the wiki uses `La Theine Cabbage`; the order importer now
 recognizes this explicit alias while still requiring identical item quantities
