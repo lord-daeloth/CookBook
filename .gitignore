@@ -1,0 +1,5 @@
+.devdeps/
+__pycache__/
+*.pyc
+sources/*.html
+config/

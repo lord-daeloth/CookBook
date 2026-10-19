@@ -1,0 +1,52 @@
+local M = {}
+function M.normalize(value)
+    return (value or ''):lower():gsub('[%p%s]', '')
+end
+function M.required(recipe)
+    local result = {}
+    for _, ingredient in ipairs(recipe.ingredients) do
+        local key = M.normalize(ingredient.name)
+        result[key] = (result[key] or 0) + ingredient.count
+    end
+    return result
+end
+function M.have(recipe, inventory)
+    if not inventory then return false end
+    for name, count in pairs(M.required(recipe)) do
+        if (inventory[name] or 0) < count then return false end
+    end
+    return true
+end
+function M.range(options, skill)
+    if options.player_level then
+        if skill == nil then return nil, nil, 'Player skill unavailable.' end
+        local ahead = tonumber(options.ahead)
+        if not ahead or ahead < 0 or ahead > 110 or ahead % 1 ~= 0 then
+            return nil, nil, 'Levels above must be a whole number from 0 to 110.'
+        end
+        return math.floor(skill), math.min(150, math.floor(skill) + ahead)
+    end
+    local low = options.minimum == '' and 0 or tonumber(options.minimum)
+    local high = options.maximum == '' and 150 or tonumber(options.maximum)
+    if not low or not high or low < 0 or high > 150 or low > high or low % 1 ~= 0 or high % 1 ~= 0 then
+        return nil, nil, 'Enter whole levels from 0 to 150, with minimum <= maximum.'
+    end
+    return low, high
+end
+function M.select(recipes, options, skill, inventory)
+    local low, high, error = M.range(options, skill)
+    if error then return {}, error end
+    local result, query = {}, (options.query or ''):lower()
+    for _, recipe in ipairs(recipes) do
+        local unknown = recipe.level < 0 and not options.player_level and options.minimum == '' and options.maximum == ''
+        if recipe.craft == options.craft and (unknown or (recipe.level >= low and recipe.level <= high)) then
+            local matches = query == ''
+            for _, entry in ipairs(options.by_ingredient and recipe.ingredients or recipe.outputs) do
+                if entry.name:lower():find(query, 1, true) then matches = true end
+            end
+            if matches and (not options.have or M.have(recipe, inventory)) then result[#result + 1] = recipe end
+        end
+    end
+    return result
+end
+return M

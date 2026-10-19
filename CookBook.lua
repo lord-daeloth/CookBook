@@ -1,0 +1,116 @@
+addon.name = 'CookBook'
+addon.author = 'Daeloth'
+addon.version = '0.1.0'
+addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
+
+require('common')
+local imgui = require('imgui')
+local settings = require('settings')
+local filter = require('filter')
+local game = require('game')
+local data = require('data.cooking')
+local config = settings.load(T{
+    visible = true, craft = 'Cooking', query = '', by_ingredient = false,
+    minimum = '', maximum = '', player_level = false, ahead = '5', have = false,
+    bags = {['0']=true, ['5']=true, ['6']=true, ['7']=true},
+})
+local inventory, inventory_message, next_scan = nil, nil, 0
+local function save() settings.save() end
+settings.register('settings', 'cookbook_settings', function(updated)
+    if updated then config = updated; inventory = nil; next_scan = 0 end
+end)
+local function checkbox(label, key)
+    local value = {config[key]}
+    if imgui.Checkbox(label, value) then config[key] = value[1]; save() end
+end
+local function input(label, key, width)
+    local value = {config[key]}
+    imgui.SetNextItemWidth(width or 160)
+    if imgui.InputText(label, value, 128) then config[key] = value[1]; save() end
+end
+local function draw()
+    imgui.SetNextWindowSize({780, 620}, ImGuiCond_FirstUseEver)
+    local open = {config.visible}
+    if imgui.Begin('CookBook', open) then
+        imgui.SetNextItemWidth(200)
+        if imgui.BeginCombo('Crafting skill', config.craft) then
+            for _, craft in ipairs(game.crafts) do
+                if imgui.Selectable(craft, config.craft == craft) then config.craft = craft; save() end
+            end
+            imgui.EndCombo()
+        end
+        input('Search', 'query', 300)
+        imgui.SameLine(); checkbox('Search ingredients', 'by_ingredient')
+        checkbox('Use player skill level', 'player_level')
+        local skill = game.skill(config.craft)
+        if config.player_level then
+            input('Levels above player skill', 'ahead', 90)
+            local low, high = filter.range(config, skill)
+            if low then imgui.Text(('Current: %d | Showing: %d-%d'):format(skill, low, high)) end
+        else
+            input('Minimum level', 'minimum', 90); imgui.SameLine(); input('Maximum level', 'maximum', 90)
+        end
+        checkbox('Have ingredients (including crystal)', 'have')
+        if imgui.CollapsingHeader('Storage selection') then
+            for _, bag in ipairs(game.bags) do
+                local key = tostring(bag[1])
+                local value = {config.bags[key] == true}
+                if imgui.Checkbox(bag[2], value) then config.bags[key] = value[1]; next_scan = 0; save() end
+                if bag[1] ~= 7 and bag[1] ~= 4 then imgui.SameLine() end
+            end
+            imgui.TextWrapped('Counts client-visible items across selected bags. Move stored ingredients into Inventory to synthesize. Remote bags may be incomplete until loaded by the game. Temporary items and wardrobes are excluded.')
+        end
+        if imgui.Button('Refresh inventory') then next_scan = 0 end
+        if os.time() >= next_scan then inventory, inventory_message = game.inventory(config.bags); next_scan = os.time() + 2 end
+        if inventory_message then imgui.TextWrapped(inventory_message) end
+        imgui.Separator()
+        if config.craft ~= 'Cooking' then
+            imgui.TextWrapped(config.craft .. ' recipes are planned. Only Cooking data is included in this version.')
+            imgui.TextWrapped('Reference: https://www.bg-wiki.com/ffxi/' .. config.craft)
+        else
+            local results, error = filter.select(data.recipes, config, skill, inventory)
+            if error then imgui.TextWrapped(error) end
+            imgui.Text(('%d / %d recipes'):format(#results, #data.recipes))
+            if imgui.BeginChild('recipes', {0, -65}, true) then
+                for _, recipe in ipairs(results) do
+                    local nq = recipe.outputs[1]
+                    local label = ('Lv. %s | %s x%d##%s'):format(recipe.level_label, nq.name, nq.count, recipe.id)
+                    if imgui.CollapsingHeader(label) then
+                        imgui.TextWrapped(recipe.requirements)
+                        for _, output in ipairs(recipe.outputs) do
+                            imgui.Text(('%s: %s x%d'):format(output.quality, output.name, output.count))
+                        end
+                        imgui.Separator()
+                        for _, ingredient in ipairs(recipe.ingredients) do
+                            local owned = inventory and inventory[filter.normalize(ingredient.name)] or 0
+                            imgui.Text(('%s x%d | Have: %d'):format(ingredient.name, ingredient.count, owned))
+                        end
+                        imgui.TextDisabled('Key items and subcraft requirements are displayed, not checked.')
+                    end
+                end
+                if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients.') end
+            end
+            imgui.EndChild()
+            imgui.TextWrapped('Starter source: ' .. data.source .. ' | CatsEyeXI recipes may differ.')
+            imgui.TextWrapped('Uncertain levels use their lower bound; unknown levels appear only with both level boxes blank.')
+        end
+    end
+    imgui.End()
+    if not open[1] then config.visible = false; save() end
+end
+ashita.events.register('command', 'cookbook_command', function(e)
+    local root, arg = e.command:lower():match('^%s*(%S+)%s*(.-)%s*$')
+    if root ~= '/cookbook' and root ~= '/cb' then return end
+    e.blocked = true
+    if arg == '' then config.visible = not config.visible
+    elseif arg == 'show' then config.visible = true
+    elseif arg == 'hide' then config.visible = false
+    elseif arg == 'refresh' then next_scan = 0
+    else print('[CookBook] /cb [show|hide|refresh]') end
+    save()
+end)
+ashita.events.register('d3d_present', 'cookbook_present', function()
+    if not game.ready() then inventory = nil; next_scan = 0; return end
+    if config.visible then draw() end
+end)
+ashita.events.register('unload', 'cookbook_unload', save)
