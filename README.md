@@ -93,9 +93,9 @@ The addon reserves exact quantities across stacks, excludes locked/equipped and
 bazaar items, and re-reads player state and inventory slots immediately before
 sending. Crafting name matches are exact English short/singular resource names
 (case/spacing ignored), not fuzzy matches. An unknown or ambiguous name disables
-crafting for that recipe. Packet ingredients preserve wiki order except for exact
-matches with the supplied Windower Craft reference; `data/craft_order.lua` records
-those reference order corrections without changing recipe ingredients.
+crafting for that recipe. Packet ingredients are sorted by resolved item ID,
+with each inventory slot kept paired to its item. Recipe display order does not
+control packet order; the checksum uses the first item after sorting.
 
 Only one synthesis can be pending. Before each remaining attempt, CookBook waits
 for a result, at least four seconds for inventory updates, confirmed crystal
@@ -164,6 +164,30 @@ still gathers one set. Neither button starts crafting. “Sets” means synthesi
 attempts, not output items: normal yield and HQ results determine output quantity.
 
 ## Data and provenance
+
+### General packet ordering and item-name audit (0.9.0)
+
+Crafting now sorts resolved ingredient IDs in ascending order, keeping inventory
+slots paired, before computing the checksum. LSB enforces this ordering in its
+recipe schema. This replaces the per-recipe reference-order fallback and handles
+alternate recipes and custom ingredients using their live client IDs. The six-
+attempt cap and gathering/revalidation safeguards are unchanged.
+
+The [full LSB audit](data/LSB_ORDER_AUDIT.md) covers all 4,232 entries and lists every
+unmatched recipe. It found 482 resolved entries whose previous packet order was
+different, including 471 exact LSB matches. It also generates 1,113 explicit
+resource-name aliases used consistently by inventory counting, gathering and
+crafting. Many are long-form resource names, not distinct affected recipes.
+Unknown/ambiguous names and CatsEye-only materials are not guessed. An LSB match
+does not prove that CatsEye implements that recipe unchanged.
+
+`data/craft_order.lua` and the old order-import tool are retained for historical
+comparison only; the runtime no longer loads or ships that table. Do not run the
+old order importer as part of normal recipe updates. Use the pinned source files
+and reproduction instructions in the audit report to refresh the new audit and
+`data/item_aliases.lua`.
+
+### Earlier targeted fixes
 
 Version 0.8.4 adds an exact-variant packet-order correction for level-28 Vegetable
 Gruel (Tarutaru Rice/Batagreens). Its upstream LandSandBoat reference and item
@@ -298,8 +322,8 @@ python tools/import_cooking.py
 python tools/import_cooking.py --craft Alchemy
 # Or use a saved, rendered BG Wiki page when automated access is blocked:
 python tools/import_cooking.py --html sources/Cooking.html --url https://www.bg-wiki.com/ffxi/Cooking
-# Optional: rebuild exact-match ordering from the supplied Windower addon:
-python tools/import_craft_order.py path/to/craft/recipes.lua
+# Refresh the item alias audit using the pinned inputs described in the audit report:
+python tools/audit_lsb_orders.py
 ```
 
 The default URL is BG Wiki. The importer accepts rendered HTML, not MediaWiki

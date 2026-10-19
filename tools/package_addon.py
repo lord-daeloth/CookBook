@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 CRAFTS=('cooking','alchemy','bonecraft','leathercraft','clothcraft','goldsmithing','smithing','woodworking')
 FILES = ('CookBook.lua', 'craft.lua', 'batch.lua', 'gather.lua', 'filter.lua', 'game.lua', 'item_names.lua',
-         'recipes.lua', 'leveling.lua', 'data/leveling.lua', 'data/catseye.lua', 'data/catalog.lua', 'data/craft_order.lua', 'THIRD_PARTY_NOTICES.txt') + tuple('data/'+craft+'.lua' for craft in CRAFTS)
+         'recipes.lua', 'leveling.lua', 'data/leveling.lua', 'data/item_aliases.lua', 'data/catseye.lua', 'data/catalog.lua', 'THIRD_PARTY_NOTICES.txt') + tuple('data/'+craft+'.lua' for craft in CRAFTS)
 
 def main():
     version = re.search(r"addon.version = '([^']+)'", (ROOT / 'CookBook.lua').read_text())[1]

@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.8.4'
+addon.version = '0.9.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')

@@ -1,6 +1,5 @@
 -- Synthesis packet checksum adapted from Mojo's Craft; see THIRD_PARTY_NOTICES.txt.
 local M = {}
-local reference_order = require('data.craft_order')
 local crystals = {['Fire Crystal']=4096, ['Ice Crystal']=4097, ['Wind Crystal']=4098,
     ['Earth Crystal']=4099, ['Lightning Crystal']=4100, ['Water Crystal']=4101,
     ['Light Crystal']=4102, ['Dark Crystal']=4103}
@@ -60,16 +59,20 @@ function M.plan(recipe, snapshot)
         end
     end
     if not crystal or #ids < 1 or #ids > 8 then return nil, 'Recipe needs one crystal and 1-8 ingredient units.' end
-    local order = recipe.id and reference_order[recipe.id]
-    if order then
-        local reordered_ids, reordered_slots, seen = {}, {}, {}
-        if #order ~= #ids then return nil, 'Recipe order data is invalid.' end
-        for i, index in ipairs(order) do
-            if not integer(index, 1, #ids) or seen[index] then return nil, 'Recipe order data is invalid.' end
-            reordered_ids[i], reordered_slots[i], seen[index] = ids[index], slots[index], true
-        end
-        ids, slots = reordered_ids, reordered_slots
+    -- LSB's synth_recipes schema requires ascending item IDs. Resolve names
+    -- first, then move each ID together with its inventory index. This also
+    -- covers alternate/custom recipes absent from the old Windower reference.
+    local order = {}
+    for i = 1, #ids do order[i] = i end
+    table.sort(order, function(a,b)
+        if ids[a] ~= ids[b] then return ids[a] < ids[b] end
+        return a < b -- Preserve allocation order for duplicate ingredient units.
+    end)
+    local sorted_ids, sorted_slots = {}, {}
+    for i, index in ipairs(order) do
+        sorted_ids[i], sorted_slots[i] = ids[index], slots[index]
     end
+    ids, slots = sorted_ids, sorted_slots
     local packet = {}
     for i = 1, 36 do packet[i] = 0 end
     local function u16(offset, n) packet[offset + 1], packet[offset + 2] = n % 256, math.floor(n / 256) end

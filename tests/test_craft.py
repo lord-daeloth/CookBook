@@ -38,21 +38,22 @@ class CraftTests(unittest.TestCase):
         self.run_lua('''
             local p=assert(craft.plan(recipe,bag));assert(#p==36)
             assert(u16(p,6)==4101 and p[9]==1 and p[10]==5)
-            assert(u16(p,10)==17396 and u16(p,12)==17396 and u16(p,14)==1840)
-            assert(p[27]==2 and p[28]==3 and p[29]==4 and p[30]==5 and p[31]==6)
+            assert(u16(p,10)==1840 and u16(p,12)==4362 and u16(p,14)==4509)
+            assert(u16(p,16)==17396 and u16(p,18)==17396)
+            assert(p[27]==4 and p[28]==5 and p[29]==6 and p[30]==2 and p[31]==3)
             assert(p[1]==0 and p[6]==0 and p[35]==0 and p[36]==0)
             assert(bag.slots[2].count==1) -- allocation never mutates inventory snapshots
         ''')
         # Independently evaluate the known Windower formula, including first ingredient and quantity.
         c = ((4101 % 6506) % 4238) % 4096
-        expected = (((c + 1) * 6 + 77) * 17396 + (c + 1) * 42 + 31 +
-                    (8*c + 26 + (17396-1)*(c+35))*4) % 127
+        expected = (((c + 1) * 6 + 77) * 1840 + (c + 1) * 42 + 31 +
+                    (8*c + 26 + (1840-1)*(c+35))*4) % 127
         self.assertEqual(self.lua.eval('craft.plan(recipe,bag)[5]'), expected)
 
     def test_same_stack_repeated_units_and_shortage(self):
         self.run_lua('''
             bag.slots[2].count=2;table.remove(bag.slots,3)
-            local p=assert(craft.plan(recipe,bag));assert(p[27]==2 and p[28]==2)
+            local p=assert(craft.plan(recipe,bag));assert(p[30]==2 and p[31]==2)
             bag.slots[2].count=1;assert(not craft.plan(recipe,bag))
             assert(not controller:attempt(recipe) and #sent==0)
         ''')
@@ -65,18 +66,19 @@ class CraftTests(unittest.TestCase):
             end
             assert(recipe)
             local inventory={free=1,slots={slot(1,4099,1,'Earth Crystal')}}
+            local wiki_ids={621,4364,625,4366,4380,4390}
             for i=2,#recipe.ingredients do
-                inventory.slots[i]=slot(i,5000+i,1,recipe.ingredients[i].name)
+                inventory.slots[i]=slot(i,wiki_ids[i-1],1,recipe.ingredients[i].name)
             end
             local p=assert(craft.plan(recipe,inventory))
             -- Reference: Mustard, Vinegar, Bread, Cabbage, Salmon, Tomato.
             local indices={2,4,3,5,6,7}
             assert(p[10]==6 and u16(p,6)==4099)
             for i,index in ipairs(indices) do
-                assert(u16(p,10+(i-1)*2)==5000+index)
+                assert(u16(p,10+(i-1)*2)==wiki_ids[index-1])
                 assert(p[26+i]==index)
             end
-            assert(p[5]==craft.checksum(4099,5002,6))
+            assert(p[5]==craft.checksum(4099,621,6))
         ''')
 
     def test_invalid_recipe_message(self):
