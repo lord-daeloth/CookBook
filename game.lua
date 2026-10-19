@@ -61,15 +61,16 @@ function M.craft_context()
     end)
     if ok and context.id and context.id > 0 and context.zone and context.zone > 0 then return context end
 end
-function M.craft_inventory()
+function M.craft_inventory(container)
+    container = container or 0
     if not M.ready() then return nil end
     local ok, snapshot = pcall(function()
         local inv, resources = AshitaCore:GetMemoryManager():GetInventory(), AshitaCore:GetResourceManager()
-        local maximum = inv:GetContainerCountMax(0)
+        local maximum = inv:GetContainerCountMax(container)
         assert(maximum and maximum > 0 and maximum <= 80)
         local result = {slots={}, free=0}
         for slot = 1, maximum do
-            local item = inv:GetContainerItem(0, slot)
+            local item = inv:GetContainerItem(container, slot)
             assert(item, 'Inventory slot unavailable')
             if item.Id == 0 then result.free = result.free + 1
             else
@@ -81,12 +82,23 @@ function M.craft_inventory()
                     if name and name ~= '.' then names[#names + 1] = name end
                 end
                 result.slots[#result.slots + 1] = {slot=slot, id=item.Id, count=item.Count,
-                    flags=item.Flags, price=item.Price, names=names}
+                    flags=item.Flags, price=item.Price, names=names, stack=resource.StackSize or 1}
             end
         end
         return result
     end)
     if ok then return snapshot end
+end
+function M.gather_inventory(selected)
+    local result = {inventory=M.craft_inventory(), bags={}}
+    if not result.inventory then return nil end
+    for _, id in ipairs({5,6,7}) do
+        if selected[tostring(id)] then result.bags[id] = M.craft_inventory(id) end
+    end
+    return result
+end
+function M.send_move(packet)
+    return AshitaCore:GetPacketManager():AddOutgoingPacket(0x029, packet)
 end
 function M.send_synthesis(packet)
     return AshitaCore:GetPacketManager():AddOutgoingPacket(0x096, packet)

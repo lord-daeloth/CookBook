@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.2.0'
+addon.version = '0.3.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
@@ -10,6 +10,8 @@ local filter = require('filter')
 local game = require('game')
 local crafting = require('craft').new({now=os.time, context=game.craft_context,
     snapshot=game.craft_inventory, send=game.send_synthesis})
+local gathering = require('gather').new({now=os.time,context=game.craft_context,
+    snapshot=game.gather_inventory,send=game.send_move,blocked=function()return crafting:reason()end})
 local data = require('data.cooking')
 local config = settings.load(T{
     visible = true, craft = 'Cooking', query = '', by_ingredient = false,
@@ -67,6 +69,8 @@ local function draw()
         if os.time() >= next_scan then inventory, inventory_message = game.inventory(config.bags); next_scan = os.time() + 2 end
         if inventory_message then imgui.TextWrapped(inventory_message) end
         if crafting.message ~= '' then imgui.TextWrapped(crafting.message) end
+        if gathering.message ~= '' then imgui.TextWrapped(gathering.message) end
+        if gathering.active and imgui.Button('Cancel gathering') then gathering:cancel() end
         imgui.Separator()
         if config.craft ~= 'Cooking' then
             imgui.TextWrapped(config.craft .. ' recipes are planned. Only Cooking data is included in this version.')
@@ -91,11 +95,18 @@ local function draw()
                         end
                         imgui.TextDisabled('Key items and subcraft requirements are displayed, not checked.')
                         local packet, reason = crafting:preview(recipe, craft_inventory)
+                        if gathering:busy() then packet=nil;reason='Waiting for ingredient transfers to settle...' end
                         if not packet then imgui.PushStyleVar(ImGuiStyleVar_Alpha, 0.45) end
                         local clicked = imgui.Button('Craft once##' .. recipe.id)
                         if not packet then imgui.PopStyleVar() end
                         if clicked and packet then crafting:attempt(recipe); next_scan = 0 end
                         if reason then imgui.TextWrapped(reason) end
+                        local can_gather=not gathering:busy() and not crafting:reason()
+                        if not can_gather then imgui.PushStyleVar(ImGuiStyleVar_Alpha,0.45) end
+                        local gather_clicked=imgui.Button('Gather ingredients##'..recipe.id)
+                        if not can_gather then imgui.PopStyleVar() end
+                        if gather_clicked and can_gather then gathering:start(recipe,config.bags);next_scan=0 end
+                        imgui.TextDisabled('Gather uses selected Satchel/Sack/Case bags; does not craft automatically.')
                         imgui.TextDisabled('Uses ingredients in Inventory. One synthesis attempt per click.')
                     end
                 end
@@ -122,6 +133,7 @@ ashita.events.register('command', 'cookbook_command', function(e)
 end)
 ashita.events.register('d3d_present', 'cookbook_present', function()
     crafting:update()
+    gathering:update()
     if not game.ready() then inventory = nil; next_scan = 0; return end
     if config.visible then draw() end
 end)

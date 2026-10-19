@@ -64,11 +64,40 @@ temporarily disable this button. Results do not suppress or replace game message
 Use the game log to confirm the outcome. Reloading the addon resets local tracking;
 avoid reloading during a synthesis.
 
-This version does not move items, open clusters, queue multiple crafts, select HQ
+This version does not open clusters, queue multiple crafts, select HQ
 crystals, or verify key items/subcrafts. Recipes remain provisional and the server
 decides whether a synthesis is valid. Packet behavior is covered by offline tests;
 actual synthesis still needs in-game testing. Start with a familiar inexpensive
 recipe such as Roasted Corn (Fire Crystal + Millioncorn).
+
+## Gather ingredients (0.3.0)
+
+Expand a recipe and click **Gather ingredients** to bring the missing crystal and
+ingredient quantities for **one synthesis** into Inventory. Enable the desired
+Satchel, Sack and Case bags under Storage selection; they are considered in that
+order. Inventory is always counted, even when excluded from the browsing filter.
+Safe, Safe 2, Storage and Locker remain browse-only in this version because their
+access depends on location. Gathering never opens clusters or starts crafting.
+
+Before moving anything, CookBook checks that all materials are present and there
+is capacity for the ingredients plus one free slot for the result. It uses existing
+unlocked Inventory stacks when possible, otherwise requests a new slot. Locked,
+equipped and bazaar items are excluded. Exact English name matching follows the
+Craft button's rules; missing or ambiguous names stop the operation.
+
+Each transfer is revalidated immediately before sending. Only one transfer is in
+flight at a time, and both the source bag's quantity decrease and Inventory's
+quantity increase must be observed before continuing. Inventory is reread between
+transfers so auto-sort and split stacks are handled. Crafting is disabled while
+gathering and during the brief settling period afterward.
+
+**Cancel gathering** stops subsequent moves; a move already sent may still finish.
+Timeouts, changing characters/zones, movement or becoming busy stop gathering
+without retrying. Items already moved remain in Inventory. A hidden CookBook window
+continues tracking the operation; unloading/reloading stops tracking, so avoid it
+during a transfer. Bag data may be unavailable or server access may reject a move;
+in that case the operation stops with a message. Real transfers still require an
+in-game smoke test.
 
 ## Data and provenance
 
