@@ -33,6 +33,12 @@ through Ashita's settings library.
   two seconds while visible and can be refreshed manually.
 - Expand a recipe for NQ/HQ yields, requirements, owned ingredient counts and a
   **Craft once** button (version 0.2.0).
+- Recipe titles show the ingredient-limited maximum, e.g.
+  `Lv. 3 | Sweet Lizard x1 | 13 max` (version 0.4.1). This counts complete
+  synthesis sets, including crystals, across the selected browsing bags. It
+  refreshes with inventory counts; `? max` means Inventory data is unavailable.
+  It is not the output quantity or a success guarantee. Unlike Gather max sets,
+  it does not cap the count for Inventory space or restrict it to portable bags.
 
 Storage reflects client-loaded data; remote bags can be incomplete or stale until
 the game loads them. Items must be moved to Inventory before synthesis. Temporary

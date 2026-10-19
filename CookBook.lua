@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.4.0'
+addon.version = '0.4.1'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
@@ -79,10 +79,14 @@ local function draw()
             local results, error = filter.select(data.recipes, config, skill, inventory)
             if error then imgui.TextWrapped(error) end
             imgui.Text(('%d / %d recipes'):format(#results, #data.recipes))
+            imgui.TextDisabled('Max = synthesis sets from selected bags, including crystals; not output quantity.')
             if imgui.BeginChild('recipes', {0, -65}, true) then
                 for _, recipe in ipairs(results) do
                     local nq = recipe.outputs[1]
-                    local label = ('Lv. %s | %s x%d##%s'):format(recipe.level_label, nq.name, nq.count, recipe.id)
+                    local maximum = filter.max_sets(recipe, inventory)
+                    -- Keep expansion state stable when the visible quantity changes.
+                    local label = ('Lv. %s | %s x%d | %s max###%s'):format(
+                        recipe.level_label, nq.name, nq.count, maximum == nil and '?' or tostring(maximum), recipe.id)
                     if imgui.CollapsingHeader(label) then
                         imgui.TextWrapped(recipe.requirements)
                         for _, output in ipairs(recipe.outputs) do

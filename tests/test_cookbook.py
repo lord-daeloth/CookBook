@@ -33,6 +33,18 @@ class CookBookTests(unittest.TestCase):
     def test_quantities_and_crystal(self):
         self.lua.execute("local r={ingredients={{name='Water Crystal',count=1},{name='Salt',count=2},{name='Salt',count=1}}};assert(not f.have(r,{watercrystal=1,salt=2}));assert(not f.have(r,{salt=3}));assert(f.have(r,{watercrystal=1,salt=3}));assert(not f.have(r,nil))")
 
+    def test_max_sets_includes_crystals_and_duplicate_quantities(self):
+        self.lua.execute('''
+            local r={outputs={{name='Food',count=12}},ingredients={
+                {name='Fire Crystal',count=1},{name='A',count=1},{name='B',count=1}}}
+            assert(f.max_sets(r,{firecrystal=20,a=6,b=13})==6)
+            assert(f.max_sets(r,{firecrystal=3,a=6,b=13})==3)
+            assert(f.max_sets(r,{a=6,b=13})==0)
+            assert(f.max_sets(r,nil)==nil)
+            table.insert(r.ingredients,{name='A',count=1})
+            assert(f.max_sets(r,{firecrystal=20,a=7,b=13})==3)
+        ''')
+
     def test_alternate_recipes(self):
         self.lua.execute("opts.query='Foulweather Frog'; assert(#f.select(data.recipes,opts)>=2);opts.craft='Alchemy';assert(#f.select(data.recipes,opts)==0)")
 
@@ -78,7 +90,9 @@ class CookBookTests(unittest.TestCase):
             package.preload.imgui=function()return setmetatable({
               Begin=function()windows=windows+1;return true end,End=function()windows=windows-1 end,
               BeginChild=function()children=children+1;return true end,EndChild=function()children=children-1 end,
-              CollapsingHeader=function()return true end}, {__index=function()return function()return false end end})end
+              CollapsingHeader=function(label)
+                if label:find('Lv.',1,true) then assert(label:find(' | 0 max###',1,true)) end
+                return true end}, {__index=function()return function()return false end end})end
             package.loaded.game={crafts={'Cooking','Alchemy'},bags={{0,'Inventory'}},ready=function()return true end,
               skill=function()return 20 end,inventory=function()return {}end,
               craft_context=function()return nil end,craft_inventory=function()return nil end}

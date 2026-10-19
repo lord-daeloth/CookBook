@@ -17,6 +17,15 @@ function M.have(recipe, inventory)
     end
     return true
 end
+function M.max_sets(recipe, inventory)
+    if not inventory then return nil end
+    local maximum = math.huge
+    for name, count in pairs(M.required(recipe)) do
+        if count <= 0 then return 0 end
+        maximum = math.min(maximum, math.floor((inventory[name] or 0) / count))
+    end
+    return maximum == math.huge and 0 or maximum
+end
 function M.range(options, skill)
     if options.player_level then
         if skill == nil then return nil, nil, 'Player skill unavailable.' end
