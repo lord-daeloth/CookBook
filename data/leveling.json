@@ -1,0 +1,4594 @@
+{
+  "source": "https://www.bg-wiki.com/ffxi/CatseyeXI_Crafting_Guide",
+  "source_sha256": "4ddbde77a9755422bf5c88b9e326992bc87b853cd5cbd658f27704a1f1d716f6",
+  "imported_at": "2026-10-19T17:31:13.001922+00:00",
+  "entry_count": 210,
+  "matched_recipe_count": 237,
+  "entries": [
+    {
+      "craft": "Woodworking",
+      "cap": 5,
+      "name": "Maple Lumber",
+      "recipe_text": "Maple Lumber",
+      "notes": "",
+      "matched_ids": [
+        "81461e21d71a"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 8,
+      "name": "Ash Lumber",
+      "recipe_text": "Ash Lumber",
+      "notes": "",
+      "matched_ids": [
+        "45cb5f07b4e8"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 13,
+      "name": "Willow Lumber",
+      "recipe_text": "Willow Lumber",
+      "notes": "",
+      "matched_ids": [
+        "0cd7046f65b5"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 19,
+      "name": "Walnut Lumber",
+      "recipe_text": "Walnut Lumber",
+      "notes": "",
+      "matched_ids": [
+        "1d0e746d9f98"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 22,
+      "name": "Yew Lumber",
+      "recipe_text": "Yew Lumber",
+      "notes": "",
+      "matched_ids": [
+        "9fcb85249c5d"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 25,
+      "name": "Elm Lumber",
+      "recipe_text": "Elm Lumber",
+      "notes": "",
+      "matched_ids": [
+        "60f45947b3d6"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 28,
+      "name": "Chestnut Lumber",
+      "recipe_text": "Chestnut Lumber",
+      "notes": "",
+      "matched_ids": [
+        "072ae1abe4c7"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 32,
+      "name": "Chestnut Wand",
+      "recipe_text": "Chestnut Wand",
+      "notes": "Can also Desynth these for twice the skill-up chances.",
+      "matched_ids": [
+        "d4ffc6f1d894"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 35,
+      "name": "Oak Lumber",
+      "recipe_text": "Oak Lumber",
+      "notes": "",
+      "matched_ids": [
+        "42cd9b2c2d72"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 36,
+      "name": "Fairweather Fetish",
+      "recipe_text": "Fairweather Fetish",
+      "notes": "Can skillup on these instead of Oak Logs.",
+      "matched_ids": [
+        "4229dea66cd4"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 41,
+      "name": "Oak Cudgel",
+      "recipe_text": "Oak Cudgel",
+      "notes": "Only uses 1x Lumber. Can also desynth to double the skillup chances and 100% return on materials.",
+      "matched_ids": [
+        "bb92ec10eff5"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 45,
+      "name": "Rosewood Lumber",
+      "recipe_text": "Rosewood Lumber",
+      "notes": "",
+      "matched_ids": [
+        "887db17ff1d9"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 51,
+      "name": "Mahogany Lumber",
+      "recipe_text": "Mahogany Lumber",
+      "notes": "",
+      "matched_ids": [
+        "9e3366f60333"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 55,
+      "name": "Oak Pole",
+      "recipe_text": "Oak Pole",
+      "notes": "",
+      "matched_ids": [
+        "bf5989335e09"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 61,
+      "name": "Ebony Lumber",
+      "recipe_text": "Ebony Lumber",
+      "notes": "",
+      "matched_ids": [
+        "43cae3abe620"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 68,
+      "name": "Mahogany Pole",
+      "recipe_text": "Mahogany Pole",
+      "notes": "",
+      "matched_ids": [
+        "66420ad53891"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 71,
+      "name": "Ebony Harp",
+      "recipe_text": "Ebony Harp",
+      "notes": "",
+      "matched_ids": [
+        "fdf3b37c7ac4"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 77,
+      "name": "Clothespole",
+      "recipe_text": "Clothespole",
+      "notes": "",
+      "matched_ids": [
+        "7227ba870ec9"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 81,
+      "name": "Cabinet",
+      "recipe_text": "Cabinet",
+      "notes": "",
+      "matched_ids": [
+        "0b50b2497cad"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 87,
+      "name": "Mithran Fishing Rod",
+      "recipe_text": "Mithran Fishing Rod",
+      "notes": "",
+      "matched_ids": [
+        "8d93aecc20cc"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 88,
+      "name": "Half Partition",
+      "recipe_text": "Half Partition",
+      "notes": "",
+      "matched_ids": [
+        "50539a75140c"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 94,
+      "name": "Eight-Sided Pole",
+      "recipe_text": "Eight-Sided Pole",
+      "notes": "",
+      "matched_ids": [
+        "3ba9e542eb4e"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 97,
+      "name": "Kapor Lumber",
+      "recipe_text": "Kapor Lumber",
+      "notes": "",
+      "matched_ids": [
+        "e7bbfdac2fac"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 100,
+      "name": "Vejovis Wand",
+      "recipe_text": "Vejovis Wand",
+      "notes": "",
+      "matched_ids": [
+        "2f18a3e06f5c"
+      ]
+    },
+    {
+      "craft": "Woodworking",
+      "cap": 104,
+      "name": "Jacaranda Lumber",
+      "recipe_text": "Jacaranda Lumber",
+      "notes": "Jacaranda Logs come from Logging in East Ronfaure (S) and Jugner Forest (S) .",
+      "matched_ids": [
+        "4fe650b1fc43"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 4,
+      "name": "Bronze Sheet",
+      "recipe_text": "Bronze Sheet",
+      "notes": "",
+      "matched_ids": [
+        "bb7ad284008b"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 10,
+      "name": "Bronze Scales",
+      "recipe_text": "Bronze Scales",
+      "notes": "",
+      "matched_ids": [
+        "85d09302da09"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 15,
+      "name": "Tin Ingot",
+      "recipe_text": "Tin Ingot",
+      "notes": "",
+      "matched_ids": [
+        "2558195bf007"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 20,
+      "name": "Iron Ingot",
+      "recipe_text": "Iron Ingot",
+      "notes": "",
+      "matched_ids": [
+        "a4179e0cdc61"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 24,
+      "name": "Debahocho",
+      "recipe_text": "Debahocho",
+      "notes": "",
+      "matched_ids": [
+        "9a554e9cee4d"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 26,
+      "name": "Iron Scales",
+      "recipe_text": "Iron Scales",
+      "notes": "",
+      "matched_ids": [
+        "e7e523ed2e6e"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 30,
+      "name": "Iron Chain",
+      "recipe_text": "Iron Chain",
+      "notes": "",
+      "matched_ids": [
+        "0f313e9052f6"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 36,
+      "name": "Steel Sheet",
+      "recipe_text": "Steel Sheet",
+      "notes": "",
+      "matched_ids": [
+        "c26c72fbc828"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 41,
+      "name": "Iron Mittens",
+      "recipe_text": "Iron Mittens",
+      "notes": "Can also buy with 216 sparks and desynth.",
+      "matched_ids": [
+        "4662e3f34879"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 47,
+      "name": "Mythril Pick",
+      "recipe_text": "Mythril Pick",
+      "notes": "",
+      "matched_ids": [
+        "52325d959fce"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 52,
+      "name": "Darksteel Ingot",
+      "recipe_text": "Darksteel Ingot",
+      "notes": "",
+      "matched_ids": [
+        "4affe2b06324"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 55,
+      "name": "Darksteel Sheet",
+      "recipe_text": "Darksteel Sheet",
+      "notes": "",
+      "matched_ids": [
+        "c366c4acffd2"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 59,
+      "name": "Darksteel Scales",
+      "recipe_text": "Darksteel Scales",
+      "notes": "",
+      "matched_ids": [
+        "7a794ba682cb"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 62,
+      "name": "Darksteel Bolt Heads",
+      "recipe_text": "Darksteel Bolt Heads",
+      "notes": "",
+      "matched_ids": [
+        "3f0886722a7e"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 64,
+      "name": "Darksteel Mufflers",
+      "recipe_text": "Darksteel Mufflers",
+      "notes": "Buy Chain Mittens with Sparks",
+      "matched_ids": [
+        "c75f1dbf3c75"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 66,
+      "name": "Nodowa",
+      "recipe_text": "Nodowa",
+      "notes": "",
+      "matched_ids": [
+        "e0d14ea50dd6"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 70,
+      "name": "Hien",
+      "recipe_text": "Hien",
+      "notes": "",
+      "matched_ids": [
+        "cffaba396013"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 73,
+      "name": "Darksteel Pick",
+      "recipe_text": "Darksteel Pick",
+      "notes": "",
+      "matched_ids": [
+        "42562c4cf1f1"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 74,
+      "name": "Dark Bronze Ingot",
+      "recipe_text": "Dark Bronze Ingot",
+      "notes": "",
+      "matched_ids": [
+        "26400e73261f"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 75,
+      "name": "Dark Bronze Sheet",
+      "recipe_text": "Dark Bronze Sheet",
+      "notes": "",
+      "matched_ids": [
+        "02c51f9c0d75"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 75,
+      "name": "Darksteel Leggings",
+      "recipe_text": "Darksteel Leggings",
+      "notes": "",
+      "matched_ids": [
+        "73af1599436f"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 80,
+      "name": "Katzbalger",
+      "recipe_text": "Katzbalger",
+      "notes": "Buy Broadsword with Sparks",
+      "matched_ids": [
+        "85ead76904e4"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 83,
+      "name": "Darksteel Nodowa",
+      "recipe_text": "Darksteel Nodowa",
+      "notes": "",
+      "matched_ids": [
+        "088d98af7969"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 84,
+      "name": "Thick Mufflers",
+      "recipe_text": "Thick Mufflers",
+      "notes": "",
+      "matched_ids": [
+        "1b6d36647912"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 90,
+      "name": "Adaman Ingot",
+      "recipe_text": "Adaman Ingot",
+      "notes": "Adaman Ores can be obtained from Mining in Grauberg (S) or from Pygmytoise in Gustav Tunnel",
+      "matched_ids": [
+        "0fccb3196603"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 94,
+      "name": "Adaman Chain",
+      "recipe_text": "Adaman Chain",
+      "notes": "",
+      "matched_ids": [
+        "6d4868f4b1ce"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 98,
+      "name": "Thokcha Ingot",
+      "recipe_text": "Thokcha Ingot",
+      "notes": "Thokcha Ore is a custom drop from Sky NMs",
+      "matched_ids": [
+        "6dfd25c6a2c6"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 99,
+      "name": "Wootz Ingot",
+      "recipe_text": "Wootz Ingot",
+      "notes": "",
+      "matched_ids": [
+        "fbac4802243b"
+      ]
+    },
+    {
+      "craft": "Smithing",
+      "cap": 104,
+      "name": "Bahadur",
+      "recipe_text": "Bahadur",
+      "notes": "Jacaranda Logs come from Logging in East Ronfaure (S) and Jugner Forest (S) .",
+      "matched_ids": [
+        "bebf9756c176"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 3,
+      "name": "Copper Ingot",
+      "recipe_text": "Copper Ingot",
+      "notes": "",
+      "matched_ids": [
+        "8b32bd7b514c"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 7,
+      "name": "Copper Hairpin",
+      "recipe_text": "Copper Hairpin",
+      "notes": "8-10 test item",
+      "matched_ids": [
+        "b33d56808f44"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 9,
+      "name": "Brass Ingot",
+      "recipe_text": "Brass Ingot",
+      "notes": "",
+      "matched_ids": [
+        "351298cdfc3d"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 15,
+      "name": "Brass Ring",
+      "recipe_text": "Brass Ring",
+      "notes": "",
+      "matched_ids": [
+        "e69b747ca816"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 20,
+      "name": "Silver Ingot",
+      "recipe_text": "Silver Ingot",
+      "notes": "Can desynth these",
+      "matched_ids": [
+        "8cf7961aa1e6"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 27,
+      "name": "Silver Hairpin",
+      "recipe_text": "Silver Hairpin",
+      "notes": "28-30 test item",
+      "matched_ids": [
+        "cd70d38d26a8"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 32,
+      "name": "Silver Ring",
+      "recipe_text": "Silver Ring",
+      "notes": "",
+      "matched_ids": [
+        "e0789c9dfa4c"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 40,
+      "name": "Mythril Ingot",
+      "recipe_text": "Mythril Ingot",
+      "notes": "",
+      "matched_ids": [
+        "ffd005bcfba5"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 47,
+      "name": "Mythril Ring",
+      "recipe_text": "Mythril Ring",
+      "notes": "48-50 test item",
+      "matched_ids": [
+        "b35054adb4a6"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 51,
+      "name": "Sardonyx",
+      "recipe_text": "Sardonyx , etc. with Flame Geode , etc.",
+      "notes": "You may as well use these from leveling jobs",
+      "matched_ids": [
+        "a4b545b4c4f5",
+        "fdc94828a81e",
+        "00c53b6327f6",
+        "e67b5ea8779f",
+        "40ea23b3bbcf",
+        "464bca0f9370",
+        "7d6e9e302db8",
+        "1512f6dd452e"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 53,
+      "name": "Gold Ingot",
+      "recipe_text": "Gold Ingot",
+      "notes": "",
+      "matched_ids": [
+        "b3433f9e2073"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 58,
+      "name": "Gold Hairpin",
+      "recipe_text": "Gold Hairpin",
+      "notes": "",
+      "matched_ids": [
+        "a4b4f6b7c3f7"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 60,
+      "name": "Gold Arrowheads",
+      "recipe_text": "Gold Arrowheads",
+      "notes": "",
+      "matched_ids": [
+        "9f1c141762cd"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 63,
+      "name": "Platinum Ingot",
+      "recipe_text": "Platinum Ingot",
+      "notes": "",
+      "matched_ids": [
+        "a202296f2a85"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 66,
+      "name": "Mythril Gauntlets",
+      "recipe_text": "Mythril Gauntlets",
+      "notes": "Can desynth - 396 Sparks",
+      "matched_ids": [
+        "67aa49241fb7"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 67,
+      "name": "Hydro Patas",
+      "recipe_text": "Hydro Patas",
+      "notes": "",
+      "matched_ids": [
+        "3ca464dcdf29"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 70,
+      "name": "Platinum Ring",
+      "recipe_text": "Platinum Ring",
+      "notes": "",
+      "matched_ids": [
+        "c581f76685be"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 75,
+      "name": "Jadeite Ring",
+      "recipe_text": "Jadeite Ring",
+      "notes": "",
+      "matched_ids": [
+        "874938bfdb94"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 81,
+      "name": "Zircon",
+      "recipe_text": "Zircon , etc. with Shivite , etc.",
+      "notes": "Another easy craft from leveling or meriting.",
+      "matched_ids": [
+        "83553d7e26e8",
+        "99d88e930b95",
+        "b9cbba348618",
+        "e9952e436e36",
+        "d5d73ea5da8c",
+        "12e130818ac4",
+        "e94f1db21a4b",
+        "b4e463ee2d67"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 85,
+      "name": "Platinum Bangles",
+      "recipe_text": "Platinum Bangles",
+      "notes": "",
+      "matched_ids": [
+        "f211db87f2e0"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 89,
+      "name": "Orichalcum Ingot",
+      "recipe_text": "Orichalcum Ingot",
+      "notes": "Orichalcum Ore can be obtained by Chocobo Digging in Bhaflau Thickets and Rolanberry Fields , or from Mining in Garlaige Citadel (S) , Halvung , and Ifrit's Cauldron",
+      "matched_ids": [
+        "d137aa678a98"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 92,
+      "name": "Muscle Belt",
+      "recipe_text": "Muscle Belt",
+      "notes": "",
+      "matched_ids": [
+        "4949a1811451"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 95,
+      "name": "Ruby Ring",
+      "recipe_text": "Ruby Ring",
+      "notes": "",
+      "matched_ids": [
+        "7375f77a7605"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 97,
+      "name": "Koenig Shield",
+      "recipe_text": "Koenig Shield",
+      "notes": "Buy General's Shield with Sparks. Smithing 58 subcraft.",
+      "matched_ids": [
+        "ec7cb47b1476"
+      ]
+    },
+    {
+      "craft": "Goldsmithing",
+      "cap": 104,
+      "name": "Silver Cassandra",
+      "recipe_text": "Silver Cassandra",
+      "notes": "Buy Darksteel Hexagun with Sparks. Leathercraft 39 subcraft.",
+      "matched_ids": [
+        "9bf65b467dd7"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 3,
+      "name": "Grass Thread",
+      "recipe_text": "Grass Thread",
+      "notes": "Skill up on this recipe until level 6",
+      "matched_ids": [
+        "be7fa5beb7b0"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 4,
+      "name": "Grass Cloth",
+      "recipe_text": "Grass Cloth",
+      "notes": "Skill up on this recipe until level 7",
+      "matched_ids": [
+        "21af037f6429"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 8,
+      "name": "Cape",
+      "recipe_text": "Cape",
+      "notes": "",
+      "matched_ids": [
+        "c418dc09edb9"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 11,
+      "name": "Cotton Thread",
+      "recipe_text": "Cotton Thread",
+      "notes": "Skill up on this recipe until level 16",
+      "matched_ids": [
+        "dceab4561e8f"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 12,
+      "name": "Cotton Cloth",
+      "recipe_text": "Cotton Cloth",
+      "notes": "Skill up on this recipe until level 17",
+      "matched_ids": [
+        "9711a7ea78af"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 18,
+      "name": "Cotton Cape",
+      "recipe_text": "Cotton Cape",
+      "notes": "",
+      "matched_ids": [
+        "066254a1457d"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 22,
+      "name": "Yagudo Fletchings",
+      "recipe_text": "Yagudo Fletchings",
+      "notes": "Yagudo Feather x2 - Extremely cheap. Worth attempting to craft these from shortly after Lv.10 even if you fail a lot due to how cheap they are.",
+      "matched_ids": [
+        "fe37bb89c97d"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 22,
+      "name": "Linen Cloth",
+      "recipe_text": "Linen Cloth",
+      "notes": "",
+      "matched_ids": [
+        "f485968f0796"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 27,
+      "name": "Linen Robe",
+      "recipe_text": "Linen Robe",
+      "notes": "",
+      "matched_ids": [
+        "d8bbb6247a9a"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 31,
+      "name": "Soil Hachimaki",
+      "recipe_text": "Soil Hachimaki",
+      "notes": "",
+      "matched_ids": [
+        "57c05e3a8fe4"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 35,
+      "name": "Wool Thread",
+      "recipe_text": "Wool Thread",
+      "notes": "",
+      "matched_ids": [
+        "0238dd80564c"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 42,
+      "name": "Bird Fletchings",
+      "recipe_text": "Bird Fletchings",
+      "notes": "Bird Feather x2 - Extremely cheap. Worth attempting to craft these from Early-mid 30's even if you fail a lot due to how cheap they are.",
+      "matched_ids": [
+        "240656a90b81"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 43,
+      "name": "Hemp Gorget",
+      "recipe_text": "Hemp Gorget",
+      "notes": "",
+      "matched_ids": [
+        "ee7d6d2975c0"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 45,
+      "name": "Velvet Cloth",
+      "recipe_text": "Velvet Cloth",
+      "notes": "",
+      "matched_ids": [
+        "f96126a70c16"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 51,
+      "name": "Silk Thread",
+      "recipe_text": "Silk Thread",
+      "notes": "",
+      "matched_ids": [
+        "20f47ad66671"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 52,
+      "name": "Insect Fletchings",
+      "recipe_text": "Insect Fletchings",
+      "notes": "Insect Wing x2 - Extremely cheap. Worth attempting to craft these right after Bird Fletchings due to how cheap they are.",
+      "matched_ids": [
+        "78a4a0dcfd48"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 53,
+      "name": "Silk Cloth",
+      "recipe_text": "Silk Cloth",
+      "notes": "",
+      "matched_ids": [
+        "787dd003dbe8"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 55,
+      "name": "Karakul Thread",
+      "recipe_text": "Karakul Thread",
+      "notes": "",
+      "matched_ids": [
+        "c896b0a55dd8"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 57,
+      "name": "Karakul Cloth",
+      "recipe_text": "Karakul Cloth",
+      "notes": "",
+      "matched_ids": [
+        "8e2f01a04916"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 62,
+      "name": "Green Ribbon",
+      "recipe_text": "Green Ribbon",
+      "notes": "",
+      "matched_ids": [
+        "59de3325c5e1"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 67,
+      "name": "Apkallu Fletchings",
+      "recipe_text": "Apkallu Fletchings",
+      "notes": "",
+      "matched_ids": [
+        "d896afa391f7"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 72,
+      "name": "Black Chocobo Fletchings",
+      "recipe_text": "Black Chocobo Fletchings",
+      "notes": "",
+      "matched_ids": [
+        "c558f6aaf3cd"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 77,
+      "name": "Colibri Fletchings",
+      "recipe_text": "Colibri Fletchings",
+      "notes": "",
+      "matched_ids": [
+        "387cc90f2460"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 78,
+      "name": "Rainbow Thread",
+      "recipe_text": "Rainbow Thread",
+      "notes": "",
+      "matched_ids": [
+        "aa5c4582fbbb"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 80,
+      "name": "Rainbow Cloth",
+      "recipe_text": "Rainbow Cloth",
+      "notes": "",
+      "matched_ids": [
+        "5775fe570fff"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 82,
+      "name": "Puk Fletchings",
+      "recipe_text": "Puk Fletchings",
+      "notes": "",
+      "matched_ids": [
+        "90aed7db767f"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 84,
+      "name": "Rainbow Headband",
+      "recipe_text": "Rainbow Headband",
+      "notes": "",
+      "matched_ids": [
+        "a1c44a0511a7"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 88,
+      "name": "Wamoura Silk",
+      "recipe_text": "Wamoura Silk",
+      "notes": "",
+      "matched_ids": [
+        "d90db013e30b"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 90,
+      "name": "Wamoura Cloth",
+      "recipe_text": "Wamoura Cloth",
+      "notes": "",
+      "matched_ids": [
+        "86e642e6cc6e"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 94,
+      "name": "Rainbow Cape",
+      "recipe_text": "Rainbow Cape",
+      "notes": "",
+      "matched_ids": [
+        "8b2d1bdb26ac"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 98,
+      "name": "Wyrdweave",
+      "recipe_text": "Wyrdweave",
+      "notes": "Farm the Wyrdstrand from King Crawler in Crawler's Nest",
+      "matched_ids": [
+        "b02e0503682f"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 100,
+      "name": "Swith Cape",
+      "recipe_text": "Swith Cape",
+      "notes": "",
+      "matched_ids": [
+        "bf92ff41ed7d",
+        "ce-837545824f5c"
+      ]
+    },
+    {
+      "craft": "Clothcraft",
+      "cap": 103,
+      "name": "Spolia Chapeau",
+      "recipe_text": "Spolia Chapeau",
+      "notes": "",
+      "matched_ids": [
+        "42351e2ca322"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 2,
+      "name": "Sheep Leather",
+      "recipe_text": "Sheep Leather",
+      "notes": "",
+      "matched_ids": [
+        "327fbd053a15",
+        "765dd93a67b0"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 7,
+      "name": "Rabbit Mantle",
+      "recipe_text": "Rabbit Mantle",
+      "notes": "",
+      "matched_ids": [
+        "d672641f3b69"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 11,
+      "name": "Solea",
+      "recipe_text": "Solea",
+      "notes": "",
+      "matched_ids": [
+        "95f357659d30"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 17,
+      "name": "Lizard Cesti",
+      "recipe_text": "Lizard Cesti",
+      "notes": "",
+      "matched_ids": [
+        "0c71281ac84b"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 21,
+      "name": "Dhalmel Leather",
+      "recipe_text": "Dhalmel Leather",
+      "notes": "",
+      "matched_ids": [
+        "153e33eed5cc",
+        "8eff16e9b2e1"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 27,
+      "name": "Dhalmel Mantle",
+      "recipe_text": "Dhalmel Mantle",
+      "notes": "",
+      "matched_ids": [
+        "273974463556"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 31,
+      "name": "Parchment",
+      "recipe_text": "Parchment",
+      "notes": "",
+      "matched_ids": [
+        "0eb5dd513a5e",
+        "2ec08cb2144b"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 35,
+      "name": "Ram Leather",
+      "recipe_text": "Ram Leather",
+      "notes": "",
+      "matched_ids": [
+        "f57160016ec8"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 43,
+      "name": "Waistbelt",
+      "recipe_text": "Waistbelt",
+      "notes": "",
+      "matched_ids": [
+        "eb692cf99e8a"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 49,
+      "name": "Ram Mantle",
+      "recipe_text": "Ram Mantle",
+      "notes": "",
+      "matched_ids": [
+        "1877441265ad"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 53,
+      "name": "Raptor Strap",
+      "recipe_text": "Raptor Strap",
+      "notes": "",
+      "matched_ids": [
+        "bac5979d87e6"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 58,
+      "name": "Raptor Jerkin",
+      "recipe_text": "Raptor Jerkin",
+      "notes": "",
+      "matched_ids": [
+        "c91f302f23b1"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 61,
+      "name": "Tiger Leather",
+      "recipe_text": "Tiger Leather",
+      "notes": "",
+      "matched_ids": [
+        "76fbb1c1a7ac",
+        "7f715a1b9126"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 62,
+      "name": "Hard Leather Ring",
+      "recipe_text": "Hard Leather Ring",
+      "notes": "",
+      "matched_ids": [
+        "4f99703a410e"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 69,
+      "name": "Beak Jerkin",
+      "recipe_text": "Beak Jerkin",
+      "notes": "",
+      "matched_ids": [
+        "2327e8154fde"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 71,
+      "name": "Coeurl Leather",
+      "recipe_text": "Coeurl Leather",
+      "notes": "",
+      "matched_ids": [
+        "41c3e95386af",
+        "78445b8f9567"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 75,
+      "name": "Tiger Mantle",
+      "recipe_text": "Tiger Mantle",
+      "notes": "",
+      "matched_ids": [
+        "5b077d899823"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 80,
+      "name": "Manticore Leather",
+      "recipe_text": "Manticore Leather",
+      "notes": "",
+      "matched_ids": [
+        "9beb470c74de",
+        "c1045305a805"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 85,
+      "name": "Coeurl Mantle",
+      "recipe_text": "Coeurl Mantle",
+      "notes": "",
+      "matched_ids": [
+        "7a70dcafca36"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 89,
+      "name": "Coeurl Jerkin",
+      "recipe_text": "Coeurl Jerkin",
+      "notes": "",
+      "matched_ids": [
+        "289a641ed4c8"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 95,
+      "name": "Tiger Mask",
+      "recipe_text": "Tiger Mask",
+      "notes": "",
+      "matched_ids": [
+        "50a6af4921de"
+      ]
+    },
+    {
+      "craft": "Leathercraft",
+      "cap": 102,
+      "name": "Panther Mask",
+      "recipe_text": "Panther Mask",
+      "notes": "",
+      "matched_ids": [
+        "62a7918a8466"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 4,
+      "name": "Bone Hairpin",
+      "recipe_text": "Bone Hairpin",
+      "notes": "",
+      "matched_ids": [
+        "57037c30071e"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 10,
+      "name": "Bone Arrowheads",
+      "recipe_text": "Bone Arrowheads",
+      "notes": "",
+      "matched_ids": [
+        "e7939fd9e9b0"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 16,
+      "name": "Gelatin",
+      "recipe_text": "Gelatin",
+      "notes": "",
+      "matched_ids": [
+        "38a47d6f3c24"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 21,
+      "name": "Carapace Powder",
+      "recipe_text": "Carapace Powder",
+      "notes": "",
+      "matched_ids": [
+        "98d788e941ac"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 25,
+      "name": "Beetle Ring",
+      "recipe_text": "Beetle Ring",
+      "notes": "",
+      "matched_ids": [
+        "6d6fcf32eff2"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 31,
+      "name": "Beetle Gorget",
+      "recipe_text": "Beetle Gorget",
+      "notes": "",
+      "matched_ids": [
+        "6dd99d50829b"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 33,
+      "name": "Beetle Arrowheads",
+      "recipe_text": "Beetle Arrowheads",
+      "notes": "",
+      "matched_ids": [
+        "3642678ab4f6"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 37,
+      "name": "Horn Ring",
+      "recipe_text": "Horn Ring",
+      "notes": "",
+      "matched_ids": [
+        "7da3485a8c4a"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 41,
+      "name": "Bone Knife",
+      "recipe_text": "Bone Knife",
+      "notes": "",
+      "matched_ids": [
+        "1983f2ede1a9"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 43,
+      "name": "Horn Arrowheads",
+      "recipe_text": "Horn Arrowheads",
+      "notes": "",
+      "matched_ids": [
+        "80e4ecbe21b7"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 47,
+      "name": "Horn",
+      "recipe_text": "Horn",
+      "notes": "",
+      "matched_ids": [
+        "5b904fb11e1b"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 53,
+      "name": "Scorpion Arrowheads",
+      "recipe_text": "Scorpion Arrowheads",
+      "notes": "",
+      "matched_ids": [
+        "f97d18f3df0f"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 60,
+      "name": "Scorpion Ring",
+      "recipe_text": "Scorpion Ring",
+      "notes": "",
+      "matched_ids": [
+        "9e3e98092124"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 63,
+      "name": "Demon Arrowheads",
+      "recipe_text": "Demon Arrowheads",
+      "notes": "",
+      "matched_ids": [
+        "2cf48e8f73de"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 64,
+      "name": "Scorpion Mask",
+      "recipe_text": "Scorpion Mask",
+      "notes": "",
+      "matched_ids": [
+        "e59de02f5e9d"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 68,
+      "name": "Bone Patas",
+      "recipe_text": "Bone Patas",
+      "notes": "",
+      "matched_ids": [
+        "fea14b8731c3"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 69,
+      "name": "Beast Horn",
+      "recipe_text": "Beast Horn",
+      "notes": "",
+      "matched_ids": [
+        "f0c421a97af4"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 70,
+      "name": "Demon's Ring",
+      "recipe_text": "Demon's Ring",
+      "notes": "",
+      "matched_ids": [
+        "0abf37fe869b"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 78,
+      "name": "Marid Tusk Arrowheads",
+      "recipe_text": "Marid Tusk Arrowheads",
+      "notes": "",
+      "matched_ids": [
+        "36c24fa7795e"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 81,
+      "name": "Marid Ring",
+      "recipe_text": "Marid Ring",
+      "notes": "",
+      "matched_ids": [
+        "57e2df4fe628"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 87,
+      "name": "Dragon Mask",
+      "recipe_text": "Dragon Mask",
+      "notes": "",
+      "matched_ids": [
+        "e525ad923714"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 93,
+      "name": "Carapace Helm",
+      "recipe_text": "Carapace Helm",
+      "notes": "",
+      "matched_ids": [
+        "deff801dd18e"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 97,
+      "name": "Scorpion Helm",
+      "recipe_text": "Scorpion Helm",
+      "notes": "",
+      "matched_ids": [
+        "19bad632163a"
+      ]
+    },
+    {
+      "craft": "Bonecraft",
+      "cap": 100,
+      "name": "Chronos Tooth",
+      "recipe_text": "Chronos Tooth",
+      "notes": "",
+      "matched_ids": [
+        "e72a9c3f078e"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 6,
+      "name": "Tsurara",
+      "recipe_text": "Tsurara",
+      "notes": "",
+      "matched_ids": [
+        "f2bdfaae268a"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 9,
+      "name": "Cornstarch",
+      "recipe_text": "Cornstarch",
+      "notes": "",
+      "matched_ids": [
+        "8cf94cecf1ae"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 11,
+      "name": "Poison Dust",
+      "recipe_text": "Poison Dust",
+      "notes": "Giant Stinger can be obtained from Bees in Wajaom Woodlands",
+      "matched_ids": [
+        "0b55dd321783"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 16,
+      "name": "Mercury",
+      "recipe_text": "Mercury",
+      "notes": "",
+      "matched_ids": [
+        "fe6849c96aac"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 18,
+      "name": "Poison Potion",
+      "recipe_text": "Poison Potion",
+      "notes": "",
+      "matched_ids": [
+        "c8b565cc8631"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 24,
+      "name": "Silent Oil",
+      "recipe_text": "Silent Oil",
+      "notes": "",
+      "matched_ids": [
+        "0e0708093ac4"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 29,
+      "name": "Yellow Textile Dye",
+      "recipe_text": "Yellow Textile Dye",
+      "notes": "",
+      "matched_ids": [
+        "20f29d26e1e0"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 34,
+      "name": "Artificial Lens",
+      "recipe_text": "Artificial Lens",
+      "notes": "",
+      "matched_ids": [
+        "04bbd5e8c686"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 40,
+      "name": "Potion",
+      "recipe_text": "Potion",
+      "notes": "",
+      "matched_ids": [
+        "512c63178348"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 45,
+      "name": "Carbon Fiber",
+      "recipe_text": "Carbon Fiber",
+      "notes": "",
+      "matched_ids": [
+        "4da853a45733"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 50,
+      "name": "Ether",
+      "recipe_text": "Ether",
+      "notes": "",
+      "matched_ids": [
+        "8a2d9cc7f312"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 56,
+      "name": "Cermet Chunk",
+      "recipe_text": "Cermet Chunk",
+      "notes": "",
+      "matched_ids": [
+        "7a55ab3dc315"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 60,
+      "name": "Hi-Potion",
+      "recipe_text": "Hi-Potion",
+      "notes": "",
+      "matched_ids": [
+        "581776b1e686",
+        "8bfe9a5f4edb",
+        "ae674fa3ddcf"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 61,
+      "name": "Venom Dust",
+      "recipe_text": "Venom Dust",
+      "notes": "",
+      "matched_ids": [
+        "ced4181b4e76"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 68,
+      "name": "Venom Potion",
+      "recipe_text": "Venom Potion",
+      "notes": "",
+      "matched_ids": [
+        "5d7649e5b36c"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 71,
+      "name": "Holy Maul",
+      "recipe_text": "Holy Maul",
+      "notes": "Buy Maul with Sparks",
+      "matched_ids": [
+        "c9a15b3cc1e8"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 75,
+      "name": "Venom Kukri",
+      "recipe_text": "Venom Kukri",
+      "notes": "",
+      "matched_ids": [
+        "7aa2270019a2"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 78,
+      "name": "Paralyze Potion",
+      "recipe_text": "Paralyze Potion",
+      "notes": "Buy Paralysis Dust from Stinknix in Lower Jeuno",
+      "matched_ids": [
+        "d32d8e4207c1"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 81,
+      "name": "Holy Wand",
+      "recipe_text": "Holy Wand",
+      "notes": "Buy Mythic Wand with Sparks",
+      "matched_ids": [
+        "d05662be21c3"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 86,
+      "name": "Stun Kukri",
+      "recipe_text": "Stun Kukri",
+      "notes": "Buy Cermet Kukri with Sparks",
+      "matched_ids": [
+        "53ca23e23035"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 87,
+      "name": "Holy Leather",
+      "recipe_text": "Holy Leather",
+      "notes": "",
+      "matched_ids": [
+        "010508c929f2"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 91,
+      "name": "Mamushito",
+      "recipe_text": "Mamushito",
+      "notes": "Buy Shinobi-Gatana with Sparks",
+      "matched_ids": [
+        "27361e203743"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 93,
+      "name": "Icarus Wing",
+      "recipe_text": "Icarus Wing",
+      "notes": "",
+      "matched_ids": [
+        "5b9e10260b35"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 97,
+      "name": "Ice Shield",
+      "recipe_text": "Ice Shield",
+      "notes": "Buy Diamond Shield with Sparks",
+      "matched_ids": [
+        "e8b8ba0c71d6"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 99,
+      "name": "Ephedra Ring",
+      "recipe_text": "Ephedra Ring",
+      "notes": "",
+      "matched_ids": [
+        "624c63e23120"
+      ]
+    },
+    {
+      "craft": "Alchemy",
+      "cap": 102,
+      "name": "Sun Water",
+      "recipe_text": "Sun Water",
+      "notes": "Philosopher's Stone can be obtained from Chocobo Digging in Western Altepa Desert and Eastern Altepa Desert",
+      "matched_ids": [
+        "812b6a76dd01"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 3,
+      "name": "Carrot Broth",
+      "recipe_text": "Carrot Broth",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "San d'Orian Carrot",
+            "count": 4
+          }
+        ]
+      ],
+      "matched_ids": [
+        "85dce8e16561"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 4,
+      "name": "Hard-boiled Egg",
+      "recipe_text": "Hard-boiled Egg",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "Lizard Egg",
+            "count": 1
+          },
+          {
+            "name": "Distilled Water",
+            "count": 1
+          }
+        ],
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "Bird Egg",
+            "count": 1
+          },
+          {
+            "name": "Distilled Water",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "994d05261d11",
+        "420ffa086faf"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 10,
+      "name": "Orange Juice",
+      "recipe_text": "Orange Juice",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "Saruta Orange",
+            "count": 4
+          }
+        ]
+      ],
+      "matched_ids": [
+        "f744a1099ace"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 14,
+      "name": "Tortilla",
+      "recipe_text": "Tortilla",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "Olive Oil",
+            "count": 1
+          },
+          {
+            "name": "San d'Orian Flour",
+            "count": 1
+          },
+          {
+            "name": "Millioncorn",
+            "count": 1
+          },
+          {
+            "name": "Rock Salt",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "68e9969aeda4"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 20,
+      "name": "Selbina Butter",
+      "recipe_text": "Selbina Butter",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Ice Crystal",
+            "count": 1
+          },
+          {
+            "name": "Selbina Milk",
+            "count": 1
+          },
+          {
+            "name": "Rock Salt",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "68a422791127"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 20,
+      "name": "Apple Juice",
+      "recipe_text": "Apple Juice",
+      "notes": "Purchasable via Cooking Merchants Kopopo and Chomo Jinjahl or Sandy Conquest 1st/2nd place Aveline , Apple Juice NPC's at roughly 10g and crystal cost loss at high fame, craft and dump at npc.",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "Faerie Apple",
+            "count": 4
+          }
+        ]
+      ],
+      "matched_ids": [
+        "e5c6e58d7930"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 22,
+      "name": "Baked Popoto",
+      "recipe_text": "Baked Popoto",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "Popoto",
+            "count": 1
+          },
+          {
+            "name": "Selbina Butter",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "8aa23f13879b"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 29,
+      "name": "Insect Ball",
+      "recipe_text": "Insect Ball",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Earth Crystal",
+            "count": 1
+          },
+          {
+            "name": "Millioncorn",
+            "count": 1
+          },
+          {
+            "name": "Little Worm",
+            "count": 1
+          },
+          {
+            "name": "Distilled Water",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "33fed36a56d8"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 34,
+      "name": "Iron Bread",
+      "recipe_text": "Iron Bread",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "San d'Orian Flour",
+            "count": 1
+          },
+          {
+            "name": "Rock Salt",
+            "count": 1
+          },
+          {
+            "name": "Distilled Water",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "0578b2bdd43f"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 40,
+      "name": "Ulbuconut Milk",
+      "recipe_text": "Ulbuconut Milk",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Wind Crystal",
+            "count": 1
+          },
+          {
+            "name": "Elshimo Coconut",
+            "count": 1
+          }
+        ],
+        [
+          {
+            "name": "Wind Crystal",
+            "count": 1
+          },
+          {
+            "name": "Ulbuconut",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "523d4c87021f",
+        "592a39bfadd6"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 42,
+      "name": "Pie Dough",
+      "recipe_text": "Pie Dough",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "San d'Orian Flour",
+            "count": 1
+          },
+          {
+            "name": "Selbina Butter",
+            "count": 1
+          },
+          {
+            "name": "Rock Salt",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "8f3f069a3aaa"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 48,
+      "name": "Apple Pie",
+      "recipe_text": "Apple Pie",
+      "notes": "Also used for the Rank Test",
+      "ingredient_options": [
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "Pie Dough",
+            "count": 1
+          },
+          {
+            "name": "Maple Sugar",
+            "count": 1
+          },
+          {
+            "name": "Cinnamon",
+            "count": 1
+          },
+          {
+            "name": "Lizard Egg",
+            "count": 1
+          },
+          {
+            "name": "Faerie Apple",
+            "count": 1
+          }
+        ],
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "Pie Dough",
+            "count": 1
+          },
+          {
+            "name": "Maple Sugar",
+            "count": 1
+          },
+          {
+            "name": "Cinnamon",
+            "count": 1
+          },
+          {
+            "name": "Bird Egg",
+            "count": 1
+          },
+          {
+            "name": "Faerie Apple",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "3857a25331d1",
+        "13d12474219e"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 50,
+      "name": "Grape Juice",
+      "recipe_text": "Grape Juice",
+      "notes": "Advised to make some of these whilst skilling up as they are used in an upcoming synth at 56 & 86.",
+      "ingredient_options": [
+        [
+          {
+            "name": "Dark Crystal",
+            "count": 1
+          },
+          {
+            "name": "San d'Orian Grape",
+            "count": 4
+          }
+        ]
+      ],
+      "matched_ids": [
+        "c053dbaba80f"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 51,
+      "name": "Orange au Lait",
+      "recipe_text": "Orange au Lait",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "Saruta Orange",
+            "count": 2
+          },
+          {
+            "name": "Honey",
+            "count": 1
+          },
+          {
+            "name": "Selbina Milk",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "809fafe7ad1f"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 56,
+      "name": "Mulsum",
+      "recipe_text": "Mulsum",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Ice Crystal",
+            "count": 1
+          },
+          {
+            "name": "Grape Juice",
+            "count": 1
+          },
+          {
+            "name": "Honey",
+            "count": 1
+          },
+          {
+            "name": "Distilled Water",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "f911d4ab94ac"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 60,
+      "name": "Yagudo Drink",
+      "recipe_text": "Yagudo Drink",
+      "notes": "Also used for the Rank Test. Purchasable from !chef",
+      "ingredient_options": [
+        [
+          {
+            "name": "Dark Crystal",
+            "count": 1
+          },
+          {
+            "name": "Yagudo Cherry",
+            "count": 1
+          },
+          {
+            "name": "Buburimu Grape",
+            "count": 3
+          }
+        ]
+      ],
+      "matched_ids": [
+        "d4eada58cb99"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 61,
+      "name": "Stone Cheese",
+      "recipe_text": "Stone Cheese",
+      "notes": "Cheaper alternative than Yagudo Drinks. Can also vendor back to break even.",
+      "ingredient_options": [
+        [
+          {
+            "name": "Dark Crystal",
+            "count": 1
+          },
+          {
+            "name": "Selbina Milk",
+            "count": 1
+          },
+          {
+            "name": "Rock Salt",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "d8c0d4a1a309"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 62,
+      "name": "Apple au Lait",
+      "recipe_text": "Apple au Lait",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "Faerie Apple",
+            "count": 2
+          },
+          {
+            "name": "Honey",
+            "count": 1
+          },
+          {
+            "name": "Selbina Milk",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "fba9b58a6747"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 68,
+      "name": "Colored Egg",
+      "recipe_text": "Colored Egg",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "San d'Orian Carrot",
+            "count": 1
+          },
+          {
+            "name": "Lizard Egg",
+            "count": 1
+          },
+          {
+            "name": "La Theine Cabbage",
+            "count": 1
+          },
+          {
+            "name": "Distilled Water",
+            "count": 1
+          }
+        ],
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "San d'Orian Carrot",
+            "count": 1
+          },
+          {
+            "name": "Bird Egg",
+            "count": 1
+          },
+          {
+            "name": "La Theine Cabbage",
+            "count": 1
+          },
+          {
+            "name": "Distilled Water",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "bfea32637e35",
+        "3ae94868f3f8"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 72,
+      "name": "Pear au Lait",
+      "recipe_text": "Pear au Lait",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "Derfland Pear",
+            "count": 2
+          },
+          {
+            "name": "Honey",
+            "count": 1
+          },
+          {
+            "name": "Selbina Milk",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "fc6264774c79"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 79,
+      "name": "Chocomilk",
+      "recipe_text": "Chocomilk",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "Kukuru Bean",
+            "count": 4
+          },
+          {
+            "name": "Selbina Milk",
+            "count": 1
+          },
+          {
+            "name": "Maple Sugar",
+            "count": 1
+          },
+          {
+            "name": "Distilled Water",
+            "count": 1
+          },
+          {
+            "name": "Honey",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "c0f473bee1c9"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 81,
+      "name": "Pamama au Lait",
+      "recipe_text": "Pamama au Lait",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "Pamamas",
+            "count": 2
+          },
+          {
+            "name": "Honey",
+            "count": 1
+          },
+          {
+            "name": "Selbina Milk",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "39ab49858250"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 86,
+      "name": "Marron Glace",
+      "recipe_text": "Marron Glace",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Dark Crystal",
+            "count": 1
+          },
+          {
+            "name": "Maple Sugar",
+            "count": 1
+          },
+          {
+            "name": "Chestnut",
+            "count": 2
+          },
+          {
+            "name": "Grape Juice",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "891e2c5d474a"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 90,
+      "name": "Fried Pototo",
+      "recipe_text": "Fried Pototo",
+      "notes": "Can be ridden to 101 while earning gil vendoring the results, albeit slowly.",
+      "ingredient_options": [
+        [
+          {
+            "name": "Fire Crystal",
+            "count": 1
+          },
+          {
+            "name": "Popoto",
+            "count": 1
+          },
+          {
+            "name": "Olive Oil",
+            "count": 1
+          },
+          {
+            "name": "White Bread",
+            "count": 1
+          },
+          {
+            "name": "Bird Egg",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "36c5ef9c1501"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 97,
+      "name": "Dawn Mulsum",
+      "recipe_text": "Dawn Mulsum",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Ice Crystal",
+            "count": 1
+          },
+          {
+            "name": "Holy Water",
+            "count": 1
+          },
+          {
+            "name": "White Honey",
+            "count": 1
+          },
+          {
+            "name": "Grape Juice",
+            "count": 1
+          }
+        ]
+      ],
+      "matched_ids": [
+        "6631bdf9fb12"
+      ]
+    },
+    {
+      "craft": "Cooking",
+      "cap": 105,
+      "name": "Dragon Fruit au Lait",
+      "recipe_text": "Dragon Fruit au Lait",
+      "notes": "",
+      "ingredient_options": [
+        [
+          {
+            "name": "Water Crystal",
+            "count": 1
+          },
+          {
+            "name": "Honey",
+            "count": 1
+          },
+          {
+            "name": "Selbina Milk",
+            "count": 1
+          },
+          {
+            "name": "Dragon Fruit",
+            "count": 2
+          }
+        ]
+      ],
+      "matched_ids": [
+        "3c28d4ae175e"
+      ]
+    }
+  ],
+  "by_recipe": {
+    "81461e21d71a": {
+      "Woodworking": {
+        "cap": 5,
+        "name": "Maple Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "45cb5f07b4e8": {
+      "Woodworking": {
+        "cap": 8,
+        "name": "Ash Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0cd7046f65b5": {
+      "Woodworking": {
+        "cap": 13,
+        "name": "Willow Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "1d0e746d9f98": {
+      "Woodworking": {
+        "cap": 19,
+        "name": "Walnut Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "9fcb85249c5d": {
+      "Woodworking": {
+        "cap": 22,
+        "name": "Yew Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "60f45947b3d6": {
+      "Woodworking": {
+        "cap": 25,
+        "name": "Elm Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "072ae1abe4c7": {
+      "Woodworking": {
+        "cap": 28,
+        "name": "Chestnut Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "d4ffc6f1d894": {
+      "Woodworking": {
+        "cap": 32,
+        "name": "Chestnut Wand",
+        "notes": "Can also Desynth these for twice the skill-up chances.",
+        "explanation": ""
+      }
+    },
+    "42cd9b2c2d72": {
+      "Woodworking": {
+        "cap": 35,
+        "name": "Oak Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "4229dea66cd4": {
+      "Woodworking": {
+        "cap": 36,
+        "name": "Fairweather Fetish",
+        "notes": "Can skillup on these instead of Oak Logs.",
+        "explanation": ""
+      }
+    },
+    "bb92ec10eff5": {
+      "Woodworking": {
+        "cap": 41,
+        "name": "Oak Cudgel",
+        "notes": "Only uses 1x Lumber. Can also desynth to double the skillup chances and 100% return on materials.",
+        "explanation": ""
+      }
+    },
+    "887db17ff1d9": {
+      "Woodworking": {
+        "cap": 45,
+        "name": "Rosewood Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "9e3366f60333": {
+      "Woodworking": {
+        "cap": 51,
+        "name": "Mahogany Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "bf5989335e09": {
+      "Woodworking": {
+        "cap": 55,
+        "name": "Oak Pole",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "43cae3abe620": {
+      "Woodworking": {
+        "cap": 61,
+        "name": "Ebony Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "66420ad53891": {
+      "Woodworking": {
+        "cap": 68,
+        "name": "Mahogany Pole",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "fdf3b37c7ac4": {
+      "Woodworking": {
+        "cap": 71,
+        "name": "Ebony Harp",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "7227ba870ec9": {
+      "Woodworking": {
+        "cap": 77,
+        "name": "Clothespole",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0b50b2497cad": {
+      "Woodworking": {
+        "cap": 81,
+        "name": "Cabinet",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8d93aecc20cc": {
+      "Woodworking": {
+        "cap": 87,
+        "name": "Mithran Fishing Rod",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "50539a75140c": {
+      "Woodworking": {
+        "cap": 88,
+        "name": "Half Partition",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "3ba9e542eb4e": {
+      "Woodworking": {
+        "cap": 94,
+        "name": "Eight-Sided Pole",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e7bbfdac2fac": {
+      "Woodworking": {
+        "cap": 97,
+        "name": "Kapor Lumber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "2f18a3e06f5c": {
+      "Woodworking": {
+        "cap": 100,
+        "name": "Vejovis Wand",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "4fe650b1fc43": {
+      "Woodworking": {
+        "cap": 104,
+        "name": "Jacaranda Lumber",
+        "notes": "Jacaranda Logs come from Logging in East Ronfaure (S) and Jugner Forest (S) .",
+        "explanation": "The guide lists natural cap 104; the BG Wiki recipe lists 103. Level filtering uses the recipe cap 103."
+      }
+    },
+    "bb7ad284008b": {
+      "Smithing": {
+        "cap": 4,
+        "name": "Bronze Sheet",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "85d09302da09": {
+      "Smithing": {
+        "cap": 10,
+        "name": "Bronze Scales",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "2558195bf007": {
+      "Smithing": {
+        "cap": 15,
+        "name": "Tin Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "a4179e0cdc61": {
+      "Smithing": {
+        "cap": 20,
+        "name": "Iron Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "9a554e9cee4d": {
+      "Smithing": {
+        "cap": 24,
+        "name": "Debahocho",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e7e523ed2e6e": {
+      "Smithing": {
+        "cap": 26,
+        "name": "Iron Scales",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0f313e9052f6": {
+      "Smithing": {
+        "cap": 30,
+        "name": "Iron Chain",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c26c72fbc828": {
+      "Smithing": {
+        "cap": 36,
+        "name": "Steel Sheet",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "4662e3f34879": {
+      "Smithing": {
+        "cap": 41,
+        "name": "Iron Mittens",
+        "notes": "Can also buy with 216 sparks and desynth.",
+        "explanation": ""
+      }
+    },
+    "52325d959fce": {
+      "Smithing": {
+        "cap": 47,
+        "name": "Mythril Pick",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "4affe2b06324": {
+      "Smithing": {
+        "cap": 52,
+        "name": "Darksteel Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c366c4acffd2": {
+      "Smithing": {
+        "cap": 55,
+        "name": "Darksteel Sheet",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "7a794ba682cb": {
+      "Smithing": {
+        "cap": 59,
+        "name": "Darksteel Scales",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "3f0886722a7e": {
+      "Smithing": {
+        "cap": 62,
+        "name": "Darksteel Bolt Heads",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c75f1dbf3c75": {
+      "Smithing": {
+        "cap": 64,
+        "name": "Darksteel Mufflers",
+        "notes": "Buy Chain Mittens with Sparks",
+        "explanation": ""
+      }
+    },
+    "e0d14ea50dd6": {
+      "Smithing": {
+        "cap": 66,
+        "name": "Nodowa",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "cffaba396013": {
+      "Smithing": {
+        "cap": 70,
+        "name": "Hien",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "42562c4cf1f1": {
+      "Smithing": {
+        "cap": 73,
+        "name": "Darksteel Pick",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "26400e73261f": {
+      "Smithing": {
+        "cap": 74,
+        "name": "Dark Bronze Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "02c51f9c0d75": {
+      "Smithing": {
+        "cap": 75,
+        "name": "Dark Bronze Sheet",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "73af1599436f": {
+      "Smithing": {
+        "cap": 75,
+        "name": "Darksteel Leggings",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "85ead76904e4": {
+      "Smithing": {
+        "cap": 80,
+        "name": "Katzbalger",
+        "notes": "Buy Broadsword with Sparks",
+        "explanation": ""
+      }
+    },
+    "088d98af7969": {
+      "Smithing": {
+        "cap": 83,
+        "name": "Darksteel Nodowa",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "1b6d36647912": {
+      "Smithing": {
+        "cap": 84,
+        "name": "Thick Mufflers",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0fccb3196603": {
+      "Smithing": {
+        "cap": 90,
+        "name": "Adaman Ingot",
+        "notes": "Adaman Ores can be obtained from Mining in Grauberg (S) or from Pygmytoise in Gustav Tunnel",
+        "explanation": ""
+      }
+    },
+    "6d4868f4b1ce": {
+      "Smithing": {
+        "cap": 94,
+        "name": "Adaman Chain",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "6dfd25c6a2c6": {
+      "Smithing": {
+        "cap": 98,
+        "name": "Thokcha Ingot",
+        "notes": "Thokcha Ore is a custom drop from Sky NMs",
+        "explanation": ""
+      }
+    },
+    "fbac4802243b": {
+      "Smithing": {
+        "cap": 99,
+        "name": "Wootz Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "bebf9756c176": {
+      "Smithing": {
+        "cap": 104,
+        "name": "Bahadur",
+        "notes": "Jacaranda Logs come from Logging in East Ronfaure (S) and Jugner Forest (S) .",
+        "explanation": ""
+      }
+    },
+    "8b32bd7b514c": {
+      "Goldsmithing": {
+        "cap": 3,
+        "name": "Copper Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "b33d56808f44": {
+      "Goldsmithing": {
+        "cap": 7,
+        "name": "Copper Hairpin",
+        "notes": "8-10 test item",
+        "explanation": ""
+      }
+    },
+    "351298cdfc3d": {
+      "Goldsmithing": {
+        "cap": 9,
+        "name": "Brass Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e69b747ca816": {
+      "Goldsmithing": {
+        "cap": 15,
+        "name": "Brass Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8cf7961aa1e6": {
+      "Goldsmithing": {
+        "cap": 20,
+        "name": "Silver Ingot",
+        "notes": "Can desynth these",
+        "explanation": ""
+      }
+    },
+    "cd70d38d26a8": {
+      "Goldsmithing": {
+        "cap": 27,
+        "name": "Silver Hairpin",
+        "notes": "28-30 test item",
+        "explanation": ""
+      }
+    },
+    "e0789c9dfa4c": {
+      "Goldsmithing": {
+        "cap": 32,
+        "name": "Silver Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "ffd005bcfba5": {
+      "Goldsmithing": {
+        "cap": 40,
+        "name": "Mythril Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "b35054adb4a6": {
+      "Goldsmithing": {
+        "cap": 47,
+        "name": "Mythril Ring",
+        "notes": "48-50 test item",
+        "explanation": ""
+      }
+    },
+    "a4b545b4c4f5": {
+      "Goldsmithing": {
+        "cap": 51,
+        "name": "Sardonyx",
+        "notes": "You may as well use these from leveling jobs",
+        "explanation": "Guide shorthand interpreted as all eight elemental geode-to-gem recipes at cap 51; not rock-cutting recipes."
+      }
+    },
+    "fdc94828a81e": {
+      "Goldsmithing": {
+        "cap": 51,
+        "name": "Sardonyx",
+        "notes": "You may as well use these from leveling jobs",
+        "explanation": "Guide shorthand interpreted as all eight elemental geode-to-gem recipes at cap 51; not rock-cutting recipes."
+      }
+    },
+    "00c53b6327f6": {
+      "Goldsmithing": {
+        "cap": 51,
+        "name": "Sardonyx",
+        "notes": "You may as well use these from leveling jobs",
+        "explanation": "Guide shorthand interpreted as all eight elemental geode-to-gem recipes at cap 51; not rock-cutting recipes."
+      }
+    },
+    "e67b5ea8779f": {
+      "Goldsmithing": {
+        "cap": 51,
+        "name": "Sardonyx",
+        "notes": "You may as well use these from leveling jobs",
+        "explanation": "Guide shorthand interpreted as all eight elemental geode-to-gem recipes at cap 51; not rock-cutting recipes."
+      }
+    },
+    "40ea23b3bbcf": {
+      "Goldsmithing": {
+        "cap": 51,
+        "name": "Sardonyx",
+        "notes": "You may as well use these from leveling jobs",
+        "explanation": "Guide shorthand interpreted as all eight elemental geode-to-gem recipes at cap 51; not rock-cutting recipes."
+      }
+    },
+    "464bca0f9370": {
+      "Goldsmithing": {
+        "cap": 51,
+        "name": "Sardonyx",
+        "notes": "You may as well use these from leveling jobs",
+        "explanation": "Guide shorthand interpreted as all eight elemental geode-to-gem recipes at cap 51; not rock-cutting recipes."
+      }
+    },
+    "7d6e9e302db8": {
+      "Goldsmithing": {
+        "cap": 51,
+        "name": "Sardonyx",
+        "notes": "You may as well use these from leveling jobs",
+        "explanation": "Guide shorthand interpreted as all eight elemental geode-to-gem recipes at cap 51; not rock-cutting recipes."
+      }
+    },
+    "1512f6dd452e": {
+      "Goldsmithing": {
+        "cap": 51,
+        "name": "Sardonyx",
+        "notes": "You may as well use these from leveling jobs",
+        "explanation": "Guide shorthand interpreted as all eight elemental geode-to-gem recipes at cap 51; not rock-cutting recipes."
+      }
+    },
+    "b3433f9e2073": {
+      "Goldsmithing": {
+        "cap": 53,
+        "name": "Gold Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "a4b4f6b7c3f7": {
+      "Goldsmithing": {
+        "cap": 58,
+        "name": "Gold Hairpin",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "9f1c141762cd": {
+      "Goldsmithing": {
+        "cap": 60,
+        "name": "Gold Arrowheads",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "a202296f2a85": {
+      "Goldsmithing": {
+        "cap": 63,
+        "name": "Platinum Ingot",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "67aa49241fb7": {
+      "Goldsmithing": {
+        "cap": 66,
+        "name": "Mythril Gauntlets",
+        "notes": "Can desynth - 396 Sparks",
+        "explanation": ""
+      }
+    },
+    "3ca464dcdf29": {
+      "Goldsmithing": {
+        "cap": 67,
+        "name": "Hydro Patas",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c581f76685be": {
+      "Goldsmithing": {
+        "cap": 70,
+        "name": "Platinum Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "874938bfdb94": {
+      "Goldsmithing": {
+        "cap": 75,
+        "name": "Jadeite Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "83553d7e26e8": {
+      "Goldsmithing": {
+        "cap": 81,
+        "name": "Zircon",
+        "notes": "Another easy craft from leveling or meriting.",
+        "explanation": "Guide shorthand interpreted as all eight avatarite-to-gem recipes at cap 81; not rock-cutting recipes."
+      }
+    },
+    "99d88e930b95": {
+      "Goldsmithing": {
+        "cap": 81,
+        "name": "Zircon",
+        "notes": "Another easy craft from leveling or meriting.",
+        "explanation": "Guide shorthand interpreted as all eight avatarite-to-gem recipes at cap 81; not rock-cutting recipes."
+      }
+    },
+    "b9cbba348618": {
+      "Goldsmithing": {
+        "cap": 81,
+        "name": "Zircon",
+        "notes": "Another easy craft from leveling or meriting.",
+        "explanation": "Guide shorthand interpreted as all eight avatarite-to-gem recipes at cap 81; not rock-cutting recipes."
+      }
+    },
+    "e9952e436e36": {
+      "Goldsmithing": {
+        "cap": 81,
+        "name": "Zircon",
+        "notes": "Another easy craft from leveling or meriting.",
+        "explanation": "Guide shorthand interpreted as all eight avatarite-to-gem recipes at cap 81; not rock-cutting recipes."
+      }
+    },
+    "d5d73ea5da8c": {
+      "Goldsmithing": {
+        "cap": 81,
+        "name": "Zircon",
+        "notes": "Another easy craft from leveling or meriting.",
+        "explanation": "Guide shorthand interpreted as all eight avatarite-to-gem recipes at cap 81; not rock-cutting recipes."
+      }
+    },
+    "12e130818ac4": {
+      "Goldsmithing": {
+        "cap": 81,
+        "name": "Zircon",
+        "notes": "Another easy craft from leveling or meriting.",
+        "explanation": "Guide shorthand interpreted as all eight avatarite-to-gem recipes at cap 81; not rock-cutting recipes."
+      }
+    },
+    "e94f1db21a4b": {
+      "Goldsmithing": {
+        "cap": 81,
+        "name": "Zircon",
+        "notes": "Another easy craft from leveling or meriting.",
+        "explanation": "Guide shorthand interpreted as all eight avatarite-to-gem recipes at cap 81; not rock-cutting recipes."
+      }
+    },
+    "b4e463ee2d67": {
+      "Goldsmithing": {
+        "cap": 81,
+        "name": "Zircon",
+        "notes": "Another easy craft from leveling or meriting.",
+        "explanation": "Guide shorthand interpreted as all eight avatarite-to-gem recipes at cap 81; not rock-cutting recipes."
+      }
+    },
+    "f211db87f2e0": {
+      "Goldsmithing": {
+        "cap": 85,
+        "name": "Platinum Bangles",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "d137aa678a98": {
+      "Goldsmithing": {
+        "cap": 89,
+        "name": "Orichalcum Ingot",
+        "notes": "Orichalcum Ore can be obtained by Chocobo Digging in Bhaflau Thickets and Rolanberry Fields , or from Mining in Garlaige Citadel (S) , Halvung , and Ifrit's Cauldron",
+        "explanation": ""
+      }
+    },
+    "4949a1811451": {
+      "Goldsmithing": {
+        "cap": 92,
+        "name": "Muscle Belt",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "7375f77a7605": {
+      "Goldsmithing": {
+        "cap": 95,
+        "name": "Ruby Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "ec7cb47b1476": {
+      "Goldsmithing": {
+        "cap": 97,
+        "name": "Koenig Shield",
+        "notes": "Buy General's Shield with Sparks. Smithing 58 subcraft.",
+        "explanation": ""
+      }
+    },
+    "9bf65b467dd7": {
+      "Goldsmithing": {
+        "cap": 104,
+        "name": "Silver Cassandra",
+        "notes": "Buy Darksteel Hexagun with Sparks. Leathercraft 39 subcraft.",
+        "explanation": ""
+      }
+    },
+    "be7fa5beb7b0": {
+      "Clothcraft": {
+        "cap": 3,
+        "name": "Grass Thread",
+        "notes": "Skill up on this recipe until level 6",
+        "explanation": ""
+      }
+    },
+    "21af037f6429": {
+      "Clothcraft": {
+        "cap": 4,
+        "name": "Grass Cloth",
+        "notes": "Skill up on this recipe until level 7",
+        "explanation": ""
+      }
+    },
+    "c418dc09edb9": {
+      "Clothcraft": {
+        "cap": 8,
+        "name": "Cape",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "dceab4561e8f": {
+      "Clothcraft": {
+        "cap": 11,
+        "name": "Cotton Thread",
+        "notes": "Skill up on this recipe until level 16",
+        "explanation": ""
+      }
+    },
+    "9711a7ea78af": {
+      "Clothcraft": {
+        "cap": 12,
+        "name": "Cotton Cloth",
+        "notes": "Skill up on this recipe until level 17",
+        "explanation": ""
+      }
+    },
+    "066254a1457d": {
+      "Clothcraft": {
+        "cap": 18,
+        "name": "Cotton Cape",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "fe37bb89c97d": {
+      "Clothcraft": {
+        "cap": 22,
+        "name": "Yagudo Fletchings",
+        "notes": "Yagudo Feather x2 - Extremely cheap. Worth attempting to craft these from shortly after Lv.10 even if you fail a lot due to how cheap they are.",
+        "explanation": ""
+      }
+    },
+    "f485968f0796": {
+      "Clothcraft": {
+        "cap": 22,
+        "name": "Linen Cloth",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "d8bbb6247a9a": {
+      "Clothcraft": {
+        "cap": 27,
+        "name": "Linen Robe",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "57c05e3a8fe4": {
+      "Clothcraft": {
+        "cap": 31,
+        "name": "Soil Hachimaki",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0238dd80564c": {
+      "Clothcraft": {
+        "cap": 35,
+        "name": "Wool Thread",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "240656a90b81": {
+      "Clothcraft": {
+        "cap": 42,
+        "name": "Bird Fletchings",
+        "notes": "Bird Feather x2 - Extremely cheap. Worth attempting to craft these from Early-mid 30's even if you fail a lot due to how cheap they are.",
+        "explanation": ""
+      }
+    },
+    "ee7d6d2975c0": {
+      "Clothcraft": {
+        "cap": 43,
+        "name": "Hemp Gorget",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "f96126a70c16": {
+      "Clothcraft": {
+        "cap": 45,
+        "name": "Velvet Cloth",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "20f47ad66671": {
+      "Clothcraft": {
+        "cap": 51,
+        "name": "Silk Thread",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "78a4a0dcfd48": {
+      "Clothcraft": {
+        "cap": 52,
+        "name": "Insect Fletchings",
+        "notes": "Insect Wing x2 - Extremely cheap. Worth attempting to craft these right after Bird Fletchings due to how cheap they are.",
+        "explanation": ""
+      }
+    },
+    "787dd003dbe8": {
+      "Clothcraft": {
+        "cap": 53,
+        "name": "Silk Cloth",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c896b0a55dd8": {
+      "Clothcraft": {
+        "cap": 55,
+        "name": "Karakul Thread",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8e2f01a04916": {
+      "Clothcraft": {
+        "cap": 57,
+        "name": "Karakul Cloth",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "59de3325c5e1": {
+      "Clothcraft": {
+        "cap": 62,
+        "name": "Green Ribbon",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "d896afa391f7": {
+      "Clothcraft": {
+        "cap": 67,
+        "name": "Apkallu Fletchings",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c558f6aaf3cd": {
+      "Clothcraft": {
+        "cap": 72,
+        "name": "Black Chocobo Fletchings",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "387cc90f2460": {
+      "Clothcraft": {
+        "cap": 77,
+        "name": "Colibri Fletchings",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "aa5c4582fbbb": {
+      "Clothcraft": {
+        "cap": 78,
+        "name": "Rainbow Thread",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "5775fe570fff": {
+      "Clothcraft": {
+        "cap": 80,
+        "name": "Rainbow Cloth",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "90aed7db767f": {
+      "Clothcraft": {
+        "cap": 82,
+        "name": "Puk Fletchings",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "a1c44a0511a7": {
+      "Clothcraft": {
+        "cap": 84,
+        "name": "Rainbow Headband",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "d90db013e30b": {
+      "Clothcraft": {
+        "cap": 88,
+        "name": "Wamoura Silk",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "86e642e6cc6e": {
+      "Clothcraft": {
+        "cap": 90,
+        "name": "Wamoura Cloth",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8b2d1bdb26ac": {
+      "Clothcraft": {
+        "cap": 94,
+        "name": "Rainbow Cape",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "b02e0503682f": {
+      "Clothcraft": {
+        "cap": 98,
+        "name": "Wyrdweave",
+        "notes": "Farm the Wyrdstrand from King Crawler in Crawler's Nest",
+        "explanation": ""
+      }
+    },
+    "bf92ff41ed7d": {
+      "Clothcraft": {
+        "cap": 100,
+        "name": "Swith Cape",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "ce-837545824f5c": {
+      "Clothcraft": {
+        "cap": 100,
+        "name": "Swith Cape",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "42351e2ca322": {
+      "Clothcraft": {
+        "cap": 103,
+        "name": "Spolia Chapeau",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "327fbd053a15": {
+      "Leathercraft": {
+        "cap": 2,
+        "name": "Sheep Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "765dd93a67b0": {
+      "Leathercraft": {
+        "cap": 2,
+        "name": "Sheep Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "d672641f3b69": {
+      "Leathercraft": {
+        "cap": 7,
+        "name": "Rabbit Mantle",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "95f357659d30": {
+      "Leathercraft": {
+        "cap": 11,
+        "name": "Solea",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0c71281ac84b": {
+      "Leathercraft": {
+        "cap": 17,
+        "name": "Lizard Cesti",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "153e33eed5cc": {
+      "Leathercraft": {
+        "cap": 21,
+        "name": "Dhalmel Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8eff16e9b2e1": {
+      "Leathercraft": {
+        "cap": 21,
+        "name": "Dhalmel Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "273974463556": {
+      "Leathercraft": {
+        "cap": 27,
+        "name": "Dhalmel Mantle",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0eb5dd513a5e": {
+      "Leathercraft": {
+        "cap": 31,
+        "name": "Parchment",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "2ec08cb2144b": {
+      "Leathercraft": {
+        "cap": 31,
+        "name": "Parchment",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "f57160016ec8": {
+      "Leathercraft": {
+        "cap": 35,
+        "name": "Ram Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "eb692cf99e8a": {
+      "Leathercraft": {
+        "cap": 43,
+        "name": "Waistbelt",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "1877441265ad": {
+      "Leathercraft": {
+        "cap": 49,
+        "name": "Ram Mantle",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "bac5979d87e6": {
+      "Leathercraft": {
+        "cap": 53,
+        "name": "Raptor Strap",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c91f302f23b1": {
+      "Leathercraft": {
+        "cap": 58,
+        "name": "Raptor Jerkin",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "76fbb1c1a7ac": {
+      "Leathercraft": {
+        "cap": 61,
+        "name": "Tiger Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "7f715a1b9126": {
+      "Leathercraft": {
+        "cap": 61,
+        "name": "Tiger Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "4f99703a410e": {
+      "Leathercraft": {
+        "cap": 62,
+        "name": "Hard Leather Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "2327e8154fde": {
+      "Leathercraft": {
+        "cap": 69,
+        "name": "Beak Jerkin",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "41c3e95386af": {
+      "Leathercraft": {
+        "cap": 71,
+        "name": "Coeurl Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "78445b8f9567": {
+      "Leathercraft": {
+        "cap": 71,
+        "name": "Coeurl Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "5b077d899823": {
+      "Leathercraft": {
+        "cap": 75,
+        "name": "Tiger Mantle",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "9beb470c74de": {
+      "Leathercraft": {
+        "cap": 80,
+        "name": "Manticore Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c1045305a805": {
+      "Leathercraft": {
+        "cap": 80,
+        "name": "Manticore Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "7a70dcafca36": {
+      "Leathercraft": {
+        "cap": 85,
+        "name": "Coeurl Mantle",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "289a641ed4c8": {
+      "Leathercraft": {
+        "cap": 89,
+        "name": "Coeurl Jerkin",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "50a6af4921de": {
+      "Leathercraft": {
+        "cap": 95,
+        "name": "Tiger Mask",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "62a7918a8466": {
+      "Leathercraft": {
+        "cap": 102,
+        "name": "Panther Mask",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "57037c30071e": {
+      "Bonecraft": {
+        "cap": 4,
+        "name": "Bone Hairpin",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e7939fd9e9b0": {
+      "Bonecraft": {
+        "cap": 10,
+        "name": "Bone Arrowheads",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "38a47d6f3c24": {
+      "Bonecraft": {
+        "cap": 16,
+        "name": "Gelatin",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "98d788e941ac": {
+      "Bonecraft": {
+        "cap": 21,
+        "name": "Carapace Powder",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "6d6fcf32eff2": {
+      "Bonecraft": {
+        "cap": 25,
+        "name": "Beetle Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "6dd99d50829b": {
+      "Bonecraft": {
+        "cap": 31,
+        "name": "Beetle Gorget",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "3642678ab4f6": {
+      "Bonecraft": {
+        "cap": 33,
+        "name": "Beetle Arrowheads",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "7da3485a8c4a": {
+      "Bonecraft": {
+        "cap": 37,
+        "name": "Horn Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "1983f2ede1a9": {
+      "Bonecraft": {
+        "cap": 41,
+        "name": "Bone Knife",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "80e4ecbe21b7": {
+      "Bonecraft": {
+        "cap": 43,
+        "name": "Horn Arrowheads",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "5b904fb11e1b": {
+      "Bonecraft": {
+        "cap": 47,
+        "name": "Horn",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "f97d18f3df0f": {
+      "Bonecraft": {
+        "cap": 53,
+        "name": "Scorpion Arrowheads",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "9e3e98092124": {
+      "Bonecraft": {
+        "cap": 60,
+        "name": "Scorpion Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "2cf48e8f73de": {
+      "Bonecraft": {
+        "cap": 63,
+        "name": "Demon Arrowheads",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e59de02f5e9d": {
+      "Bonecraft": {
+        "cap": 64,
+        "name": "Scorpion Mask",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "fea14b8731c3": {
+      "Bonecraft": {
+        "cap": 68,
+        "name": "Bone Patas",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "f0c421a97af4": {
+      "Bonecraft": {
+        "cap": 69,
+        "name": "Beast Horn",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0abf37fe869b": {
+      "Bonecraft": {
+        "cap": 70,
+        "name": "Demon's Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "36c24fa7795e": {
+      "Bonecraft": {
+        "cap": 78,
+        "name": "Marid Tusk Arrowheads",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "57e2df4fe628": {
+      "Bonecraft": {
+        "cap": 81,
+        "name": "Marid Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e525ad923714": {
+      "Bonecraft": {
+        "cap": 87,
+        "name": "Dragon Mask",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "deff801dd18e": {
+      "Bonecraft": {
+        "cap": 93,
+        "name": "Carapace Helm",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "19bad632163a": {
+      "Bonecraft": {
+        "cap": 97,
+        "name": "Scorpion Helm",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e72a9c3f078e": {
+      "Bonecraft": {
+        "cap": 100,
+        "name": "Chronos Tooth",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "f2bdfaae268a": {
+      "Alchemy": {
+        "cap": 6,
+        "name": "Tsurara",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8cf94cecf1ae": {
+      "Alchemy": {
+        "cap": 9,
+        "name": "Cornstarch",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0b55dd321783": {
+      "Alchemy": {
+        "cap": 11,
+        "name": "Poison Dust",
+        "notes": "Giant Stinger can be obtained from Bees in Wajaom Woodlands",
+        "explanation": ""
+      }
+    },
+    "fe6849c96aac": {
+      "Alchemy": {
+        "cap": 16,
+        "name": "Mercury",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c8b565cc8631": {
+      "Alchemy": {
+        "cap": 18,
+        "name": "Poison Potion",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0e0708093ac4": {
+      "Alchemy": {
+        "cap": 24,
+        "name": "Silent Oil",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "20f29d26e1e0": {
+      "Alchemy": {
+        "cap": 29,
+        "name": "Yellow Textile Dye",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "04bbd5e8c686": {
+      "Alchemy": {
+        "cap": 34,
+        "name": "Artificial Lens",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "512c63178348": {
+      "Alchemy": {
+        "cap": 40,
+        "name": "Potion",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "4da853a45733": {
+      "Alchemy": {
+        "cap": 45,
+        "name": "Carbon Fiber",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8a2d9cc7f312": {
+      "Alchemy": {
+        "cap": 50,
+        "name": "Ether",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "7a55ab3dc315": {
+      "Alchemy": {
+        "cap": 56,
+        "name": "Cermet Chunk",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "581776b1e686": {
+      "Alchemy": {
+        "cap": 60,
+        "name": "Hi-Potion",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8bfe9a5f4edb": {
+      "Alchemy": {
+        "cap": 60,
+        "name": "Hi-Potion",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "ae674fa3ddcf": {
+      "Alchemy": {
+        "cap": 60,
+        "name": "Hi-Potion",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "ced4181b4e76": {
+      "Alchemy": {
+        "cap": 61,
+        "name": "Venom Dust",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "5d7649e5b36c": {
+      "Alchemy": {
+        "cap": 68,
+        "name": "Venom Potion",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c9a15b3cc1e8": {
+      "Alchemy": {
+        "cap": 71,
+        "name": "Holy Maul",
+        "notes": "Buy Maul with Sparks",
+        "explanation": ""
+      }
+    },
+    "7aa2270019a2": {
+      "Alchemy": {
+        "cap": 75,
+        "name": "Venom Kukri",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "d32d8e4207c1": {
+      "Alchemy": {
+        "cap": 78,
+        "name": "Paralyze Potion",
+        "notes": "Buy Paralysis Dust from Stinknix in Lower Jeuno",
+        "explanation": ""
+      }
+    },
+    "d05662be21c3": {
+      "Alchemy": {
+        "cap": 81,
+        "name": "Holy Wand",
+        "notes": "Buy Mythic Wand with Sparks",
+        "explanation": ""
+      }
+    },
+    "53ca23e23035": {
+      "Alchemy": {
+        "cap": 86,
+        "name": "Stun Kukri",
+        "notes": "Buy Cermet Kukri with Sparks",
+        "explanation": ""
+      }
+    },
+    "010508c929f2": {
+      "Alchemy": {
+        "cap": 87,
+        "name": "Holy Leather",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "27361e203743": {
+      "Alchemy": {
+        "cap": 91,
+        "name": "Mamushito",
+        "notes": "Buy Shinobi-Gatana with Sparks",
+        "explanation": ""
+      }
+    },
+    "5b9e10260b35": {
+      "Alchemy": {
+        "cap": 93,
+        "name": "Icarus Wing",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e8b8ba0c71d6": {
+      "Alchemy": {
+        "cap": 97,
+        "name": "Ice Shield",
+        "notes": "Buy Diamond Shield with Sparks",
+        "explanation": ""
+      }
+    },
+    "624c63e23120": {
+      "Alchemy": {
+        "cap": 99,
+        "name": "Ephedra Ring",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "812b6a76dd01": {
+      "Alchemy": {
+        "cap": 102,
+        "name": "Sun Water",
+        "notes": "Philosopher's Stone can be obtained from Chocobo Digging in Western Altepa Desert and Eastern Altepa Desert",
+        "explanation": ""
+      }
+    },
+    "85dce8e16561": {
+      "Cooking": {
+        "cap": 3,
+        "name": "Carrot Broth",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "994d05261d11": {
+      "Cooking": {
+        "cap": 4,
+        "name": "Hard-boiled Egg",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "420ffa086faf": {
+      "Cooking": {
+        "cap": 4,
+        "name": "Hard-boiled Egg",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "f744a1099ace": {
+      "Cooking": {
+        "cap": 10,
+        "name": "Orange Juice",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "68e9969aeda4": {
+      "Cooking": {
+        "cap": 14,
+        "name": "Tortilla",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "68a422791127": {
+      "Cooking": {
+        "cap": 20,
+        "name": "Selbina Butter",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "e5c6e58d7930": {
+      "Cooking": {
+        "cap": 20,
+        "name": "Apple Juice",
+        "notes": "Purchasable via Cooking Merchants Kopopo and Chomo Jinjahl or Sandy Conquest 1st/2nd place Aveline , Apple Juice NPC's at roughly 10g and crystal cost loss at high fame, craft and dump at npc.",
+        "explanation": ""
+      }
+    },
+    "8aa23f13879b": {
+      "Cooking": {
+        "cap": 22,
+        "name": "Baked Popoto",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "33fed36a56d8": {
+      "Cooking": {
+        "cap": 29,
+        "name": "Insect Ball",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "0578b2bdd43f": {
+      "Cooking": {
+        "cap": 34,
+        "name": "Iron Bread",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "523d4c87021f": {
+      "Cooking": {
+        "cap": 40,
+        "name": "Ulbuconut Milk",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "592a39bfadd6": {
+      "Cooking": {
+        "cap": 40,
+        "name": "Ulbuconut Milk",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "8f3f069a3aaa": {
+      "Cooking": {
+        "cap": 42,
+        "name": "Pie Dough",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "3857a25331d1": {
+      "Cooking": {
+        "cap": 48,
+        "name": "Apple Pie",
+        "notes": "Also used for the Rank Test",
+        "explanation": ""
+      }
+    },
+    "13d12474219e": {
+      "Cooking": {
+        "cap": 48,
+        "name": "Apple Pie",
+        "notes": "Also used for the Rank Test",
+        "explanation": ""
+      }
+    },
+    "c053dbaba80f": {
+      "Cooking": {
+        "cap": 50,
+        "name": "Grape Juice",
+        "notes": "Advised to make some of these whilst skilling up as they are used in an upcoming synth at 56 & 86.",
+        "explanation": ""
+      }
+    },
+    "809fafe7ad1f": {
+      "Cooking": {
+        "cap": 51,
+        "name": "Orange au Lait",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "f911d4ab94ac": {
+      "Cooking": {
+        "cap": 56,
+        "name": "Mulsum",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "d4eada58cb99": {
+      "Cooking": {
+        "cap": 60,
+        "name": "Yagudo Drink",
+        "notes": "Also used for the Rank Test. Purchasable from !chef",
+        "explanation": ""
+      }
+    },
+    "d8c0d4a1a309": {
+      "Cooking": {
+        "cap": 61,
+        "name": "Stone Cheese",
+        "notes": "Cheaper alternative than Yagudo Drinks. Can also vendor back to break even.",
+        "explanation": ""
+      }
+    },
+    "fba9b58a6747": {
+      "Cooking": {
+        "cap": 62,
+        "name": "Apple au Lait",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "bfea32637e35": {
+      "Cooking": {
+        "cap": 68,
+        "name": "Colored Egg",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "3ae94868f3f8": {
+      "Cooking": {
+        "cap": 68,
+        "name": "Colored Egg",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "fc6264774c79": {
+      "Cooking": {
+        "cap": 72,
+        "name": "Pear au Lait",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "c0f473bee1c9": {
+      "Cooking": {
+        "cap": 79,
+        "name": "Chocomilk",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "39ab49858250": {
+      "Cooking": {
+        "cap": 81,
+        "name": "Pamama au Lait",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "891e2c5d474a": {
+      "Cooking": {
+        "cap": 86,
+        "name": "Marron Glace",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "36c5ef9c1501": {
+      "Cooking": {
+        "cap": 90,
+        "name": "Fried Pototo",
+        "notes": "Can be ridden to 101 while earning gil vendoring the results, albeit slowly.",
+        "explanation": "The guide spells this Fried Pototo; matched to Fried Popoto using its listed ingredients."
+      }
+    },
+    "6631bdf9fb12": {
+      "Cooking": {
+        "cap": 97,
+        "name": "Dawn Mulsum",
+        "notes": "",
+        "explanation": ""
+      }
+    },
+    "3c28d4ae175e": {
+      "Cooking": {
+        "cap": 105,
+        "name": "Dragon Fruit au Lait",
+        "notes": "",
+        "explanation": ""
+      }
+    }
+  }
+}

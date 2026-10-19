@@ -39,6 +39,11 @@ through Ashita's settings library.
   Searches are case-insensitive literal substrings; crystals count as ingredients.
 - Recipe source selects **All recipes**, **Standard**, or **CatsEyeXI custom**.
   Custom entries carry a **Custom** label; standard versions remain separate.
+- **Suggested leveling recipes** filters to the CatsEyeXI Crafting Guide's
+  Suggested Recipes section. It combines with craft, source, search, skill-level
+  and ingredient filters. Hover **Notes** beside a recipe to read guide notes and
+  custom-recipe notes, even while the recipe is collapsed. Recipes without notes
+  have no Notes label. Notes remain available when the leveling toggle is off.
 - Minimum/maximum levels are inclusive. Blank fields mean no bound (0–150).
   Invalid ranges show an explanation rather than silently changing the values.
 - Player level uses the selected craft's base skill through **5 levels above** by
@@ -159,6 +164,43 @@ still gathers one set. Neither button starts crafting. “Sets” means synthesi
 attempts, not output items: normal yield and HQ results determine output quantity.
 
 ## Data and provenance
+
+### Suggested leveling recipes (0.8.0)
+
+The user-saved [CatsEyeXI Crafting Guide](https://www.bg-wiki.com/ffxi/CatseyeXI_Crafting_Guide)
+contains 210 Suggested Recipes entries, mapped to 237 existing recipe variants
+(236 standard and one custom). Its Cooking rank-test table is excluded. Every
+suggestion resolves; the import fails if a suggestion cannot be matched.
+
+Matching uses craft, NQ output and the listed cap for the seven tables without
+ingredient columns. Cooking instead matches its explicit ingredient quantities
+and alternatives, including both egg variants. Crafting kits and bulk-processing
+variants are excluded because the guide does not specify them. No new synthesis
+recipes are invented, and gathering/crafting behavior is unchanged.
+
+The two Goldsmithing “etc.” entries are interpreted as the eight elemental
+geode-to-gem recipes at cap 51 and the eight avatarite-to-gem recipes at cap 81.
+Matching requires Wind Crystal plus one family material, so unrelated rock-cutting
+recipes producing the same gems are excluded. The tooltip states this interpretation.
+
+The guide's **Fried Pototo** is matched to **Fried Popoto** using its ingredients.
+For **Jacaranda Lumber**, the guide says cap 104 but the recipe data says 103;
+the discrepancy is shown in Notes. Guide caps and advice such as “skill up until
+level 7” do not override actual recipe levels or the existing player-level filter.
+Recommendations belong to the craft the guide lists, not every subcraft of a recipe.
+
+`data/leveling.json` retains all guide entries, notes, match IDs, source hash and
+import time. `data/leveling.lua` is the compact runtime lookup. Source HTML stays
+in ignored `sources/`. After reimporting recipe data (which can change recipe IDs),
+rebuild the guide mapping:
+
+```powershell
+python tools/import_leveling.py --html sources/catseye-crafting-guide.html
+```
+
+The parser recognizes the distinct three/four-column table headers and Cooking's
+extra empty Apple Juice cell. Nonempty extra cells, unknown shorthand, missing
+craft tables and unmatched recommendations fail the import before replacing data.
 
 ### CatsEyeXI custom recipes (0.7.0)
 

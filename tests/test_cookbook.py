@@ -86,10 +86,14 @@ class CookBookTests(unittest.TestCase):
             addon={};T=function(x)return x end;ImGuiCond_FirstUseEver=1
             package.preload.common=function()return {}end
             package.preload.settings=function()return {load=function(x)test_config=x;x.bags['1']=true;return x end,save=function()end,register=function()end}end
-            local children,windows,recipes_drawn=0,0,0
+            local children,windows,recipes_drawn,tooltips,notes=0,0,0,0,0
             package.preload.imgui=function()return setmetatable({
               Begin=function()windows=windows+1;return true end,End=function()windows=windows-1 end,
               BeginChild=function()children=children+1;return true end,EndChild=function()children=children-1 end,
+              TextDisabled=function(value)if value=='Notes' then notes=notes+1 end end,
+              IsItemHovered=function()return true end,
+              BeginTooltip=function()tooltips=tooltips+1 end,EndTooltip=function()tooltips=tooltips-1 end,
+              TextUnformatted=function(value)assert(tooltips==1 and #value>0)end,
               CollapsingHeader=function(label)
                 if label:find('Lv.',1,true) then recipes_drawn=recipes_drawn+1;assert(label:find(' | 0 max',1,true));assert(label:find('###',1,true)) end
                 return true end}, {__index=function()return function()return false end end})end
@@ -107,7 +111,7 @@ class CookBookTests(unittest.TestCase):
             end
             local e={command='/cb hide'};events.command(e);assert(e.blocked)
             events.d3d_present();events.command({command='/cb show'});events.d3d_present()
-            assert(children==0 and windows==0)
+            assert(children==0 and windows==0 and tooltips==0 and notes>0)
         ''')
 
 if __name__ == '__main__':

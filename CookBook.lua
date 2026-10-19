@@ -1,12 +1,13 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.7.1'
+addon.version = '0.8.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
 local imgui = require('imgui')
 local settings = require('settings')
 local filter = require('filter')
+local leveling = require('leveling')
 local game = require('game')
 local crafting = require('craft').new({now=os.time, context=game.craft_context,
     snapshot=game.craft_inventory, send=game.send_synthesis})
@@ -19,7 +20,7 @@ local recipes = require('recipes')
 local config = settings.load(T{
     visible = true, craft = 'Cooking', query = '', by_ingredient = false,
     minimum = '', maximum = '', player_level = false, ahead = '5', have = false,
-    attempts = 1, source = 'All recipes',
+    attempts = 1, source = 'All recipes', suggested = false,
     bags = {['0']=true, ['5']=true, ['6']=true, ['7']=true},
 })
 local inventory, inventory_message, next_scan = nil, nil, 0
@@ -71,6 +72,7 @@ local function draw()
             input('Minimum level', 'minimum', 90); imgui.SameLine(); input('Maximum level', 'maximum', 90)
         end
         checkbox('Have ingredients (including crystal)', 'have')
+        checkbox('Suggested leveling recipes', 'suggested')
         local attempts={math.max(1,math.min(6,math.floor(tonumber(config.attempts) or 1)))}
         config.attempts=attempts[1]
         imgui.SetNextItemWidth(200)
@@ -113,10 +115,21 @@ local function draw()
                         tostring(level), nq.name, nq.count, maximum == nil and '?' or tostring(maximum),
                         recipe.source_kind and ' | Custom' or '',
                         recipe.variant and (' | Using '..recipe.variant) or '', recipe.id)
+                    local notes = leveling.notes(recipe, config.craft)
+                    if notes ~= '' then
+                        imgui.TextDisabled('Notes')
+                        if imgui.IsItemHovered() then
+                            imgui.BeginTooltip()
+                            imgui.PushTextWrapPos(450)
+                            imgui.TextUnformatted(notes)
+                            imgui.PopTextWrapPos()
+                            imgui.EndTooltip()
+                        end
+                        imgui.SameLine()
+                    end
                     if imgui.CollapsingHeader(label) then
                         if recipe.warning then imgui.TextWrapped(recipe.warning) end
                         imgui.TextWrapped(recipe.requirements)
-                        if recipe.notes and recipe.notes ~= '' then imgui.TextWrapped(recipe.notes) end
                         if recipe.variant then imgui.TextWrapped('Ingredient option: '..recipe.variant..'. This batch uses only this option.') end
                         if recipe.ingredients[2] and recipe.ingredients[2].name == 'Any Coffer Key' then
                             imgui.TextWrapped('Carry a coffer key in a selected bag to show its craftable variant.')
@@ -153,7 +166,7 @@ local function draw()
                         imgui.TextDisabled('Craft uses Inventory after gathering; it never refills or extends a running batch.')
                     end
                 end
-                if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients.') end
+                if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients / Suggested leveling recipes.') end
             end
             imgui.EndChild()
             imgui.TextWrapped('Source: BG Wiki craft pages and CatsEyeXI Systems/Synthesis (saved pages).')

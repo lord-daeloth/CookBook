@@ -1,5 +1,10 @@
 CookBook uses the synthesis checksum formula and exact-match recipe ordering from Craft by Mojo (recipes attributed there to BG-Wiki.com).
 
+Suggested leveling recipes and notes are adapted from BG Wiki contributors:
+https://www.bg-wiki.com/ffxi/CatseyeXI_Crafting_Guide
+Imported from a user-saved HTML page; source entries, matching interpretations
+and provenance are retained in data/leveling.json in the source repository.
+
 CatsEyeXI custom recipe data is adapted from BG Wiki contributors:
 https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Synthesis
 Imported from a user-saved HTML page; normalized ingredients, skill requirements,
