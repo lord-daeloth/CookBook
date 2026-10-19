@@ -37,7 +37,7 @@ def parse(html, craft='Cooking'):
             continue
         for row in element.find_all('tr'):
             cells = row.find_all('td', recursive=False)
-            if not cells or 'NQ:' not in text(cells[0]):
+            if not cells:
                 continue
             candidates += 1
             try:
@@ -54,9 +54,10 @@ def parse(html, craft='Cooking'):
                 numbers = [int(n) for n in re.findall(r'\d+', label)]
                 outputs = []
                 for li in cells[0].find_all('li'):
-                    match = re.fullmatch(r'(NQ|HQ[123]):\s*(.+)', text(li))
-                    if match:
-                        outputs.append(dict(item(match[2]), quality=match[1]))
+                    match = re.fullmatch(r'(NQ|HQ[123]?):\s*(.+)', text(li))
+                    if not match:
+                        raise ValueError('Unrecognized output: ' + text(li))
+                    outputs.append(dict(item(match[2]), quality=match[1]))
                 if not outputs or outputs[0]['quality'] != 'NQ':
                     raise ValueError('Missing NQ output')
                 ingredients = [item(text(li)) for li in cells[2].find_all('li')]

@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.7.0'
+addon.version = '0.7.1'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
@@ -156,7 +156,7 @@ local function draw()
                 if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients.') end
             end
             imgui.EndChild()
-            imgui.TextWrapped('Standard: PegasusXI wiki | Custom: BG Wiki CatsEyeXI Systems/Synthesis (saved page).')
+            imgui.TextWrapped('Source: BG Wiki craft pages and CatsEyeXI Systems/Synthesis (saved pages).')
             if config.craft == 'All crafts' then imgui.TextWrapped('All crafts: level filters match any listed skill requirement; row level is the first listed skill.') end
             imgui.TextWrapped('Uncertain levels use their lower bound; unknown levels appear only with both level boxes blank.')
         end

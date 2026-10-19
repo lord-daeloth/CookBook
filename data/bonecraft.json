@@ -1,8 +1,8 @@
 {
-  "source": "https://pegasusxi.com/wiki/Bonecraft",
+  "source": "https://www.bg-wiki.com/ffxi/Bonecraft",
   "preferred_source": "https://www.bg-wiki.com/ffxi/Bonecraft",
-  "retrieved_at": "2026-10-19T15:48:23.473411+00:00",
-  "source_sha256": "6eac32335f49ee4d6b2977160f2e9ef69291ce2bde0b0e80a56d5590fbfb5057",
+  "retrieved_at": "2026-10-19T17:21:06.626358+00:00",
+  "source_sha256": "c7facc975d61c7dc27ac9343fb670d6662ed58d129443d385e8f38974276f65b",
   "candidate_rows": 363,
   "recipe_count": 363,
   "recipes": [
@@ -4813,6 +4813,11 @@
           "name": "Darksteel Jambiya",
           "count": 1,
           "quality": "NQ"
+        },
+        {
+          "name": "Darksteel Jambiya +1",
+          "count": 1,
+          "quality": "HQ"
         }
       ],
       "ingredients": [
@@ -4842,7 +4847,7 @@
         }
       ],
       "requirements": "Main Craft: Bonecraft - (62) Sub Craft(s): Smithing - (50), Goldsmithing - (33)",
-      "id": "ce104fe94c80"
+      "id": "a2a25a7298c8"
     },
     {
       "craft": "Bonecraft",

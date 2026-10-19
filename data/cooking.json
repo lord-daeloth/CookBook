@@ -1,8 +1,8 @@
 {
-  "source": "https://pegasusxi.com/wiki/Cooking",
+  "source": "https://www.bg-wiki.com/ffxi/Cooking",
   "preferred_source": "https://www.bg-wiki.com/ffxi/Cooking",
-  "retrieved_at": "2026-10-19T14:41:34.697770+00:00",
-  "source_sha256": "afaad5df483f70d777550e3d3f78e1137d3f9580589b5d872d9d5cd205331ea4",
+  "retrieved_at": "2026-10-19T17:21:05.742173+00:00",
+  "source_sha256": "2cd540cfc4ce9d33479de871468e94cbe584f77a393d33b035366ff3ea69828a",
   "candidate_rows": 516,
   "recipe_count": 516,
   "recipes": [
@@ -23947,6 +23947,11 @@
           "name": "Date Tea",
           "count": 1,
           "quality": "NQ"
+        },
+        {
+          "name": "Caravan Tea",
+          "count": 1,
+          "quality": "HQ"
         }
       ],
       "ingredients": [
@@ -23972,7 +23977,7 @@
         }
       ],
       "requirements": "Main Craft: Cooking - (105)",
-      "id": "40e195fbce7f"
+      "id": "3f64d5330117"
     },
     {
       "craft": "Cooking",

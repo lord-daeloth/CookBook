@@ -1,8 +1,8 @@
 {
-  "source": "https://pegasusxi.com/wiki/Goldsmithing",
+  "source": "https://www.bg-wiki.com/ffxi/Goldsmithing",
   "preferred_source": "https://www.bg-wiki.com/ffxi/Goldsmithing",
-  "retrieved_at": "2026-10-19T15:48:24.967224+00:00",
-  "source_sha256": "cfb1fb371b709c7c4e698eacfd2c2998db9dfc9b1c81b64952b3a880595969a7",
+  "retrieved_at": "2026-10-19T17:21:07.949110+00:00",
+  "source_sha256": "2354311a756d82e572ce12f9f82f903c379614f926bd59e6bbf019c4be75b365",
   "candidate_rows": 628,
   "recipe_count": 628,
   "recipes": [
@@ -6039,7 +6039,7 @@
       ],
       "ingredients": [
         {
-          "name": "Fire Crystal",
+          "name": "Earth Crystal",
           "count": 1
         },
         {
@@ -6052,7 +6052,7 @@
         }
       ],
       "requirements": "Main Craft: Goldsmithing - (46)",
-      "id": "06648d9d7384"
+      "id": "11e60bc66126"
     },
     {
       "craft": "Goldsmithing",
@@ -13318,8 +13318,8 @@
           "count": 1
         }
       ],
-      "requirements": "Main Craft: Goldsmithing - (76 ) Key Item: Clockmaking",
-      "id": "f50f62ece42d"
+      "requirements": "Main Craft: Goldsmithing - (76) Key Item: Clockmaking",
+      "id": "b1d482390160"
     },
     {
       "craft": "Goldsmithing",

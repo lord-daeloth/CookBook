@@ -1,8 +1,8 @@
 {
-  "source": "https://pegasusxi.com/wiki/Alchemy",
+  "source": "https://www.bg-wiki.com/ffxi/Alchemy",
   "preferred_source": "https://www.bg-wiki.com/ffxi/Alchemy",
-  "retrieved_at": "2026-10-19T15:48:23.033436+00:00",
-  "source_sha256": "d10a0223be13f4eafd129a49dabcb8f61dc3820cd5f0e8391d58eb856b181e7e",
+  "retrieved_at": "2026-10-19T17:21:06.221937+00:00",
+  "source_sha256": "45b7d0ad60b7e0a7eac80fdcf75ab51fd0d32264e94c5c18e6880e737c2ad019",
   "candidate_rows": 560,
   "recipe_count": 560,
   "recipes": [
@@ -2231,6 +2231,11 @@
           "name": "Silence Dagger",
           "count": 1,
           "quality": "NQ"
+        },
+        {
+          "name": "Silence Dagger +1",
+          "count": 1,
+          "quality": "HQ"
         }
       ],
       "ingredients": [
@@ -2252,7 +2257,7 @@
         }
       ],
       "requirements": "Main Craft: Alchemy - (13)",
-      "id": "76820e277d07"
+      "id": "df8cce362786"
     },
     {
       "craft": "Alchemy",
@@ -2264,6 +2269,11 @@
           "name": "Bee Spatha",
           "count": 1,
           "quality": "NQ"
+        },
+        {
+          "name": "Bee Spatha +1",
+          "count": 1,
+          "quality": "HQ"
         }
       ],
       "ingredients": [
@@ -2281,7 +2291,7 @@
         }
       ],
       "requirements": "Main Craft: Alchemy - (14)",
-      "id": "00ffb154cf81"
+      "id": "876f15824e1a"
     },
     {
       "craft": "Alchemy",
@@ -3721,6 +3731,11 @@
           "name": "Poison Dagger",
           "count": 1,
           "quality": "NQ"
+        },
+        {
+          "name": "Poison Dagger +1",
+          "count": 1,
+          "quality": "HQ"
         }
       ],
       "ingredients": [
@@ -3742,7 +3757,7 @@
         }
       ],
       "requirements": "Main Craft: Alchemy - (22)",
-      "id": "963f539a03be"
+      "id": "ff943c40e28e"
     },
     {
       "craft": "Alchemy",
@@ -3754,6 +3769,11 @@
           "name": "Mokuto",
           "count": 1,
           "quality": "NQ"
+        },
+        {
+          "name": "Mokuto +1",
+          "count": 1,
+          "quality": "HQ"
         }
       ],
       "ingredients": [
@@ -3775,7 +3795,7 @@
         }
       ],
       "requirements": "Main Craft: Alchemy - (23)",
-      "id": "6038d8c1faf5"
+      "id": "2f16e68f43df"
     },
     {
       "craft": "Alchemy",
@@ -3787,6 +3807,11 @@
           "name": "Poison Knife",
           "count": 1,
           "quality": "NQ"
+        },
+        {
+          "name": "Poison Knife +1",
+          "count": 1,
+          "quality": "HQ"
         }
       ],
       "ingredients": [
@@ -3808,7 +3833,7 @@
         }
       ],
       "requirements": "Main Craft: Alchemy - (23)",
-      "id": "13467fba1dbc"
+      "id": "aacbb2206ec2"
     },
     {
       "craft": "Alchemy",

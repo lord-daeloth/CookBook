@@ -1,6 +1,6 @@
 # CookBook
 
-An Ashita v4 offline recipe browser with 4,134 provisional standard recipes across
+An Ashita v4 offline recipe browser with 4,134 BG Wiki standard recipes across
 eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternatives).
 
 | Craft | Recipes |
@@ -105,7 +105,7 @@ bounded batch continues if the window is hidden. Reloading/unloading discards th
 batch; it never resumes automatically. Results remain in the game's normal log.
 
 This version does not open clusters, select HQ
-crystals, or verify key items/subcrafts. Recipes remain provisional and the server
+crystals, or verify key items/subcrafts. Recipes are wiki-sourced and the server
 decides whether a synthesis is valid. Packet behavior is covered by offline tests;
 actual synthesis still needs in-game testing. Start with a familiar inexpensive
 recipe such as Roasted Corn (Fire Crystal + Millioncorn).
@@ -202,14 +202,12 @@ Custom recipes have automated coverage but still need an in-game smoke test.
 
 ### Standard recipe sources
 
-The requested sources are the eight BG Wiki craft pages listed below. On
-2026-10-19 BG Wiki direct access was blocked, and Cooking browser access was also
-blocked by site verification. The bundled **provisional** datasets were therefore
-imported from the corresponding PegasusXI craft pages (for example,
-[Cooking](https://pegasusxi.com/wiki/Cooking) and [Alchemy](https://pegasusxi.com/wiki/Alchemy)),
-which expose the three-column Crafted Items layout. The data has **not**
-been verified against BG Wiki or CatsEyeXI server recipes. This fallback is labeled
-in the UI and in the data, not represented as a successful BG Wiki scrape.
+The eight standard datasets were checked against user-saved BG Wiki pages on
+2026-10-19 and reimported in 0.7.1, replacing the provisional PegasusXI provenance.
+All 4,134 Crafted Items rows were present. The audit corrected Sollerets' crystal
+to Earth Crystal and restored seven generic HQ outputs missed by the importer.
+See [the audit report](data/BG_WIKI_AUDIT.md) for details. These checks verify the
+saved wiki pages, not CatsEyeXI server behavior.
 
 Each `data/<craft>.json` is a readable normalized dataset. Its `.lua` counterpart
 is the generated runtime version, requiring no network or Python in game. Metadata records
@@ -240,8 +238,8 @@ python tools/import_craft_order.py path/to/craft/recipes.lua
 ```
 
 The default URL is BG Wiki. The importer accepts rendered HTML, not MediaWiki
-wikitext. The current layout was tested against the fallback; a successful BG Wiki
-import is still pending. It rejects missing sections, invalid rows, missing crystals
+wikitext. The current layout is tested against all eight saved BG Wiki pages.
+It rejects missing sections, invalid rows, unrecognized output labels, missing crystals
 and empty/challenge pages before replacing existing files. Review data diffs after
 every import. Unknown numeric levels are preserved explicitly. Keep source HTML in
 ignored `sources/` for local reproducibility; attribution remains with the source
