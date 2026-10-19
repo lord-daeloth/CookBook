@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '0.8.0'
+addon.version = '0.8.1'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 require('common')
@@ -125,8 +125,13 @@ local function draw()
                             imgui.PopTextWrapPos()
                             imgui.EndTooltip()
                         end
-                        imgui.SameLine()
+                    else
+                        -- Reserve exactly the same font-scaled space without a tooltip.
+                        imgui.PushStyleVar(ImGuiStyleVar_Alpha, 0)
+                        imgui.TextDisabled('Notes')
+                        imgui.PopStyleVar()
                     end
+                    imgui.SameLine()
                     if imgui.CollapsingHeader(label) then
                         if recipe.warning then imgui.TextWrapped(recipe.warning) end
                         imgui.TextWrapped(recipe.requirements)
