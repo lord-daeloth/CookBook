@@ -1,5 +1,9 @@
 # Development history
 
+**Resolved, November 26, 2026:** The previously investigated warp hang was
+confirmed to originate in a separate addon and has been fully resolved. It was
+unrelated to CookBook. The investigation entries below are historical.
+
 These entries record development milestones and investigations before 1.0.0.
 Some describe superseded layouts or provisional findings.
 

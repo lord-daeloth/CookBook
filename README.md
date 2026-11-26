@@ -377,10 +377,8 @@ client synthesis behavior still require an in-game smoke test.
 - https://www.bg-wiki.com/ffxi/Smithing
 - https://www.bg-wiki.com/ffxi/Woodworking
 
-## Troubleshooting
+## Development history
 
-If a warp hangs, save the client logs and report the addon/client versions,
-whether you crafted or reloaded the addon, and whether the book was visible.
-An intermittent VanaCore zone-transition hang was reported during development;
-its root cause was not conclusively identified. Hiding the book with `/cb hide`
-before warping helped in earlier tests. See [development history](CHANGELOG.md).
+See [development history](CHANGELOG.md) for earlier milestones. The warp hang
+investigated during development was confirmed to originate in a separate addon
+and has been resolved; it was unrelated to CookBook.

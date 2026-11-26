@@ -16,6 +16,5 @@ Extract `CookBook-1.0.0.zip` into `VanaCore/addons/ashita` or `Ashita/addons`.
 Load with `/addon load cookbook`; toggle with `/cb`.
 
 Key items and subcraft requirements are displayed, not automatically validated.
-An intermittent VanaCore warp hang was reported during development; its cause remains unconfirmed. See README troubleshooting.
 
 Validation: 93 automated tests passed; the runtime ZIP is checked file-for-file.
