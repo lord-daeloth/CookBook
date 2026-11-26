@@ -3,6 +3,8 @@
 An Ashita v4 offline recipe browser with 4,134 BG Wiki standard recipes across
 eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternatives).
 
+![CookBook showing Woodworking recipes and crafting controls](docs/cookbook-screenshot.png)
+
 | Craft | Recipes |
 | --- | ---: |
 | Cooking | 516 |
@@ -17,11 +19,31 @@ eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternati
 All crafts support searching, skill filters, ingredient counts, gathering and the
 bounded Craft button. Key items/subcraft requirements are displayed, not validated.
 
+## Version 1.0.0
+
+- Illustrated book with animated craft bookmarks and a Settings page.
+- Search outputs or ingredients; filter by craft, recipe source, player skill,
+  available ingredients, and suggested leveling recipes.
+- Gather ingredients or complete sets from your selected portable bags.
+- Craft up to six attempts per click, with auto-gather and a local completion echo.
+- Adjustable book/text sizes, wrapped details, image scroll controls, and extra
+  scrolling space to move text above the page decorations.
+- Tangerine Bold is bundled with its SIL Open Font License.
+
+[Download the latest release](https://github.com/lord-daeloth/CookBook/releases/latest)
+
 ## Install and use
 
-Extract the release ZIP into `Ashita/addons`, or copy this folder to
-`Ashita/addons/CookBook`. Runtime files are the root Lua files, all `data/*.lua`
-files and `THIRD_PARTY_NOTICES.txt`. In game:
+Download `CookBook-1.0.0.zip` from [Releases](https://github.com/lord-daeloth/CookBook/releases).
+Extract its `CookBook` folder into your active addon directory:
+
+- **VanaCore:** `VanaCore/addons/ashita/`
+- **Ashita v4:** `Ashita/addons/`
+
+Keep the `data`, `images`, and `fonts` folders alongside `CookBook.lua`.
+If updating, unload the addon first, replace its runtime files, then load it again.
+The release ZIP excludes development tools, source HTML, and documentation images.
+In game:
 
 ```text
 /addon load CookBook
@@ -35,20 +57,20 @@ files and `THIRD_PARTY_NOTICES.txt`. In game:
 The window opens on load. `/cookbook` also works. Filters and visibility persist
 through Ashita's settings library.
 
-- Select a craft and search item names (NQ and HQ), or toggle ingredient search.
+- Click a craft bookmark (or the checklist for all crafts) and search item names (NQ and HQ), or toggle ingredient search.
   Searches are case-insensitive literal substrings; crystals count as ingredients.
 - Recipe source selects **All recipes**, **Standard**, or **CatsEyeXI custom**.
   Custom entries carry a **Custom** label; standard versions remain separate.
 - **Suggested leveling recipes** filters to the CatsEyeXI Crafting Guide's
   Suggested Recipes section. It combines with craft, source, search, skill-level
-  and ingredient filters. Hover **Notes** beside a recipe to read guide notes and
-  custom-recipe notes, even while the recipe is collapsed. Recipes without notes
-  have no Notes label. Notes remain available when the leveling toggle is off.
+  and ingredient filters. Notes labels and tooltips are no longer displayed.
 - Minimum/maximum levels are inclusive. Blank fields mean no bound (0–150).
   Invalid ranges show an explanation rather than silently changing the values.
-- Player level uses the selected craft's base skill through **5 levels above** by
-  default. Change “Levels above” to 0 for an exact match. This is a browsing range,
-  not a guarantee of skillups or synthesis success; gear/support are not included.
+- Player level shows recipes from **0 through your skill plus 5** by default.
+  Set Levels below to a number to limit how far below your skill to include;
+  leave it blank for all lower levels. Set Levels above to 0 to cap at your skill.
+  Manual level boxes
+  are ignored while this toggle is enabled. Gear/support are not included.
 - Have ingredients includes the crystal and required quantities for one synthesis,
   aggregated across selected bags. Inventory, Satchel, Sack and Case are selected
   initially; these are the only supported bags. Counts refresh every
@@ -60,7 +82,8 @@ through Ashita's settings library.
   synthesis sets, including crystals, across the selected browsing bags. It
   refreshes with inventory counts; `? max` means Inventory data is unavailable.
   It is not the output quantity or a success guarantee. Unlike Gather max sets,
-  it does not cap the count for Inventory space or restrict it to portable bags.
+  it does not cap the count for Inventory space; it includes selected Inventory
+  and portable bags.
 
 Storage reflects client-loaded data. Version 0.6.0 removes Mog Safe, Safe 2, Storage
 and Locker entirely, including old saved selections. No browsing, gathering or
@@ -232,7 +255,7 @@ recipes producing the same gems are excluded. The tooltip states this interpreta
 
 The guide's **Fried Pototo** is matched to **Fried Popoto** using its ingredients.
 For **Jacaranda Lumber**, the guide says cap 104 but the recipe data says 103;
-the discrepancy is shown in Notes. Guide caps and advice such as “skill up until
+the discrepancy is retained in source notes (not displayed). Guide caps and advice such as “skill up until
 level 7” do not override actual recipe levels or the existing player-level filter.
 Recommendations belong to the craft the guide lists, not every subcraft of a recipe.
 
@@ -353,3 +376,11 @@ client synthesis behavior still require an in-game smoke test.
 - https://www.bg-wiki.com/ffxi/Goldsmithing
 - https://www.bg-wiki.com/ffxi/Smithing
 - https://www.bg-wiki.com/ffxi/Woodworking
+
+## Troubleshooting
+
+If a warp hangs, save the client logs and report the addon/client versions,
+whether you crafted or reloaded the addon, and whether the book was visible.
+An intermittent VanaCore zone-transition hang was reported during development;
+its root cause was not conclusively identified. Hiding the book with `/cb hide`
+before warping helped in earlier tests. See [development history](CHANGELOG.md).

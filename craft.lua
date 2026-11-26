@@ -89,6 +89,13 @@ local function same_position(a, b)
 end
 function M.new(env)
     local self = {message='', pending=nil, results=0, cooldown=env.now() + 2, stationary_since=env.now()}
+    function self:reset()
+        if self.pending then self.message = 'Synthesis tracking stopped: player/zone unavailable. No retry was sent.' end
+        self.pending = nil
+        self.context = nil
+        self.cooldown = env.now() + 4
+        self.stationary_since = env.now()
+    end
     function self:update()
         local now, context = env.now(), env.context()
         if not context or not context.idle or not same_position(self.context, context) then self.stationary_since = now end

@@ -1,3 +1,8 @@
+CookBook bundles the unmodified Tangerine Bold font by Toshi Omagari.
+Copyright (c) 2010, Toshi Omagari (tosche@mac.com).
+Licensed under the SIL Open Font License 1.1; full license: fonts/OFL-Tangerine.txt.
+Source: https://github.com/google/fonts/tree/main/ofl/tangerine
+
 CookBook uses the synthesis checksum formula from Craft by Mojo (recipes attributed there to BG-Wiki.com).
 The source repository retains its historical exact-match recipe order data for audit comparison.
 

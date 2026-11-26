@@ -69,7 +69,9 @@ function M.new(env,crafting,gathering)
                 return
             end
             if a.sent>=a.target then
-                self.active=nil;self.message=('Batch finished: %d attempt(s). Check the game log for results.'):format(a.sent);return
+                self.active=nil;self.message=('Batch finished: %d attempt(s). Check the game log for results.'):format(a.sent)
+                if env.complete then env.complete(a.sent) end
+                return
             end
             -- A result alone is not enough: wait for the consumed crystal to be
             -- reflected in Inventory before any subsequent request.

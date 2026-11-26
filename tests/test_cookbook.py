@@ -28,7 +28,28 @@ class CookBookTests(unittest.TestCase):
         self.lua.execute("opts.query='grilled corn'; assert(#f.select(data.recipes,opts)==1); opts.query='millioncorn'; opts.by_ingredient=true; assert(#f.select(data.recipes,opts)>1); opts.query='%'; assert(#f.select(data.recipes,opts)==0)")
 
     def test_levels(self):
-        self.lua.execute("opts.minimum='10';opts.maximum='5';local r,e=f.select(data.recipes,opts);assert(#r==0 and e);opts.minimum='abc';assert(select(2,f.select(data.recipes,opts)));opts.player_level=true;assert(select(2,f.select(data.recipes,opts)));local a,b=f.range(opts,20);assert(a==20 and b==25);opts.ahead='0';a,b=f.range(opts,20);assert(a==b)")
+        self.lua.execute("opts.minimum='10';opts.maximum='5';local r,e=f.select(data.recipes,opts);assert(#r==0 and e);opts.minimum='abc';assert(select(2,f.select(data.recipes,opts)));opts.player_level=true;assert(select(2,f.select(data.recipes,opts)));local a,b=f.range(opts,20);assert(a==0 and b==25);opts.ahead='0';a,b=f.range(opts,20);assert(a==0 and b==20)")
+
+    def test_player_level_lower_bound(self):
+        self.lua.execute('''
+            opts.player_level=true
+            for _,value in ipairs({'', '  ', '20', '110'}) do
+                opts.below=value
+                local low,high=f.range(opts,13)
+                assert(low==0 and high==18)
+            end
+            opts.below='5'
+            local low,high=f.range(opts,13);assert(low==8 and high==18)
+            opts.below='0'
+            low,high=f.range(opts,13);assert(low==13 and high==18)
+            for _,value in ipairs({'-1','1.5','abc','111'}) do
+                opts.below=value
+                local low,high,error=f.range(opts,13)
+                assert(low==nil and high==nil and error)
+            end
+            opts.player_level=false;opts.minimum='2';opts.maximum='9'
+            low,high=f.range(opts,13);assert(low==2 and high==9)
+        ''')
 
     def test_quantities_and_crystal(self):
         self.lua.execute("local r={ingredients={{name='Water Crystal',count=1},{name='Salt',count=2},{name='Salt',count=1}}};assert(not f.have(r,{watercrystal=1,salt=2}));assert(not f.have(r,{salt=3}));assert(f.have(r,{watercrystal=1,salt=3}));assert(not f.have(r,nil))")
@@ -97,19 +118,25 @@ class CookBookTests(unittest.TestCase):
 
     def test_addon_draw_and_commands(self):
         self.lua.execute('''
-            addon={};T=function(x)return x end;ImGuiCond_FirstUseEver=1
+            addon={};T=function(x)return x end;ImGuiCond_FirstUseEver=1;ImGuiCol_InputTextCursor=33
             package.preload.common=function()return {}end
             package.preload.settings=function()return {load=function(x)test_config=x;x.bags['1']=true;return x end,save=function()end,register=function()end}end
             local children,windows,recipes_drawn,tooltips,notes=0,0,0,0,0
+            local child_scale=nil
             package.preload.imgui=function()return setmetatable({
+              PushStyleColor=function(id,color)assert(id==33 and color[1]==1 and color[4]==1)end,
+              SetWindowFontScale=function(scale)
+                assert(scale==test_config.text_size/100)
+                if children==1 then child_scale=scale end
+              end,
               Begin=function()windows=windows+1;return true end,End=function()windows=windows-1 end,
-              BeginChild=function()children=children+1;return true end,EndChild=function()children=children-1 end,
+              BeginChild=function()children=children+1;child_scale=nil;return true end,EndChild=function()children=children-1 end,
               TextDisabled=function(value)if value=='Notes' then notes=notes+1 end end,
               IsItemHovered=function()return true end,
               BeginTooltip=function()tooltips=tooltips+1 end,EndTooltip=function()tooltips=tooltips-1 end,
               TextUnformatted=function(value)assert(tooltips==1 and #value>0)end,
               CollapsingHeader=function(label)
-                if label:find('Lv.',1,true) then recipes_drawn=recipes_drawn+1;assert(label:find(' | 0 max',1,true));assert(label:find('###',1,true)) end
+                if label:find('Lv.',1,true) then assert(child_scale==test_config.text_size/100);recipes_drawn=recipes_drawn+1;assert(label:find(' | 0 max',1,true));assert(label:find('###',1,true)) end
                 return true end}, {__index=function()return function()return false end end})end
             package.loaded.game={crafts={'Cooking','Alchemy'},bags={{0,'Inventory'}},ready=function()return true end,
               skill=function()return 20 end,inventory=function()return {}end,
@@ -118,6 +145,7 @@ class CookBookTests(unittest.TestCase):
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
             require('CookBook');events.d3d_present();assert(children==0 and windows==0)
             assert(test_config.bags['1']==nil)
+            for _,size in ipairs({160,75,100}) do test_config.text_size=size;events.d3d_present() end
             test_config.source='Standard'
             for craft,data in pairs(require('data.catalog')) do
                 test_config.craft=craft;local before=recipes_drawn;events.d3d_present()
@@ -125,7 +153,7 @@ class CookBookTests(unittest.TestCase):
             end
             local e={command='/cb hide'};events.command(e);assert(e.blocked)
             events.d3d_present();events.command({command='/cb show'});events.d3d_present()
-            assert(children==0 and windows==0 and tooltips==0 and notes>0)
+            assert(children==0 and windows==0 and tooltips==0 and notes==0)
         ''')
 
 if __name__ == '__main__':

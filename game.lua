@@ -102,6 +102,10 @@ end
 function M.send_move(packet)
     return AshitaCore:GetPacketManager():AddOutgoingPacket(0x029, packet)
 end
+function M.batch_complete(attempts)
+    AshitaCore:GetChatManager():QueueCommand(1,
+        ('/echo [CookBook] Crafting batch complete: %d attempt(s).'):format(attempts))
+end
 function M.send_synthesis(packet)
     return AshitaCore:GetPacketManager():AddOutgoingPacket(0x096, packet)
 end

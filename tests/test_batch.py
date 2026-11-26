@@ -10,7 +10,7 @@ class BatchTests(unittest.TestCase):
         self.lua=LuaRuntime(unpack_returned_tuples=True)
         self.lua.execute('package.path='+json.dumps(ROOT.as_posix()+'/?.lua;')+'..package.path')
         self.lua.execute('''
-            now=10;sent={};moves={};position={id=1,zone=230,idle=true,x=0,y=0,z=0}
+            now=10;sent={};moves={};completions={};position={id=1,zone=230,idle=true,x=0,y=0,z=0}
             function context()local c={};for k,v in pairs(position)do c[k]=v end;return c end
             function slot(index,id,count,name)return {slot=index,id=id,count=count,names={name},flags=0,price=0,stack=12}end
             inventory={free=4,slots={slot(1,4096,12,'Fire Crystal'),slot(2,4490,12,'Millioncorn')}}
@@ -22,7 +22,7 @@ class BatchTests(unittest.TestCase):
             gathering=require('gather').new({now=craftenv.now,context=context,snapshot=function()return storage end,
                 send=function(p)moves[#moves+1]=p end,blocked=function()return crafting:reason()end})
             batch=require('batch').new({now=craftenv.now,context=context,inventory=function()return inventory end,
-                stored=function()return storage end},crafting,gathering)
+                stored=function()return storage end,complete=function(n)completions[#completions+1]=n end},crafting,gathering)
             function tick(n)now=n;crafting:update();gathering:update();batch:update()end
             function result(code,consume)
                 if consume then inventory.slots[1].count=inventory.slots[1].count-1;inventory.slots[2].count=inventory.slots[2].count-1 end
@@ -38,7 +38,7 @@ class BatchTests(unittest.TestCase):
             assert(not batch:start(recipe,6,{}))
             for i=1,6 do result(0,true);tick(13+i*5) end
             assert(#sent==6 and not batch.active)
-            tick(100);assert(#sent==6)
+            tick(100);assert(#sent==6);assert(#completions==1 and completions[1]==6)
             for _,n in ipairs({0,7,8,100,1.5})do assert(not batch:start(recipe,n,{}))end
             assert(#sent==6)''')
 
@@ -52,7 +52,17 @@ class BatchTests(unittest.TestCase):
         self.run_lua('''batch:start(recipe,6,{});batch:cancel();assert(crafting.pending)
             result(0,true);tick(18);assert(#sent==1 and not batch.active)
             batch:start(recipe,3,{});result(0,true);batch:cancel();tick(25)
-            assert(#sent==2 and not batch.active)''')
+            assert(#sent==2 and not batch.active and #completions==0)''')
+
+    def test_completion_echo_is_local_command(self):
+        self.run_lua('''
+            local commands={}
+            AshitaCore={GetChatManager=function()return {QueueCommand=function(_,mode,command)
+                assert(mode==1);commands[#commands+1]=command
+            end}end}
+            require('game').batch_complete(6)
+            assert(#commands==1 and commands[1]=='/echo [CookBook] Crafting batch complete: 6 attempt(s).')
+        ''')
 
     def test_timeout_and_send_error_never_retry(self):
         self.run_lua('''batch:start(recipe,6,{});tick(44);assert(#sent==1 and not batch.active)
@@ -111,12 +121,14 @@ class BatchTests(unittest.TestCase):
             local click=true
             package.preload.imgui=function()return setmetatable({Begin=function()return true end,
                 BeginChild=function()return true end,CollapsingHeader=function()return true end,
-                SliderInt=function(label,v,low,high)assert(low==1 and high==6);v[1]=99;return true end,
+                SliderInt=function(label,v,low,high)
+                    if label=='Text size (%)' then assert(low==75 and high==160);v[1]=125;return true end
+                    assert(low==1 and high==6);v[1]=99;return true end,
                 Button=function(label)
                     if label:find('Craft##',1,true) and now>=16 and click then click=false;return true end
                     return false end}, {__index=function()return function()return false end end})end
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
-            require('CookBook');events.d3d_present();assert(cfg.attempts==6)
+            require('CookBook');events.d3d_present();assert(cfg.attempts==6 and cfg.text_size==125)
             now=16;events.d3d_present();assert(#sent==1)
             local e={command='/cb stop'};events.command(e);assert(e.blocked)
             inventory.slots[1].count=11;inventory.slots[2].count=11

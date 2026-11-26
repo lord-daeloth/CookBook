@@ -22,6 +22,7 @@ class CraftTests(unittest.TestCase):
                 slot(5,4362,1,'Lizard Egg'),slot(6,4509,1,'Distilled Water')}}
             now=10;sent={};position={id=123,zone=230,idle=true,x=1,y=2,z=3}
             function context()
+                assert(not native_forbidden, 'native context read inside packet/zone transition')
                 if not position then return nil end
                 local copy={};for k,v in pairs(position)do copy[k]=v end;return copy
             end
@@ -189,6 +190,21 @@ class CraftTests(unittest.TestCase):
             assert(controller.message:find('Inventory changed'))
         ''')
 
+    def test_zone_reset_discards_pending_without_native_reads_or_retry(self):
+        self.run_lua('''
+            assert(controller:attempt(recipe));assert(#sent==1)
+            env.context=function()error('native reads forbidden during transition')end
+            controller:reset()
+            assert(not controller.pending and not controller.context)
+            controller:result(string.rep(string.char(0),36))
+            assert(controller.results==0 and #sent==1)
+            env.context=context
+            now=20;controller:update()
+            assert(controller:reason()) -- require a fresh stationary interval
+            now=23;controller:update();assert(not controller:reason())
+            assert(#sent==1) -- reset never retries
+        ''')
+
     def test_changed_context_before_send(self):
         self.run_lua('''
             local reads=0
@@ -257,8 +273,20 @@ class CraftTests(unittest.TestCase):
                 skill=function()return 10 end,inventory=function()return {}end,craft_context=context,
                 craft_inventory=function()return bag end,send_synthesis=env.send,
                 gather_inventory=function()return {inventory=bag,bags={}}end}
+            local window_open=false
+            for name,fn in pairs(package.loaded.game) do
+                if type(fn)=='function' then
+                    local native=fn
+                    package.loaded.game[name]=function(...)
+                        assert(not window_open, 'Native game operation inside ImGui: '..name)
+                        return native(...)
+                    end
+                end
+            end
             package.preload.imgui=function()return setmetatable({
-                Begin=function()return true end,BeginChild=function()return true end,
+                Begin=function()assert(not window_open);window_open=true;return true end,
+                End=function()assert(window_open);window_open=false end,
+                BeginChild=function()return true end,
                 CollapsingHeader=function()return true end,
                 Button=function(label)return label:find('Craft##',1,true)~=nil end},
                 {__index=function()return function()return false end end})end
@@ -266,9 +294,25 @@ class CraftTests(unittest.TestCase):
             require('CookBook');events.d3d_present();assert(#sent==0)
             now=16;events.d3d_present();assert(#sent==1)
             events.d3d_present();assert(#sent==1)
+            native_forbidden=true
             events.packet_in({id=0x06F,data_modified=string.rep(string.char(0),36)})
+            native_forbidden=false
             events.d3d_present();assert(#sent==1)
             events.packet_out({id=0x096});now=21;events.d3d_present();assert(#sent==1)
+            -- Native managers must not be touched from packet callbacks or
+            -- presentation while waiting for zone-in, even if readiness is stale.
+            local forbidden=false
+            package.loaded.game.ready=function()assert(not forbidden);return true end
+            events.command({command='/cb hide'})
+            forbidden=true;native_forbidden=true
+            events.packet_in({id=0x00B})
+            events.d3d_present()
+            events.packet_in({id=0x06F,data_modified=string.rep(string.char(0),36)})
+            events.packet_in({id=0x00A})
+            events.d3d_present()
+            now=22;events.d3d_present()
+            forbidden=false;native_forbidden=false;now=24;events.d3d_present()
+            assert(#sent==1)
         ''')
 
 if __name__ == '__main__':

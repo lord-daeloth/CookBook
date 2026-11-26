@@ -35,7 +35,16 @@ function M.range(options, skill)
         if not ahead or ahead < 0 or ahead > 110 or ahead % 1 ~= 0 then
             return nil, nil, 'Levels above must be a whole number from 0 to 110.'
         end
-        return math.floor(skill), math.min(150, math.floor(skill) + ahead)
+        local low = 0
+        local below_text = tostring(options.below or ''):match('^%s*(.-)%s*$')
+        if below_text ~= '' then
+            local below = tonumber(below_text)
+            if not below or below < 0 or below > 110 or below % 1 ~= 0 then
+                return nil, nil, 'Levels below must be blank or a whole number from 0 to 110.'
+            end
+            low = math.max(0, math.floor(skill) - below)
+        end
+        return low, math.min(150, math.floor(skill) + ahead)
     end
     local low = options.minimum == '' and 0 or tonumber(options.minimum)
     local high = options.maximum == '' and 150 or tonumber(options.maximum)
