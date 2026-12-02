@@ -225,22 +225,16 @@ class CraftTests(unittest.TestCase):
     def test_game_snapshot_and_send_adapter(self):
         self.run_lua('''
             game=require('game');game.ready=function()return true end
-            local rows={{Id=4101,Count=12,Flags=0,Price=0},{Id=0}}
-            local inventory={GetContainerCountMax=function()return 2 end,GetContainerItem=function(_,bag,slot)
-                assert(bag==0);return rows[slot]end}
-            local memory={GetInventory=function()return inventory end,
-                GetParty=function()return {GetMemberTargetIndex=function()return 1 end,
-                    GetMemberServerId=function()return 123 end,GetMemberZone=function()return 230 end}end,
-                GetEntity=function()return {GetStatus=function()return 0 end,GetHPPercent=function()return 100 end,
-                    GetLocalPositionX=function()return 1 end,GetLocalPositionY=function()return 2 end,
-                    GetLocalPositionZ=function()return 3 end}end}
-            AshitaCore={GetMemoryManager=function()return memory end,
-                GetResourceManager=function()return {GetItemById=function()return {Name={[1]='Water Crystal'},
-                    LogNameSingular={[1]='water crystal'}}end}end,
-                GetPacketManager=function()return {AddOutgoingPacket=function(_,id,p)
-                    assert(id==0x096 and #p==36);sent[#sent+1]=p end}end}
+            local rows={capacity=3,[0]={id=65535,count=999},[1]={id=4101,count=12,flags=0,price=0},[2]={id=0}}
+            vana={game={container=function(id)assert(id==0);return rows end,
+                self=function()return 123,230,1,1,0,0,0,1,100,0,0,100 end,
+                party=function()return {members={{target_index=1024}}} end,
+                entity=function(index)assert(index==1024);return {id=123,x=1,y=2,z=3}end},
+                gamedata={items={[4101]={name='Water Crystal',log_name='water crystal',stack=12}}},
+                packets={inject=function(incoming,id,p)
+                    assert(not incoming and id==0x096 and #p==36 and type(p)=='string');sent[#sent+1]=p end}}
             local s=game.craft_inventory();assert(s.free==1 and #s.slots==1 and s.slots[1].id==4101)
-            rows[1].Count=1;assert(s.slots[1].count==12)
+            rows[1].count=1;assert(s.slots[1].count==12)
             assert(game.craft_context().idle)
             game.send_synthesis(assert(craft.plan(recipe,bag)));assert(#sent==1)
             rows[2]=nil;assert(game.craft_inventory()==nil)
@@ -291,6 +285,13 @@ class CraftTests(unittest.TestCase):
                 Button=function(label)return label:find('Craft##',1,true)~=nil end},
                 {__index=function()return function()return false end end})end
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
+
+            vana={imgui=require('imgui'),paths={addon='.'},events={on=function(k,fn)
+                ashita.events.register(k=='present' and 'd3d_present' or k,'native_test',fn)
+            end},settings={register=function(o)
+                return {data=require('settings').load(o.defaults),save=function()end}
+            end}}
+            if package.loaded.game then package.loaded.game.is_own_synthesis=function()return false end end
             require('CookBook');events.d3d_present();assert(#sent==0)
             now=16;events.d3d_present();assert(#sent==1)
             events.d3d_present();assert(#sent==1)

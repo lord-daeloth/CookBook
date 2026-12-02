@@ -71,19 +71,19 @@ class CookBookTests(unittest.TestCase):
 
     def test_game_storage(self):
         self.lua.execute('''
-            player={GetLoginStatus=function()return 2 end,GetIsZoning=function()return 0 end,
-              GetCraftSkill=function(_,id)assert(id==8);return {GetSkill=function()return 42 end}end}
-            party={GetMemberIsActive=function()return 1 end,GetMemberTargetIndex=function()return 1 end}
-            inv={GetContainerCountMax=function(_,id)if id==7 then error('unavailable')end return 2 end,
-              GetContainerItem=function(_,id,slot)return {Id=1,Count=slot}end}
-            memory={GetPlayer=function()return player end,GetParty=function()return party end,GetInventory=function()return inv end}
-            AshitaCore={GetMemoryManager=function()return memory end,GetResourceManager=function()return {
-              GetItemById=function()return {Name={[1]='Salt'},LogNameSingular={[1]='Salt'}}end}end}
+            vana={game={zoning=function()return false end,self=function()return 123 end,
+                crafts=function()return {[8]={skill=42}} end,
+                container=function(id)
+                    if id==7 then error('unavailable') end
+                    assert(id==0 or id==5)
+                    return {capacity=3,[0]={id=1,count=999},
+                        [1]={id=1,count=1,flags=0,price=0},[2]={id=1,count=2,flags=0,price=0}}
+                end},gamedata={items={[1]={name='Salt',log_name='Salt',stack=12}}}}
             game=require('game');assert(game.skill('Cooking')==42)
             local counts,msg=game.inventory({['0']=true,['5']=true,['7']=true,['1']=true,['2']=true,['4']=true,['9']=true})
             assert(counts.salt==6 and msg:find('Case'))
             counts=game.inventory({});assert(next(counts)==nil)
-            player.GetIsZoning=function()return 1 end
+            vana.game.zoning=function()return true end
             assert(game.inventory({['0']=true})==nil and game.skill('Cooking')==nil)
         ''')
 
@@ -94,11 +94,9 @@ class CookBookTests(unittest.TestCase):
     def test_flour_resource_aliases_count_each_stack_once(self):
         self.lua.execute('''
             local game=require('game');game.ready=function()return true end
-            AshitaCore={GetMemoryManager=function()return {GetInventory=function()return {
-                GetContainerCountMax=function()return 1 end,
-                GetContainerItem=function()return {Id=1,Count=12}end}end}end,
-                GetResourceManager=function()return {GetItemById=function()return {
-                    Name={[1]="San d'Or. Flour"},LogNameSingular={[1]="San d'Orian Flour"}}end}end}
+            vana={game={container=function()return {capacity=2,
+                [1]={id=1,count=12,flags=0,price=0}} end},
+                gamedata={items={[1]={name="San d'Or. Flour",log_name="San d'Orian Flour",stack=12}}}}
             local counts=game.inventory({['0']=true})
             assert(counts[f.normalize("San d'Orian Flour")]==12)
             assert(f.normalize("San d'Or. Flour")==f.normalize("San d'Orian Flour"))
@@ -143,6 +141,13 @@ class CookBookTests(unittest.TestCase):
               craft_context=function()return nil end,craft_inventory=function()return nil end,
               gather_inventory=function()return nil end}
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
+
+            vana={imgui=require('imgui'),paths={addon='.'},events={on=function(k,fn)
+                ashita.events.register(k=='present' and 'd3d_present' or k,'native_test',fn)
+            end},settings={register=function(o)
+                return {data=require('settings').load(o.defaults),save=function()end}
+            end}}
+            if package.loaded.game then package.loaded.game.is_own_synthesis=function()return false end end
             require('CookBook');events.d3d_present();assert(children==0 and windows==0)
             assert(test_config.bags['1']==nil)
             for _,size in ipairs({160,75,100}) do test_config.text_size=size;events.d3d_present() end

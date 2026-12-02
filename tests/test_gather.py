@@ -98,8 +98,8 @@ class GatherTests(unittest.TestCase):
             local s=game.gather_inventory({['5']=true,['6']=false,['7']=true,['1']=true})
             assert(#calls==3 and calls[1]==0 and calls[2]==5 and calls[3]==7)
             assert(s.bags[5] and s.bags[7] and not s.bags[1] and not s.bags[6])
-            AshitaCore={GetPacketManager=function()return {AddOutgoingPacket=function(_,id,p)
-                assert(id==0x29 and #p==12);sent[#sent+1]=p end}end}
+            vana={packets={inject=function(incoming,id,p) assert(not incoming)
+                assert(id==0x29 and #p==12);sent[#sent+1]=p end}}
             game.send_move(g.packet(assert(g.plan(recipe,snapshot)).move));assert(#sent==1)''')
 
     def test_ui_gather_blocks_crafting_until_confirmed(self):
@@ -123,6 +123,13 @@ class GatherTests(unittest.TestCase):
                     or label:find('Craft##',1,true)~=nil end},
                 {__index=function()return function()return false end end})end
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
+
+            vana={imgui=require('imgui'),paths={addon='.'},events={on=function(k,fn)
+                ashita.events.register(k=='present' and 'd3d_present' or k,'native_test',fn)
+            end},settings={register=function(o)
+                return {data=require('settings').load(o.defaults),save=function()end}
+            end}}
+            if package.loaded.game then package.loaded.game.is_own_synthesis=function()return false end end
             require('CookBook');events.d3d_present();now=3;events.d3d_present()
             assert(#sent==1 and synths==0)
             snapshot.inventory.slots[2]=slot(2,4490,1,'Millioncorn');snapshot.inventory.free=2

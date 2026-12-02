@@ -1,0 +1,734 @@
+{
+  "source_sha256": {
+    "Cooking": "2cd540cfc4ce9d33479de871468e94cbe584f77a393d33b035366ff3ea69828a",
+    "Alchemy": "45b7d0ad60b7e0a7eac80fdcf75ab51fd0d32264e94c5c18e6880e737c2ad019",
+    "Bonecraft": "c7facc975d61c7dc27ac9343fb670d6662ed58d129443d385e8f38974276f65b",
+    "Leathercraft": "9d8d682cd2c5beb536020dc74baeda08ac71263bd7d229646a1150284693086b",
+    "Clothcraft": "d12b82531c1fd83d47f8f66c7ba88183a74dd02b80113de4824d5f95b2609ae0",
+    "Goldsmithing": "2354311a756d82e572ce12f9f82f903c379614f926bd59e6bbf019c4be75b365",
+    "Smithing": "11ebcf256e77623646fe6742fedd622d02d1f538a18fc440c222f1357f391ac4",
+    "Woodworking": "1fd1e2a4bb343ce7b2c20891e309a1600898d0f9c225af5e68aa648e3aa74dee"
+  },
+  "entries": [
+    {
+      "craft": "Cooking",
+      "rank": "Recruit",
+      "minimum": 8,
+      "maximum": 10,
+      "item": "Salmon Sub Sandwich",
+      "requirements": "Salmon Sub Sandwich",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Initiate",
+      "minimum": 18,
+      "maximum": 20,
+      "item": "Pea Soup",
+      "requirements": "Pea Soup",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Novice",
+      "minimum": 28,
+      "maximum": 30,
+      "item": "Vegetable Gruel",
+      "requirements": "Vegetable Gruel",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Apprentice",
+      "minimum": 38,
+      "maximum": 40,
+      "item": "Meat Mithkabob",
+      "requirements": "Meat Mithkabob",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Journeyman",
+      "minimum": 48,
+      "maximum": 50,
+      "item": "Apple Pie",
+      "requirements": "Apple Pie",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Craftsman",
+      "minimum": 58,
+      "maximum": 60,
+      "item": "Yagudo Drink",
+      "requirements": "Yagudo Drink",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Artisan",
+      "minimum": 68,
+      "maximum": 70,
+      "item": "Raisin Bread",
+      "requirements": "Raisin Bread",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Adept",
+      "minimum": 78,
+      "maximum": 80,
+      "item": "Whitefish Stew",
+      "requirements": "Whitefish Stew",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Veteran",
+      "minimum": 88,
+      "maximum": 90,
+      "item": "Seafood Stew",
+      "requirements": "Seafood Stew",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Cooking",
+      "rank": "Expert",
+      "minimum": 98,
+      "maximum": 100,
+      "item": "Sprightly Soup",
+      "requirements": "Sprightly Soup (Synthed with HQ Crystal ) Way of the Culinarian ( Key Item )",
+      "source": "https://www.bg-wiki.com/ffxi/Cooking"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Recruit",
+      "minimum": 8,
+      "maximum": 10,
+      "item": "Animal Glue",
+      "requirements": "Animal Glue",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Initiate",
+      "minimum": 18,
+      "maximum": 20,
+      "item": "Poison Potion",
+      "requirements": "Poison Potion",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Novice",
+      "minimum": 28,
+      "maximum": 30,
+      "item": "Blinding Potion",
+      "requirements": "Blinding Potion",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Apprentice",
+      "minimum": 38,
+      "maximum": 40,
+      "item": "Firesand",
+      "requirements": "Firesand",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Journeyman",
+      "minimum": 48,
+      "maximum": 50,
+      "item": "Fire Sword",
+      "requirements": "Fire Sword",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Craftsman",
+      "minimum": 58,
+      "maximum": 60,
+      "item": "Hi-Potion",
+      "requirements": "Hi-Potion",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Artisan",
+      "minimum": 68,
+      "maximum": 70,
+      "item": "Acid Kukri",
+      "requirements": "Acid Kukri",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Adept",
+      "minimum": 78,
+      "maximum": 80,
+      "item": "X-Potion",
+      "requirements": "X-Potion",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Veteran",
+      "minimum": 88,
+      "maximum": 90,
+      "item": "Bloody Sword",
+      "requirements": "Bloody Sword",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Alchemy",
+      "rank": "Expert",
+      "minimum": 98,
+      "maximum": 100,
+      "item": "Saida Ring",
+      "requirements": "Saida Ring (Synthed with HQ Crystal ) Way of the Alchemist ( Key Item )",
+      "source": "https://www.bg-wiki.com/ffxi/Alchemy"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Recruit",
+      "minimum": 8,
+      "maximum": 10,
+      "item": "Shell Ring",
+      "requirements": "Shell Ring",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Initiate",
+      "minimum": 18,
+      "maximum": 20,
+      "item": "Bone Ring",
+      "requirements": "Bone Ring",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Novice",
+      "minimum": 28,
+      "maximum": 30,
+      "item": "Beetle Earring",
+      "requirements": "Beetle Earring",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Apprentice",
+      "minimum": 38,
+      "maximum": 40,
+      "item": "Horn Ring",
+      "requirements": "Horn Ring",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Journeyman",
+      "minimum": 48,
+      "maximum": 50,
+      "item": "Carapace Gorget",
+      "requirements": "Carapace Gorget",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Craftsman",
+      "minimum": 58,
+      "maximum": 60,
+      "item": "Astragalos",
+      "requirements": "Astragalos",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Artisan",
+      "minimum": 68,
+      "maximum": 70,
+      "item": "Bone Patas",
+      "requirements": "Bone Patas",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Adept",
+      "minimum": 78,
+      "maximum": 80,
+      "item": "Coral Hairpin",
+      "requirements": "Coral Hairpin",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Veteran",
+      "minimum": 88,
+      "maximum": 90,
+      "item": "Coral Bangles",
+      "requirements": "Coral Bangles",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Bonecraft",
+      "rank": "Expert",
+      "minimum": 98,
+      "maximum": 100,
+      "item": "Hajduk Ring",
+      "requirements": "Hajduk Ring (Synthed with HQ Crystal ) Way of the Boneworker ( Key Item )",
+      "source": "https://www.bg-wiki.com/ffxi/Bonecraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Recruit",
+      "minimum": 8,
+      "maximum": 10,
+      "item": "Rabbit Mantle",
+      "requirements": "Rabbit Mantle",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Initiate",
+      "minimum": 18,
+      "maximum": 20,
+      "item": "Lizard Cesti",
+      "requirements": "Lizard Cesti",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Novice",
+      "minimum": 28,
+      "maximum": 30,
+      "item": "Dhalmel Mantle",
+      "requirements": "Dhalmel Mantle",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Apprentice",
+      "minimum": 38,
+      "maximum": 40,
+      "item": "Magic Belt",
+      "requirements": "Magic Belt",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Journeyman",
+      "minimum": 48,
+      "maximum": 50,
+      "item": "Cuir Bouilli",
+      "requirements": "Cuir Bouilli",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Craftsman",
+      "minimum": 58,
+      "maximum": 60,
+      "item": "Raptor Jerkin",
+      "requirements": "Raptor Jerkin",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Artisan",
+      "minimum": 68,
+      "maximum": 70,
+      "item": "Battle Boots",
+      "requirements": "Battle Boots",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Adept",
+      "minimum": 78,
+      "maximum": 80,
+      "item": "Tiger Gloves",
+      "requirements": "Tiger Gloves",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Veteran",
+      "minimum": 88,
+      "maximum": 90,
+      "item": "Coeurl Mask",
+      "requirements": "Coeurl Mask",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Leathercraft",
+      "rank": "Expert",
+      "minimum": 98,
+      "maximum": 100,
+      "item": "Urja Trousers",
+      "requirements": "Urja Trousers (Synthed with HQ Crystal ) Way of the Tanner ( Key Item )",
+      "source": "https://www.bg-wiki.com/ffxi/Leathercraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Recruit",
+      "minimum": 8,
+      "maximum": 10,
+      "item": "Cape",
+      "requirements": "Cape",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Initiate",
+      "minimum": 18,
+      "maximum": 20,
+      "item": "Cotton Cape",
+      "requirements": "Cotton Cape",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Novice",
+      "minimum": 28,
+      "maximum": 30,
+      "item": "Heko Obi",
+      "requirements": "Heko Obi",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Apprentice",
+      "minimum": 38,
+      "maximum": 40,
+      "item": "Feather Collar",
+      "requirements": "Feather Collar",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Journeyman",
+      "minimum": 48,
+      "maximum": 50,
+      "item": "Wool Bracers",
+      "requirements": "Wool Bracers",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Craftsman",
+      "minimum": 58,
+      "maximum": 60,
+      "item": "Red Cape",
+      "requirements": "Red Cape",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Artisan",
+      "minimum": 68,
+      "maximum": 70,
+      "item": "Wool Doublet",
+      "requirements": "Wool Doublet",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Adept",
+      "minimum": 78,
+      "maximum": 80,
+      "item": "Silk Cloak",
+      "requirements": "Silk Cloak",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Veteran",
+      "minimum": 88,
+      "maximum": 90,
+      "item": "Arhat's Hakama",
+      "requirements": "Arhat's Hakama",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Clothcraft",
+      "rank": "Expert",
+      "minimum": 98,
+      "maximum": 100,
+      "item": "Swith Cape",
+      "requirements": "Swith Cape (Synthed with HQ Crystal ) Way of the Weaver ( Key Item )",
+      "source": "https://www.bg-wiki.com/ffxi/Clothcraft"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Recruit",
+      "minimum": 8,
+      "maximum": 10,
+      "item": "Copper Hairpin",
+      "requirements": "Copper Hairpin",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Initiate",
+      "minimum": 18,
+      "maximum": 20,
+      "item": "Brass Hairpin",
+      "requirements": "Brass Hairpin",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Novice",
+      "minimum": 28,
+      "maximum": 30,
+      "item": "Silver Hairpin",
+      "requirements": "Silver Hairpin",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Apprentice",
+      "minimum": 38,
+      "maximum": 40,
+      "item": "Chain Gorget",
+      "requirements": "Chain Gorget",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Journeyman",
+      "minimum": 48,
+      "maximum": 50,
+      "item": "Mythril Ring",
+      "requirements": "Mythril Ring",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Craftsman",
+      "minimum": 58,
+      "maximum": 60,
+      "item": "Mythril Gorget",
+      "requirements": "Mythril Gorget",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Artisan",
+      "minimum": 68,
+      "maximum": 70,
+      "item": "Mythril Breastplate",
+      "requirements": "Mythril Breastplate",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Adept",
+      "minimum": 78,
+      "maximum": 80,
+      "item": "Torque",
+      "requirements": "Torque",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Veteran",
+      "minimum": 88,
+      "maximum": 90,
+      "item": "Colichemarde",
+      "requirements": "Colichemarde",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Goldsmithing",
+      "rank": "Expert",
+      "minimum": 98,
+      "maximum": 100,
+      "item": "Evader Earring",
+      "requirements": "Evader Earring (Synthed with HQ Crystal ) Way of the Goldsmith ( Key Item )",
+      "source": "https://www.bg-wiki.com/ffxi/Goldsmithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Recruit",
+      "minimum": 8,
+      "maximum": 10,
+      "item": "Xiphos",
+      "requirements": "Xiphos",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Initiate",
+      "minimum": 18,
+      "maximum": 20,
+      "item": "Aspis",
+      "requirements": "Aspis",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Novice",
+      "minimum": 28,
+      "maximum": 30,
+      "item": "Bilbo",
+      "requirements": "Bilbo",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Apprentice",
+      "minimum": 38,
+      "maximum": 40,
+      "item": "War Pick",
+      "requirements": "War Pick",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Journeyman",
+      "minimum": 48,
+      "maximum": 50,
+      "item": "Mythril Pick",
+      "requirements": "Mythril Pick",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Craftsman",
+      "minimum": 58,
+      "maximum": 60,
+      "item": "Darksteel Falchion",
+      "requirements": "Darksteel Falchion",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Artisan",
+      "minimum": 68,
+      "maximum": 70,
+      "item": "Bascinet",
+      "requirements": "Bascinet",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Adept",
+      "minimum": 78,
+      "maximum": 80,
+      "item": "Bastard Sword",
+      "requirements": "Bastard Sword",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Veteran",
+      "minimum": 88,
+      "maximum": 90,
+      "item": "Celata",
+      "requirements": "Celata",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Smithing",
+      "rank": "Expert",
+      "minimum": 98,
+      "maximum": 100,
+      "item": "Gorkhali Kukri",
+      "requirements": "Gorkhali Kukri (Synthed with HQ Crystal ) Way of the Blacksmith ( Key Item )",
+      "source": "https://www.bg-wiki.com/ffxi/Smithing"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Recruit",
+      "minimum": 8,
+      "maximum": 10,
+      "item": "Workbench",
+      "requirements": "Workbench",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Initiate",
+      "minimum": 18,
+      "maximum": 20,
+      "item": "Maple Table",
+      "requirements": "Maple Table",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Novice",
+      "minimum": 28,
+      "maximum": 30,
+      "item": "Harp",
+      "requirements": "Harp",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Apprentice",
+      "minimum": 38,
+      "maximum": 40,
+      "item": "Traversiere",
+      "requirements": "Traversiere",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Journeyman",
+      "minimum": 48,
+      "maximum": 50,
+      "item": "Rose Wand",
+      "requirements": "Rose Wand",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Craftsman",
+      "minimum": 58,
+      "maximum": 60,
+      "item": "Kaman",
+      "requirements": "Kaman",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Artisan",
+      "minimum": 68,
+      "maximum": 70,
+      "item": "Ebony Wand",
+      "requirements": "Ebony Wand",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Adept",
+      "minimum": 78,
+      "maximum": 80,
+      "item": "Commode",
+      "requirements": "Commode",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Veteran",
+      "minimum": 88,
+      "maximum": 90,
+      "item": "Mythic Pole",
+      "requirements": "Mythic Pole",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    },
+    {
+      "craft": "Woodworking",
+      "rank": "Expert",
+      "minimum": 98,
+      "maximum": 100,
+      "item": "Vejovis Wand",
+      "requirements": "Vejovis Wand (Synthed with HQ Crystal ) Way of the Carpenter ( Key Item )",
+      "source": "https://www.bg-wiki.com/ffxi/Woodworking"
+    }
+  ]
+}

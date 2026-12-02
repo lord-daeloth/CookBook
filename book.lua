@@ -1,6 +1,26 @@
 -- Book artwork and UI-only state. No player/inventory access or packet sends.
-local imgui = require('imgui')
+local imgui = require('native_ui')
 local M = {page=nil, offsets={}, textures={}, keep={}, scroll_requests={}}
+M.font_options = {
+    {name='Default'},
+    {name='Tangerine Bold',file='Tangerine-Bold.ttf'},
+    {name='Kalam',file='Kalam-Regular.ttf'},
+    {name='Great Vibes',file='GreatVibes-Regular.ttf'},
+    {name='Lora',file='Lora[wght].ttf'},
+    {name='Cormorant Garamond',file='CormorantGaramond[wght].ttf'},
+}
+M.fonts={}
+function M.font_name(config)
+    local name=config.font
+    if not name or name=='' then name=config.tangerine and 'Tangerine Bold' or 'Default' end
+    for _,option in ipairs(M.font_options) do if option.name==name then return name end end
+    return 'Default'
+end
+function M.selected_font(config)
+    local name=M.font_name(config)
+    if name=='Tangerine Bold' then return M.title_font end
+    return M.fonts[name]
+end
 M.tabs = {
     {'All crafts','all',203,78,356}, {'Alchemy','alchemy',320,77,358},
     {'Bonecraft','bonecraft',435,80,356}, {'Clothcraft','clothcraft',550,81,357},
@@ -15,30 +35,39 @@ function M.prepare()
     if not M.font_attempted then
         M.font_attempted=true
         if type(imgui.AddFontFromFileTTF)=='function' then
-            local path=(addon.path or '')..'fonts/Tangerine-Bold.ttf'
-            local file=io.open(path,'rb')
-            if file then
-                file:close()
-                local ok,font=pcall(imgui.AddFontFromFileTTF,path,24)
-                if ok and font then M.title_font=font end
+            for _,option in ipairs(M.font_options) do
+                if option.file then
+                    local path=vana.paths.addon..'/fonts/'..option.file
+                    local file=io.open(path,'rb')
+                    if file then
+                        file:close()
+                        local ok,font=pcall(imgui.AddFontFromFileTTF,path,24)
+                        if ok and font then M.fonts[option.name]=font end
+                    end
+                end
             end
+            M.title_font=M.fonts['Tangerine Bold']
         end
     end
     if M.loaded then return true end
     if M.failed then return false end
     local ok, err = pcall(function()
         local ffi = require('ffi')
-        local d3d = require('d3d8')
-        local device = d3d.get_device()
+        pcall(ffi.cdef, 'long __stdcall D3DXCreateTextureFromFileA(void* device, const char* file, void** texture);')
+        local device = vana.ashita.object('device')
         if not device then return end
         local names = {'bottom', 'top', 'close', 'arrow-up', 'arrow-down'}
-        for _,tab in ipairs(M.tabs) do names[#names+1] = tab[2] end
+        for _,tab in ipairs(M.tabs) do
+            names[#names+1] = tab[2]
+            names[#names+1] = 'title-'..tab[2]
+            if tab[1]~='All crafts' and tab[1]~='Settings' then names[#names+1]='craft-'..tab[2] end
+        end
         for _,name in ipairs(names) do
             if not M.textures[name] then
-                local ptr = ffi.new('IDirect3DTexture8*[1]')
-                local hr = ffi.C.D3DXCreateTextureFromFileA(device, addon.path..'images/'..name..'.png', ptr)
+                local ptr = ffi.new('void*[1]')
+                local hr = ffi.C.D3DXCreateTextureFromFileA(ffi.cast('void*', device), vana.paths.addon..'/images/'..name..'.png', ptr)
                 assert(hr == 0 and ptr[0] ~= nil, 'Cannot load images/'..name..'.png')
-                local owner = ffi.cast('IDirect3DTexture8*', ptr[0])
+                local owner = ptr[0]
                 M.keep[name] = owner
                 M.textures[name] = tonumber(ffi.cast('uint32_t', owner))
             end
@@ -55,7 +84,11 @@ function M.prepare()
 end
 function M.release()
     -- Explicit lifetime: never release while a frame can still reference a handle.
-    for _,owner in pairs(M.keep) do owner:Release() end
+    for _,owner in pairs(M.keep) do
+        local ffi = require('ffi')
+        local vtable=ffi.cast('void***',owner)[0]
+        ffi.cast('unsigned long (__stdcall *)(void*)',vtable[2])(owner)
+    end
     M.keep={};M.textures={};M.loaded=false
 end
 
@@ -66,6 +99,30 @@ local function pair(a,b)
     if type(a)=='table' then return a.x or a[1], a.y or a[2] end
     return a,b
 end
+-- Flow-layout button: uses the recipe's main craft even in All crafts view.
+function M.craft_button(recipe, enabled)
+    local id='Craft##'..recipe.id
+    local texture=M.textures['craft-'..(recipe.craft or ''):lower()]
+    if not texture then
+        if not enabled then imgui.PushStyleVar(ImGuiStyleVar_Alpha,0.45) end
+        local clicked=imgui.Button(id)
+        if not enabled then imgui.PopStyleVar() end
+        return clicked and enabled
+    end
+    local available=pair(imgui.GetContentRegionAvail())
+    local width=math.min(220*(M.scale or 1),math.max(1,available))
+    local height=width*213/865
+    local x,y=pair(imgui.GetCursorScreenPos())
+    local clicked=imgui.InvisibleButton(id,{width,height})
+    local hovered=imgui.IsItemHovered()
+    local tint=not enabled and 0x73FFFFFF or (hovered and 0xFFFFFFFF or 0xE6FFFFFF)
+    imgui.GetWindowDrawList():AddImage(texture,{x,y},{x+width,y+height},{0,0},{1,1},tint)
+    if hovered then
+        imgui.BeginTooltip();imgui.TextUnformatted('Craft ('..recipe.craft..')');imgui.EndTooltip()
+    end
+    return clicked and enabled
+end
+
 local function color(name, value)
     local id = _G['ImGuiCol_'..name]
     if id then imgui.PushStyleColor(id,value);M.colors=M.colors+1 end
@@ -140,27 +197,38 @@ function M.begin(config)
     imgui.SetWindowFontScale(1)
     return true,changed
 end
-function M.heading(config,skill)
+function M.heading(config,skill,skill_label)
     local s=M.scale
     local text=math.max(75,math.min(160,tonumber(config.text_size) or 100))/100
-    imgui.SetCursorPos({400*s,90*s})
-    local fancy=M.title_font and pcall(imgui.PushFont,M.title_font)
-    -- Cap the title at the largest text setting so it stays above the skill line.
-    imgui.SetWindowFontScale(math.min((fancy and 1.7 or 2.15)*text, fancy and 2.2 or 3.2)*s)
-    imgui.TextUnformatted(M.page or config.craft)
-    if fancy then imgui.PopFont() end
+    local title=M.page or config.craft
+    local texture=M.textures['title-'..(title=='All crafts' and 'all' or title:lower())]
+    if texture then
+        local x,y=pair(imgui.GetWindowPos())
+        -- Fit the artwork above the skill line without stretching it.
+        local width=title=='Settings' and 200 or 300
+        imgui.GetWindowDrawList():AddImage(texture,
+            {x+140*s,y+95*s},{x+(140+width)*s,y+195*s})
+    else
+        imgui.SetCursorPos({250*s,120*s})
+        local fancy=M.title_font and pcall(imgui.PushFont,M.title_font)
+        imgui.SetWindowFontScale(math.min((fancy and 1.7 or 2.15)*text, fancy and 2.2 or 3.2)*s)
+        imgui.TextUnformatted(title)
+        if fancy then imgui.PopFont() end
+    end
     if M.page~='Settings' and config.craft~='All crafts' then
-        imgui.SetCursorPos({402*s,150*s})
-        imgui.SetWindowFontScale(1.05*s*text)
-        imgui.TextUnformatted('Skill '..(skill~=nil and tostring(skill) or 'unavailable'))
+        imgui.SetCursorPos({455*s,117*s})
+        local fancy=M.title_font and pcall(imgui.PushFont,M.title_font)
+        imgui.SetWindowFontScale((fancy and 1.9 or 1.4)*s*text)
+        imgui.TextUnformatted('~ '..(skill_label or (skill~=nil and ('%.1f'):format(skill) or '?')))
+        if fancy then imgui.PopFont() end
     end
     imgui.SetWindowFontScale(1)
 end
 function M.page_begin(side, text_size)
     local s = M.scale
     local left=side=='left'
-    imgui.SetCursorPos({(left and 250 or 890)*s,185*s})
-    local shown=imgui.BeginChild('book_'..side,{(left and 510 or 610)*s,600*s},false,
+    imgui.SetCursorPos({(left and 250 or 890)*s,(left and 230 or 185)*s})
+    local shown=imgui.BeginChild('book_'..side,{(left and 510 or 610)*s,(left and 555 or 600)*s},false,
         ImGuiWindowFlags_NoScrollbar or 0)
     M.current_page={side=side,shown=shown}
     if shown and M.scroll_requests[side] then

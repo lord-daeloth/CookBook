@@ -48,6 +48,13 @@ class BookTests(unittest.TestCase):
                 gather_inventory=function()outside();return {inventory=bag,bags={}}end,
                 send_synthesis=function(p)outside();sent[#sent+1]=p end,
                 batch_complete=function()outside()end}
+
+            vana={imgui=require('imgui'),paths={addon='.'},events={on=function(k,fn)
+                ashita.events.register(k=='present' and 'd3d_present' or k,'native_test',fn)
+            end},settings={register=function(o)
+                return {data=require('settings').load(o.defaults),save=function()end}
+            end}}
+            if package.loaded.game then package.loaded.game.is_own_synthesis=function()return false end end
             book=require('book');book.loaded=true
             book.textures={bottom='bottom',top='top',close='close',['arrow-up']='arrow-up',['arrow-down']='arrow-down'}
             for _,t in ipairs(book.tabs)do book.textures[t[2]]=t[2]end
@@ -92,9 +99,119 @@ class BookTests(unittest.TestCase):
             local n=#draws;events.d3d_present();assert(#draws==n and #sent==1)
         ''')
 
+    def test_native_character_settings_and_numeric_bag_keys(self):
+        self.lua.execute("""
+            -- Reload the entry point with a native settings store restoring numeric keys.
+            package.loaded.CookBook=nil
+            local changed
+            vana.settings.register=function(o)
+                changed=o.changed
+                cfg=o.defaults;cfg.bags={[0]=true,[5]=true,[6]=false,[7]=true,[1]=true}
+                return {data=cfg,save=function()end}
+            end
+            require('CookBook')
+            assert(cfg.bags['0'] and cfg.bags['5'] and cfg.bags['7'])
+            assert(not cfg.bags['6'] and cfg.bags['1']==nil)
+            cfg.bags={[0]=true,[5]=false,[6]=true,[7]=false}
+            changed(cfg)
+            assert(cfg.bags['6'] and not cfg.bags['5'] and cfg.bags[6]==nil)
+        """)
+
+    def test_rankup_checkbox_and_row_label(self):
+        self.lua.execute("""
+            cfg.craft='Cooking';cfg.query='';cfg.rankups=true
+            local headers={};local seen=false
+            ui.Checkbox=function(label,value)
+                if label=='Rank-up recipes only' then seen=true end
+                return false
+            end
+            ui.CollapsingHeader=function(label)
+                headers[#headers+1]=label;return false
+            end
+            events.d3d_present()
+            assert(seen and #headers>0)
+            for _,label in ipairs(headers)do assert(label:find('Rank-up:',1,true))end
+        """)
+
+    def test_craft_images_follow_recipe_and_disabled_state(self):
+        self.lua.execute("""
+            local last_texture,last_tint,last_size
+            ui.GetContentRegionAvail=function()return 130,400 end
+            ui.GetCursorScreenPos=function()return 10,20 end
+            ui.InvisibleButton=function(id,size)last_size=size;return true end
+            ui.IsItemHovered=function()return false end
+            ui.GetWindowDrawList=function()return {AddImage=function(_,texture,a,b,uv1,uv2,tint)
+                last_texture=texture;last_tint=tint
+                assert(a[1]==10 and a[2]==20 and b[1]<=140)
+            end}end
+            for _,craft in ipairs({'Alchemy','Bonecraft','Clothcraft','Cooking','Goldsmithing','Leathercraft','Smithing','Woodworking'})do
+                book.textures['craft-'..craft:lower()]=craft
+                assert(book.craft_button({id='test',craft=craft},true))
+                assert(last_texture==craft and math.abs(last_size[2]/last_size[1]-213/865)<0.0001)
+                assert(not book.craft_button({id='test',craft=craft},false))
+                assert(last_tint==0x73FFFFFF)
+            end
+        """)
+
+    def test_global_tangerine_font_balanced_when_collapsed_and_disabled(self):
+        self.lua.execute("""
+            book.title_font={};book.font_attempted=true;cfg.font='Tangerine Bold'
+            local fonts,pushes=0,0
+            ui.PushFont=function()fonts=fonts+1;pushes=pushes+1 end
+            ui.PopFont=function()fonts=fonts-1;assert(fonts>=0)end
+            events.d3d_present();assert(fonts==0 and pushes>=2)
+            ui.Begin=function()depth=1;return false end
+            pushes=0;events.d3d_present();assert(fonts==0 and pushes==1)
+            cfg.font='Default';pushes=0
+            events.d3d_present();assert(fonts==0 and pushes==0)
+        """)
+
+    def test_font_selection_migration_and_fallback(self):
+        self.lua.execute("""
+            assert(book.font_name({tangerine=true})=='Tangerine Bold')
+            assert(book.font_name({tangerine=false})=='Default')
+            assert(book.font_name({font='Default',tangerine=true})=='Default')
+            assert(book.font_name({font='missing'})=='Default')
+            for _,option in ipairs(book.font_options)do
+                if option.file then
+                    local handle={}
+                    book.fonts[option.name]=handle
+                    if option.name=='Tangerine Bold' then book.title_font=handle end
+                    assert(book.selected_font({font=option.name})==handle)
+                end
+            end
+            assert(book.selected_font({font='Default'})==nil)
+            book.fonts.Kalam=nil
+            assert(book.selected_font({font='Kalam'})==nil)
+        """)
+
+    def test_manual_skill_gain_tracks_while_hidden(self):
+        self.lua.execute("""
+            cfg.visible=false;events.d3d_present()
+            local function packet(target)
+                local b={};for i=1,28 do b[i]=0 end
+                b[5]=target;b[9]=target;b[13]=56;b[17]=3;b[25]=38
+                for i=1,28 do b[i]=string.char(b[i])end
+                return table.concat(b)
+            end
+            local data=packet(1)
+            events.packet_in({id=0x029,data=data,injected=true})
+            events.d3d_present();assert(cfg.skill_progress.Cooking==130)
+            events.packet_in({id=0x029,data=packet(2)})
+            events.d3d_present();assert(cfg.skill_progress.Cooking==130)
+            events.packet_in({id=0x029,data=data})
+            events.packet_in({id=0x06F,data=string.rep(string.char(0),36)})
+            events.d3d_present();assert(cfg.skill_progress.Cooking==133)
+            assert(#sent==0)
+        """)
+
     def test_texture_release_once(self):
         self.lua.execute('''
-            local n=0;book.keep={a={Release=function()n=n+1 end},b={Release=function()n=n+1 end}}
+            local n=0
+            package.preload.ffi=function()return {cast=function(kind,p)
+                if kind=='void***' then return {[0]={[2]=function()n=n+1 end}} end
+                return p end}end
+            book.keep={a={Release=function()n=n+1 end},b={Release=function()n=n+1 end}}
             book.release();book.release();assert(n==2 and not book.loaded and next(book.textures)==nil)
         ''')
 
@@ -124,10 +241,14 @@ class BookTests(unittest.TestCase):
     def test_texture_loading_is_cached_and_partial_failure_releases(self):
         self.lua.execute('''
             local loads,releases=0,0
-            addon.path='fixture/'
+            vana.paths.addon='fixture'
+            vana.ashita={object=function()return 1 end}
             package.preload.ffi=function()return {
-                new=function()return {}end,
-                cast=function(kind,p)if kind=='uint32_t' then return p.id end;return p end,
+                new=function()return {}end,cdef=function()end,
+                cast=function(kind,p)
+                    if kind=='uint32_t' then return p.id end
+                    if kind=='void***' then return {[0]={[2]=function()releases=releases+1 end}} end
+                    return p end,
                 C={D3DXCreateTextureFromFileA=function(device,path,out)
                     assert(depth==0);assert(path:find('fixture/images/',1,true)==1)
                     loads=loads+1
@@ -136,11 +257,11 @@ class BookTests(unittest.TestCase):
                 end}
             }end
             package.preload.d3d8=function()return {get_device=function()return 1 end}end
-            book.release();assert(book.prepare());assert(loads==15)
-            assert(book.prepare() and loads==15)
-            book.release();assert(releases==15)
-            fail_at=18;assert(not book.prepare());assert(releases==17 and book.failed)
-            assert(not book.prepare() and loads==18)
+            book.release();assert(book.prepare());assert(loads==33)
+            assert(book.prepare() and loads==33)
+            book.release();assert(releases==33)
+            fail_at=36;assert(not book.prepare());assert(releases==35 and book.failed)
+            assert(not book.prepare() and loads==36)
         ''')
 
     def test_clipped_pages_and_parent_balance(self):

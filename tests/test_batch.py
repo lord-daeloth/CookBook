@@ -57,9 +57,9 @@ class BatchTests(unittest.TestCase):
     def test_completion_echo_is_local_command(self):
         self.run_lua('''
             local commands={}
-            AshitaCore={GetChatManager=function()return {QueueCommand=function(_,mode,command)
+            vana={chat={run=function(command,mode)
                 assert(mode==1);commands[#commands+1]=command
-            end}end}
+            end}}
             require('game').batch_complete(6)
             assert(#commands==1 and commands[1]=='/echo [CookBook] Crafting batch complete: 6 attempt(s).')
         ''')
@@ -128,6 +128,13 @@ class BatchTests(unittest.TestCase):
                     if label:find('Craft##',1,true) and now>=16 and click then click=false;return true end
                     return false end}, {__index=function()return function()return false end end})end
             events={};ashita={events={register=function(kind,id,fn)events[kind]=fn end}}
+
+            vana={imgui=require('imgui'),paths={addon='.'},events={on=function(k,fn)
+                ashita.events.register(k=='present' and 'd3d_present' or k,'native_test',fn)
+            end},settings={register=function(o)
+                return {data=require('settings').load(o.defaults),save=function()end}
+            end}}
+            if package.loaded.game then package.loaded.game.is_own_synthesis=function()return false end end
             require('CookBook');events.d3d_present();assert(cfg.attempts==6 and cfg.text_size==125)
             now=16;events.d3d_present();assert(#sent==1)
             local e={command='/cb stop'};events.command(e);assert(e.blocked)

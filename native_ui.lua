@@ -1,0 +1,31 @@
+-- ImGui 1.92 constants used by CookBook; VanaCore supplies the binding.
+ImGuiCol_Border = 5
+ImGuiCol_Button = 21
+ImGuiCol_ButtonActive = 23
+ImGuiCol_ButtonHovered = 22
+ImGuiCol_CheckMark = 18
+ImGuiCol_ChildBg = 3
+ImGuiCol_FrameBg = 7
+ImGuiCol_FrameBgActive = 9
+ImGuiCol_FrameBgHovered = 8
+ImGuiCol_Header = 24
+ImGuiCol_HeaderActive = 26
+ImGuiCol_HeaderHovered = 25
+ImGuiCol_InputTextCursor = 33
+ImGuiCol_PopupBg = 4
+ImGuiCol_ScrollbarBg = 14
+ImGuiCol_ScrollbarGrab = 15
+ImGuiCol_SliderGrab = 19
+ImGuiCol_SliderGrabActive = 20
+ImGuiCol_Text = 0
+ImGuiCol_TextDisabled = 1
+ImGuiCol_WindowBg = 2
+ImGuiCond_Always = 1
+ImGuiCond_FirstUseEver = 4
+ImGuiStyleVar_Alpha = 0
+ImGuiWindowFlags_NoBackground = 128
+ImGuiWindowFlags_NoResize = 2
+ImGuiWindowFlags_NoScrollWithMouse = 16
+ImGuiWindowFlags_NoScrollbar = 8
+ImGuiWindowFlags_NoTitleBar = 1
+return vana.imgui

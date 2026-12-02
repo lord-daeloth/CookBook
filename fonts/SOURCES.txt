@@ -1,0 +1,7 @@
+Bundled unmodified Google Fonts files, each under its accompanying SIL Open Font License.
+Retrieved 2026-11-28 (Tangerine previously bundled).
+https://github.com/google/fonts/tree/main/ofl/tangerine
+https://github.com/google/fonts/tree/main/ofl/kalam
+https://github.com/google/fonts/tree/main/ofl/greatvibes
+https://github.com/google/fonts/tree/main/ofl/lora
+https://github.com/google/fonts/tree/main/ofl/cormorantgaramond

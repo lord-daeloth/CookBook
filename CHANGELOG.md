@@ -1,3 +1,86 @@
+# 1.1.0 — 2026-12-02
+
+- Promoted the user-tested native VanaCore port to a stable release. Install under addons/vanacore/CookBook; the v1.0.0 Ashita release remains available separately.
+- Native game, inventory, events, packets, settings, and ImGui integration.
+- Added craft/title artwork, refined heading placement, and six bundled font choices with licenses.
+- Added rank-up labels and filtering from all eight saved craft pages.
+- Added saved fractional skill estimates from self-targeted skill-gain messages, including manual crafting. Fractional values may not be fully accurate.
+- Retained explicit batches of 1–6 attempts and portable-bag auto-gather; removed manual Gather buttons.
+
+# 1.0.0-vanacore.14
+
+- Fixed fractional tracking to consume self-targeted incoming 0x029 SkillGain/SkillDrop messages, as emitted by LSB, instead of relying on 0x06F fields.
+- Ignores other players, injected messages, and whole-level announcements. Synthesis results no longer count toward fractional progress, avoiding double-counting.
+- Added regression tests for the reported three +0.3 gains and for manual crafting while hidden.
+
+# 1.0.0-vanacore.13
+
+- Displays fractional crafting skills with an asterisk for uncertain estimates. Tracks self-synthesis packet gains, including manual crafts while hidden, and saves estimates per character.
+- Narrows possible totals using whole-level updates; resets certainty after tracking interruptions. Filtering still uses the native skill value.
+
+# 1.0.0-vanacore.12
+
+- Nudged the skill label upward another six design pixels.
+- Replaced the Tangerine toggle with a saved font dropdown: Default, Tangerine Bold, Kalam, Great Vibes, Lora, Cormorant Garamond. Migrates the previous toggle and includes font licenses.
+
+# 1.0.0-vanacore.11
+
+- Enlarged the skill label and added a saved Use Tangerine everywhere setting for controls, recipe lists, and tooltips. Image lettering is unchanged.
+
+# 1.0.0-vanacore.10
+
+- Shifted title artwork 30 design pixels left and 10 down. Moved the skill readout to the right of the title and formatted it as ~ 63 (or ~ ? when unavailable).
+
+# 1.0.0-vanacore.9
+
+- Moved title icons into the cleared upper-left page space and aligned the skill readout below the lettering. Included the updated page background.
+
+# 1.0.0-vanacore.8
+
+- Shifted title artwork down and right; moved the skill readout beneath the lettering. Lowered the left-page controls slightly to preserve spacing at larger text sizes.
+
+# 1.0.0-vanacore.7
+
+- Added revised transparent title artwork, including title-all.png and the 2:1 Settings title, preserving proportions and the player skill readout.
+
+# 1.0.0-vanacore.6
+
+- Restored text craft headings with Tangerine Bold and retained the skill readout. Title images are no longer loaded or packaged; source artwork is preserved.
+- Craft image buttons and removal of manual Gather buttons remain unchanged.
+
+# 1.0.0-vanacore.5
+
+- Removed manual Gather ingredients / Gather max sets buttons and their recipe help text; Craft auto-gather is unchanged.
+- Added title images for all eight crafts, All crafts and Settings; preserved the player skill readout.
+
+# 1.0.0-vanacore.4
+
+- Replaced Craft with skill-specific image buttons, preserving aspect ratio, disabled dimming, and batch limits.
+- Artwork follows the recipe's main craft, including All crafts view. Added all eight images to the runtime package.
+
+# 1.0.0-vanacore.3
+
+- Added rank-up labels, expanded turn-in requirements and skill ranges, and a Rank-up recipes only filter.
+- Imported 80 BG Wiki rank items across eight crafts; all match the catalog (103 recipe/rank pairs).
+- Preserved Expert HQ-crystal/key-item requirements without changing crafting behavior.
+- Added reproducible importer, source hashes, matching/filter/UI regression tests.
+
+# 1.0.0-vanacore.2
+
+- Fixed disabled Craft/Gather buttons: resolve the player entity from party member 1 instead of the selected target returned by game.self().
+- Added regression coverage for no target, another target, and unavailable player entries.
+
+# Native VanaCore port: 1.0.0-vanacore.1
+
+- Native events, player/craft snapshots, inventory, packets, completion echo, and per-character settings.
+- Preserved book rendering, bundled fonts, recipes, filters, portable gathering, and six-attempt limit.
+- Texture loading uses the device bridge used by VanaCore's native auction-house addon.
+- Added native inventory, readiness, packet serialization, and own-packet regression tests.
+- Fresh settings; no automatic Ashita settings import.
+- In-game rendering, gathering, synthesis, reload, and zoning validation remains pending.
+
+Original Ashita history follows.
+
 # Development history
 
 **Resolved, November 26, 2026:** The previously investigated warp hang was

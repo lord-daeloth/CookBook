@@ -1,14 +1,15 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '1.0.0'
+addon.version = '1.1.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
-require('common')
-local imgui = require('imgui')
-local settings = require('settings')
+local imgui = require('native_ui')
 local filter = require('filter')
+local rankups = require('rankups')
 local game = require('game')
 local book = require('book')
+local skill_progress=require('skill_progress').new()
+local skill_packets={}
 local crafting = require('craft').new({now=os.time, context=game.craft_context,
     snapshot=game.craft_inventory, send=game.send_synthesis})
 local gathering = require('gather').new({now=os.time,context=game.craft_context,
@@ -17,24 +18,54 @@ local batch = require('batch').new({now=os.time,context=game.craft_context,
     stored=game.gather_inventory,inventory=game.craft_inventory,complete=game.batch_complete},crafting,gathering)
 local catalog = require('data.catalog')
 local recipes = require('recipes')
-local config = settings.load(T{
+local inventory, inventory_message, next_scan = nil, nil, 0
+local function normalize_settings(data)
+    data.font=book.font_name(data)
+    if type(data.skill_progress)~='table' then data.skill_progress={} end
+    -- Native JSON stores may restore whole-number bag keys as numbers.
+    local bags=data.bags or {}
+    data.bags={}
+    for _,id in ipairs({0,5,6,7}) do
+        local value=bags[tostring(id)]
+        if value==nil then value=bags[id] end
+        data.bags[tostring(id)]=value==true
+    end
+    data.bags['0']=true
+end
+local store = vana.settings.register({scope='character', changed=function(data)
+    normalize_settings(data)
+    skill_progress:reset();skill_packets={}
+    inventory=nil; next_scan=0
+    batch:cancel('Batch stopped: character settings changed.')
+    gathering:cancel()
+end, defaults={
     visible = true, craft = 'Cooking', query = '', by_ingredient = false,
     minimum = '', maximum = '', player_level = false, below = '', ahead = '5', have = false,
-    attempts = 1, source = 'All recipes', suggested = false, text_size = 100, book_scale = 0.7,
+    attempts = 1, source = 'All recipes', suggested = false, rankups = false, tangerine = false, font = '', skill_progress = {}, text_size = 100, book_scale = 0.7,
     bags = {['0']=true, ['5']=true, ['6']=true, ['7']=true},
-})
-local inventory, inventory_message, next_scan = nil, nil, 0
-local function remove_restricted_bags()
-    for _,id in ipairs({'1','2','4','9'}) do config.bags[id]=nil end
-end
-remove_restricted_bags()
-local function save() settings.save() end
-settings.register('settings', 'cookbook_settings', function(updated)
-    if updated then config = updated; remove_restricted_bags(); inventory = nil; next_scan = 0 end
-end)
+}})
+local config = store.data
+normalize_settings(config)
+local function save() store:save() end
 local function checkbox(label, key)
     local value = {config[key]}
     if imgui.Checkbox(label, value) then config[key] = value[1]; save() end
+end
+local function font_dropdown()
+    imgui.SetNextItemWidth(230)
+    local current=book.font_name(config)
+    if imgui.BeginCombo('Font',current) then
+        for _,option in ipairs(book.font_options) do
+            if imgui.Selectable(option.name,current==option.name) then
+                config.font=option.name
+                save()
+            end
+        end
+        imgui.EndCombo()
+    end
+    if current~='Default' and not book.selected_font(config) then
+        imgui.TextWrapped('Selected font unavailable; using the default font.')
+    end
 end
 local function input(label, key, width)
     local value = {config[key]}
@@ -53,11 +84,19 @@ local function draw_rows(results, stored)
                     local maximum = filter.max_sets(recipe, inventory)
                     -- Keep expansion state stable when the visible quantity changes.
                     local level = recipe.skills and recipe.skills[config.craft] or recipe.level_label
-                    local label = ('Lv. %s | %s x%d | %s max%s%s###%s'):format(
+                    local ranks = rankups.for_recipe(recipe, config.craft)
+                    local label = ('Lv. %s | %s x%d | %s max%s%s%s###%s'):format(
                         tostring(level), nq.name, nq.count, maximum == nil and '?' or tostring(maximum),
                         recipe.source_kind and ' | Custom' or '',
-                        recipe.variant and (' | Using '..recipe.variant) or '', recipe.id)
+                        recipe.variant and (' | Using '..recipe.variant) or '', rankups.label(ranks), recipe.id)
                     if imgui.CollapsingHeader(label) then
+                        for _,entry in ipairs(ranks) do
+                            imgui.TextWrapped(('Rank-up: %s (%s), skill %d-%d. Turn-in: %s.'):format(
+                                entry.rank,entry.craft,entry.minimum,entry.maximum,entry.requirements))
+                            if entry.rank == 'Expert' then
+                                imgui.TextWrapped('The wiki requires an HQ crystal for this test. The Craft button uses the crystal listed in this recipe; it does not substitute an HQ crystal.')
+                            end
+                        end
                         if recipe.warning then imgui.TextWrapped(recipe.warning) end
                         imgui.TextWrapped(recipe.requirements)
                         if recipe.variant then imgui.TextWrapped('Ingredient option: '..recipe.variant..'. This batch uses only this option.') end
@@ -74,31 +113,13 @@ local function draw_rows(results, stored)
                         end
                         imgui.TextDisabled('Key items and subcraft requirements are displayed, not checked.')
                         local plan, reason = batch:preview(recipe,config.attempts,stored)
-                        if not plan then imgui.PushStyleVar(ImGuiStyleVar_Alpha, 0.45) end
-                        local clicked = imgui.Button('Craft##' .. recipe.id)
-                        if not plan then imgui.PopStyleVar() end
+                        local clicked = book.craft_button(recipe, plan ~= nil)
                         if clicked and plan and not action then
                             action = function() batch:start(recipe,config.attempts,config.bags); next_scan = 0 end
                         end
                         if plan then imgui.TextWrapped(('Up to %d attempt(s), auto-gather included'):format(plan.sets)) end
                         if reason then imgui.TextWrapped(reason) end
-                        local can_gather=not batch.active and not gathering:busy() and not crafting:reason()
-                        if not can_gather then imgui.PushStyleVar(ImGuiStyleVar_Alpha,0.45) end
-                        local gather_clicked=imgui.Button('Gather ingredients##'..recipe.id)
-                        if not can_gather then imgui.PopStyleVar() end
-                        if gather_clicked and can_gather and not action then
-                            action = function() gathering:start(recipe,config.bags);next_scan=0 end
-                        end
-                        local can_max=not batch.active and not gathering:busy() and not crafting:reason()
-                        if not can_max then imgui.PushStyleVar(ImGuiStyleVar_Alpha,0.45) end
-                        local max_clicked=imgui.Button('Gather max sets##'..recipe.id)
-                        if not can_max then imgui.PopStyleVar() end
-                        if max_clicked and can_max and not action then
-                            action = function() gathering:start(recipe,config.bags,'max');next_scan=0 end
-                        end
-                        imgui.TextDisabled('Gather uses selected Satchel/Sack/Case bags; does not craft automatically.')
-                        imgui.TextDisabled('Max sets includes crystals and existing Inventory; limited to what fits.')
-                        imgui.TextDisabled('Craft uses Inventory after gathering; it never refills or extends a running batch.')
+
                     end
                 end
     return action
@@ -111,7 +132,7 @@ local function draw_book(skill, stored)
     if old_craft ~= config.craft then skill = nil end
     local size = math.max(75, math.min(160, tonumber(config.text_size) or 100))
     if shown then
-        book.heading(config,skill)
+        book.heading(config,skill,skill_progress:label(config.craft,skill))
         if book.page_begin('left',size) then
             if book.page == 'Settings' then
                 imgui.TextUnformatted('Make this book your own')
@@ -119,6 +140,7 @@ local function draw_book(skill, stored)
                 local text={size}
                 imgui.SetNextItemWidth(160)
                 if imgui.SliderInt('Text size (%)',text,75,160) then config.text_size=text[1];save() end
+                font_dropdown()
                 local scale={math.floor(book.scale*100+0.5)}
                 imgui.SetNextItemWidth(160)
                 if imgui.SliderInt('Book size (%)',scale,45,100) then config.book_scale=scale[1]/100;save() end
@@ -153,6 +175,7 @@ local function draw_book(skill, stored)
                 end
                 checkbox('Have ingredients','have')
                 checkbox('Suggested leveling recipes','suggested')
+                checkbox('Rank-up recipes only','rankups')
                 local attempts={math.max(1,math.min(6,math.floor(tonumber(config.attempts) or 1)))}
                 config.attempts=attempts[1]
                 imgui.SetNextItemWidth(140)
@@ -205,8 +228,12 @@ local function draw()
         inventory, inventory_message = game.inventory(config.bags)
         next_scan = os.time() + 2
     end
-    if book.prepare() then
+    local artwork_ready=book.prepare()
+    local chosen_font=book.selected_font(config)
+    local font_pushed=chosen_font and pcall(imgui.PushFont,chosen_font)
+    if artwork_ready then
         draw_book(skill, stored)
+        if font_pushed then imgui.PopFont() end
         return
     end
     local action
@@ -244,8 +271,10 @@ local function draw()
         end
         imgui.SetNextItemWidth(200)
         if imgui.SliderInt('Text size (%)', size, 75, 160) then config.text_size = size[1]; save() end
+        font_dropdown()
         checkbox('Have ingredients (including crystal)', 'have')
         checkbox('Suggested leveling recipes', 'suggested')
+        checkbox('Rank-up recipes only', 'rankups')
         local attempts={math.max(1,math.min(6,math.floor(tonumber(config.attempts) or 1)))}
         config.attempts=attempts[1]
         imgui.SetNextItemWidth(200)
@@ -280,7 +309,7 @@ local function draw()
                 -- Child windows have their own font scale in this runtime.
                 imgui.SetWindowFontScale(size[1] / 100)
                 action = draw_rows(results, stored) or action
-                if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients / Suggested leveling recipes.') end
+                if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients / Suggested leveling recipes / Rank-up recipes only.') end
             end
             imgui.EndChild()
             imgui.TextWrapped('Source: BG Wiki craft pages and CatsEyeXI Systems/Synthesis (saved pages).')
@@ -289,10 +318,11 @@ local function draw()
         end
     end
     imgui.End()
+    if font_pushed then imgui.PopFont() end
     if not open[1] then config.visible = false; save() end
     if action then action() end
 end
-ashita.events.register('command', 'cookbook_command', function(e)
+vana.events.on('command', function(e)
     local root, arg = e.command:lower():match('^%s*(%S+)%s*(.-)%s*$')
     if root ~= '/cookbook' and root ~= '/cb' then return end
     e.blocked = true
@@ -311,6 +341,7 @@ local resume_after = 0
 local queued_result = nil
 local unavailable = false
 local function suspend()
+    skill_progress:reset();skill_packets={}
     batch:cancel('Batch stopped: player/zone unavailable.')
     if gathering.active then gathering:stop('Gathering stopped: player/zone unavailable. Sent transfers may still finish.') end
     crafting:reset()
@@ -318,7 +349,7 @@ local function suspend()
     inventory = nil
     next_scan = 0
 end
-ashita.events.register('d3d_present', 'cookbook_present', function()
+vana.events.on('present', function()
     if zone_wait or os.time() < resume_after then return end
     if not game.ready() then
         if not unavailable then suspend() end
@@ -326,6 +357,16 @@ ashita.events.register('d3d_present', 'cookbook_present', function()
         return
     end
     unavailable = false
+    local player_context=game.craft_context()
+    local progress_changed=false
+    for _,data in ipairs(skill_packets) do
+        if skill_progress:apply(data,config.skill_progress,os.time(),player_context and player_context.id) then progress_changed=true end
+    end
+    skill_packets={}
+    for _,craft in ipairs(game.crafts) do
+        skill_progress:sync(craft,game.skill(craft),config.skill_progress,os.time())
+    end
+    if progress_changed then save() end
     crafting:update()
     if queued_result then
         local data = queued_result
@@ -337,7 +378,7 @@ ashita.events.register('d3d_present', 'cookbook_present', function()
     batch:update()
     if config.visible then draw() end
 end)
-ashita.events.register('packet_in', 'cookbook_synthesis_result', function(e)
+vana.events.on('packet_in', function(e)
     if e.blocked or e.injected then return end
     if e.id == 0x00B then -- zone response: suspend until the next zone update
         zone_wait = true
@@ -346,15 +387,23 @@ ashita.events.register('packet_in', 'cookbook_synthesis_result', function(e)
         suspend()
         zone_wait = false
         resume_after = os.time() + 2
-    elseif e.id == 0x06F and not zone_wait and crafting.pending then
+    elseif e.id==0x029 and not zone_wait then
+        local data=e.data_modified or e.data
+        if type(data)=='string' and #data>=28 then
+            local message=(data:byte(25)+256*data:byte(26))%32768
+            if message==38 or message==310 then skill_packets[#skill_packets+1]=data end
+        end
+    elseif e.id == 0x06F and not zone_wait then
         local data = e.data_modified or e.data
-        if type(data) == 'string' and #data >= 36 and not queued_result then queued_result = data end
+        if type(data)=='string' and #data>=36 then
+            if crafting.pending and not queued_result then queued_result=data end
+        end
     end
 end)
-ashita.events.register('packet_out', 'cookbook_synthesis_observer', function(e)
-    if e.id == 0x096 and not e.blocked then
+vana.events.on('packet_out', function(e)
+    if e.id == 0x096 and not e.blocked and not game.is_own_synthesis(e) then
         if batch.active and not crafting.pending then batch:cancel('Batch stopped: another synthesis was started.') end
         crafting:observe_synthesis()
     end
 end)
-ashita.events.register('unload', 'cookbook_unload', function() save();book.release() end)
+vana.events.on('unload', function() save();book.release() end)

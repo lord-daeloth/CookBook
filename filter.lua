@@ -1,5 +1,6 @@
 local M = {}
 local leveling = require('leveling')
+local rankups = require('rankups')
 local item_names = require('item_names')
 function M.normalize(value)
     return item_names.key(value):gsub('[%p%s]', '')
@@ -75,7 +76,8 @@ function M.select(recipes, options, skill, inventory)
         local source_match = not options.source or options.source == 'All recipes'
             or options.source == (recipe.source_kind or 'Standard')
         local suggested_match = not options.suggested or leveling.suggested(recipe, options.craft)
-        if craft_match and source_match and level_match and suggested_match then
+        if craft_match and source_match and level_match and suggested_match
+            and (not options.rankups or #rankups.for_recipe(recipe, options.craft)>0) then
             local matches = query == ''
             for _, entry in ipairs(options.by_ingredient and recipe.ingredients or recipe.outputs) do
                 if entry.name:lower():find(query, 1, true) then matches = true end

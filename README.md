@@ -1,6 +1,6 @@
-# CookBook
+# CookBook for VanaCore
 
-An Ashita v4 offline recipe browser with 4,134 BG Wiki standard recipes across
+A native VanaCore offline recipe browser with 4,134 BG Wiki standard recipes across
 eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternatives).
 
 ![CookBook showing Woodworking recipes and crafting controls](docs/cookbook-screenshot.png)
@@ -19,26 +19,27 @@ eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternati
 All crafts support searching, skill filters, ingredient counts, gathering and the
 bounded Craft button. Key items/subcraft requirements are displayed, not validated.
 
-## Version 1.0.0
+## Version 1.1.0
 
-- Illustrated book with animated craft bookmarks and a Settings page.
-- Search outputs or ingredients; filter by craft, recipe source, player skill,
-  available ingredients, and suggested leveling recipes.
-- Gather ingredients or complete sets from your selected portable bags.
-- Craft up to six attempts per click, with auto-gather and a local completion echo.
-- Adjustable book/text sizes, wrapped details, image scroll controls, and extra
-  scrolling space to move text above the page decorations.
-- Tangerine Bold is bundled with its SIL Open Font License.
+- Native VanaCore integration with per-character settings.
+- Illustrated book, craft/title artwork, animated bookmarks, and image scroll controls.
+- Six selectable fonts: Default, Tangerine Bold, Kalam, Great Vibes, Lora, and Cormorant Garamond.
+- Rank-up labels and filter covering 80 guild test items across eight crafts.
+- Fractional skill tracking, including manual crafting while the window is hidden.
+- Up to six craft attempts per click, with automatic ingredient gathering from portable bags.
 
-[Download the latest release](https://github.com/lord-daeloth/CookBook/releases/latest)
+[Download v1.1.0](https://github.com/lord-daeloth/CookBook/releases/tag/v1.1.0).
+This version requires native VanaCore. The [v1.0.0 release](https://github.com/lord-daeloth/CookBook/releases/tag/v1.0.0)
+remains available for Ashita v4.
 
 ## Install and use
 
-Download `CookBook-1.0.0.zip` from [Releases](https://github.com/lord-daeloth/CookBook/releases).
-Extract its `CookBook` folder into your active addon directory:
-
-- **VanaCore:** `VanaCore/addons/ashita/`
-- **Ashita v4:** `Ashita/addons/`
+Download `CookBook-Vanacore-1.1.0.zip` from the release above. Extract its `CookBook`
+folder into **`VanaCore/addons/vanacore/`** (not `addons/ashita`).
+Unload the Ashita version first and relocate its folder outside addon search paths
+before loading the native version; both use the CookBook name and `/cb` command.
+The development folder is CookBook-Vanacore, but the installed folder must be
+`CookBook` to match `CookBook.lua`.
 
 Keep the `data`, `images`, and `fonts` folders alongside `CookBook.lua`.
 If updating, unload the addon first, replace its runtime files, then load it again.
@@ -55,7 +56,9 @@ In game:
 ```
 
 The window opens on load. `/cookbook` also works. Filters and visibility persist
-through Ashita's settings library.
+through VanaCore's per-character settings store. This port starts with fresh settings;
+it does not import Ashita configuration. Settings live under
+`VanaCore/settings/addons/CookBook/<Character>/settings.json`.
 
 - Click a craft bookmark (or the checklist for all crafts) and search item names (NQ and HQ), or toggle ingredient search.
   Searches are case-insensitive literal substrings; crystals count as ingredients.
@@ -81,8 +84,8 @@ through Ashita's settings library.
   `Lv. 3 | Sweet Lizard x1 | 13 max` (version 0.4.1). This counts complete
   synthesis sets, including crystals, across the selected browsing bags. It
   refreshes with inventory counts; `? max` means Inventory data is unavailable.
-  It is not the output quantity or a success guarantee. Unlike Gather max sets,
-  it does not cap the count for Inventory space; it includes selected Inventory
+  It is not the output quantity or a success guarantee.
+  It does not cap the count for Inventory space; it includes selected Inventory
   and portable bags.
 
 Storage reflects client-loaded data. Version 0.6.0 removes Mog Safe, Safe 2, Storage
@@ -109,8 +112,7 @@ two seconds. Normal success/failure/HQ rules apply and materials can be consumed
 The six-attempt ceiling is enforced in the batch controller, not just the slider.
 Failures count as attempts. A running batch cannot be extended by clicking again,
 changing the slider, or adding stock. There is no refill loop, persistent queue or
-automatic restart. Standalone Gather max sets may gather more than six sets, but
-Craft can only send up to six synthesis requests per explicit click.
+automatic restart. Craft can only send up to six synthesis requests per explicit click.
 
 The addon reserves exact quantities across stacks, excludes locked/equipped and
 bazaar items, and re-reads player state and inventory slots immediately before
@@ -138,53 +140,13 @@ decides whether a synthesis is valid. Packet behavior is covered by offline test
 actual synthesis still needs in-game testing. Start with a familiar inexpensive
 recipe such as Roasted Corn (Fire Crystal + Millioncorn).
 
-## Gather ingredients (0.3.0)
+## Ingredient gathering
 
-Expand a recipe and click **Gather ingredients** to bring the missing crystal and
-ingredient quantities for **one synthesis** into Inventory. Enable the desired
-Satchel, Sack and Case bags under Storage selection; they are considered in that
-order. Inventory is always counted, even when excluded from the browsing filter.
-Safe, Safe 2, Storage and Locker are unsupported. Standalone gathering never opens
-clusters or starts crafting.
-
-Before moving anything, CookBook checks that all materials are present and there
-is capacity for the ingredients plus one free slot for the result. It uses existing
-unlocked Inventory stacks when possible, otherwise requests a new slot. Locked,
-equipped and bazaar items are excluded. Exact English name matching follows the
-Craft button's rules; missing or ambiguous names stop the operation.
-
-Each transfer is revalidated immediately before sending. Only one transfer is in
-flight at a time, and both the source bag's quantity decrease and Inventory's
-quantity increase must be observed before continuing. Inventory is reread between
-transfers so auto-sort and split stacks are handled. Crafting is disabled while
-gathering and during the brief settling period afterward.
-
-**Cancel gathering** stops subsequent moves; a move already sent may still finish.
-Timeouts, changing characters/zones, movement or becoming busy stop gathering
-without retrying. Items already moved remain in Inventory. A hidden CookBook window
-continues tracking the operation; unloading/reloading stops tracking, so avoid it
-during a transfer. Bag data may be unavailable or server access may reject a move;
-in that case the operation stops with a message. Real transfers still require an
-in-game smoke test.
-
-### Gather max sets (0.4.0)
-
-**Gather max sets** calculates the maximum number of complete synthesis sets from
-usable items in Inventory plus the selected Satchel/Sack/Case bags. It includes
-one crystal per synthesis and honors ingredient quantities. For a recipe needing
-one A and one B, 6 A and 13 B yield 6 sets (provided you also have 6 crystals).
-For two A per synthesis, those same stocks yield 3 sets.
-
-Only missing quantities are moved. If Inventory already has 2 A and 1 B toward a
-six-set target, the addon pulls 4 A and 5 B. Surplus already in Inventory stays
-there; the addon never moves it out to balance totals. If the batch does not fit,
-it gathers the largest complete batch that fits while leaving one result slot
-free. The status message reports the target set count and any space limit.
-
-The target is fixed when you click, then revalidated between transfers; new stock
-arriving later does not expand the batch. The ordinary Gather ingredients button
-still gathers one set. Neither button starts crafting. “Sets” means synthesis
-attempts, not output items: normal yield and HQ results determine output quantity.
+Craft automatically gathers only the ingredients needed for the selected bounded
+batch from enabled Satchel, Sack and Case bags. It checks available Inventory
+space and waits for transfers to be confirmed before crafting. Manual Gather
+buttons have been removed. Cancel gathering or Stop crafting prevents further
+work; a transfer or synthesis already sent may still finish.
 
 ## Data and provenance
 
@@ -364,7 +326,7 @@ python tools/package_addon.py
 
 Tests cover parsing, Lua 5.1 loading, filters, quantities, alternate recipes, storage,
 packet layout/checksum, stack allocation, revalidation, movement/zoning, duplicate
-clicks, result/timeout handling and mocked addon rendering. Live Ashita UI and
+clicks, result/timeout handling and mocked addon rendering. Live VanaCore UI and
 client synthesis behavior still require an in-game smoke test.
 
 ## Preferred craft sources
@@ -382,3 +344,31 @@ client synthesis behavior still require an in-game smoke test.
 See [development history](CHANGELOG.md) for earlier milestones. The warp hang
 investigated during development was confirmed to originate in a separate addon
 and has been resolved; it was unrelated to CookBook.
+
+
+## Rank-up recipes
+
+Enable **Rank-up recipes only** to show recipes producing guild test items. It
+combines with the other filters, including skill level and ingredients. Matching
+rows show **Rank-up: Recruit**, etc.; expanded details show the craft, skill range,
+and required turn-in. Alternate recipes producing the same item are also marked.
+
+The 80 entries come from the Rank Items tables in the eight saved BG Wiki craft
+pages. These are the wiki requirements, not a separate verification of CatsEye
+server overrides. Expert entries preserve the HQ-crystal and key-item conditions.
+The Craft button still uses the recipe's listed crystal; it does not substitute an
+HQ crystal or turn items in. Recipe rank labels do not check your current guild rank.
+
+Regenerate with `python tools/import_rankups.py <saved-html-directory>`.
+Source hashes and structured entries are in `data/rankups.json`.
+
+Craft headings use transparent icon-and-text artwork, with Tangerine Bold as a fallback. Manual Gather buttons have been removed; Craft still automatically gathers ingredients for the selected batch.
+
+Settings now include a Font dropdown: Default, Tangerine Bold, Kalam, Great Vibes, Lora, and Cormorant Garamond. The choice is saved per character. The skill label remains Tangerine Bold; title and button lettering is image artwork. All bundled font licenses are in fonts/.
+
+The title skill readout shows tenths, e.g. `~ 64.3`. **Fractional skill levels are
+estimates and may not be 100% accurate.** The starting fraction and gains while the
+addon is unloaded may be unknown. Self-targeted skill-gain messages are tracked
+while loaded, including manual crafts with the window hidden, and estimates are
+saved per character. Whole-level updates constrain the estimate. Skill filters
+continue using the native skill level.
