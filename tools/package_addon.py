@@ -9,6 +9,7 @@ FILES = ('CookBook.lua', 'native_ui.lua', 'book.lua', 'craft.lua', 'batch.lua', 
          'skill_progress.lua', 'rankups.lua', 'data/rankups.lua', 'recipes.lua', 'leveling.lua', 'data/leveling.lua', 'data/item_aliases.lua', 'data/catseye.lua', 'data/catalog.lua', 'THIRD_PARTY_NOTICES.txt') + tuple('data/'+craft+'.lua' for craft in CRAFTS)
 FILES += tuple('images/'+name+'.png' for name in ('bottom','top','all','settings','close','arrow-up','arrow-down') + CRAFTS)
 FILES += tuple('images/craft-'+craft+'.png' for craft in CRAFTS)
+FILES += tuple('images/bead-'+craft+'.png' for craft in CRAFTS)
 FILES += tuple('images/title-'+name+'.png' for name in CRAFTS+('all','settings'))
 FILES += tuple('fonts/'+name for name in ('Tangerine-Bold.ttf','OFL-Tangerine.txt','Kalam-Regular.ttf','OFL-kalam.txt','GreatVibes-Regular.ttf','OFL-greatvibes.txt','Lora[wght].ttf','OFL-lora.txt','CormorantGaramond[wght].ttf','OFL-cormorantgaramond.txt','SOURCES.txt'))
 

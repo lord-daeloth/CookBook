@@ -19,22 +19,24 @@ eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternati
 All crafts support searching, skill filters, ingredient counts, gathering and the
 bounded Craft button. Key items/subcraft requirements are displayed, not validated.
 
-## Version 1.1.0
+## Version 1.1.1
 
+- One-attempt craft beads beside recipes with all ingredients, plus green/red ingredient counts.
+- Kalam as the initial font, with the original System font still available.
 - Native VanaCore integration with per-character settings.
 - Illustrated book, craft/title artwork, animated bookmarks, and image scroll controls.
-- Six selectable fonts: Default, Tangerine Bold, Kalam, Great Vibes, Lora, and Cormorant Garamond.
+- Six selectable fonts: System font, Tangerine Bold, Kalam, Great Vibes, Lora, and Cormorant Garamond.
 - Rank-up labels and filter covering 80 guild test items across eight crafts.
 - Fractional skill tracking, including manual crafting while the window is hidden.
 - Up to six craft attempts per click, with automatic ingredient gathering from portable bags.
 
-[Download v1.1.0](https://github.com/lord-daeloth/CookBook/releases/tag/v1.1.0).
+[Download v1.1.1](https://github.com/lord-daeloth/CookBook/releases/tag/v1.1.1).
 This version requires native VanaCore. The [v1.0.0 release](https://github.com/lord-daeloth/CookBook/releases/tag/v1.0.0)
 remains available for Ashita v4.
 
 ## Install and use
 
-Download `CookBook-Vanacore-1.1.0.zip` from the release above. Extract its `CookBook`
+Download `CookBook-Vanacore-1.1.1.zip` from the release above. Extract its `CookBook`
 folder into **`VanaCore/addons/vanacore/`** (not `addons/ashita`).
 Unload the Ashita version first and relocate its folder outside addon search paths
 before loading the native version; both use the CookBook name and `/cb` command.
@@ -364,7 +366,7 @@ Source hashes and structured entries are in `data/rankups.json`.
 
 Craft headings use transparent icon-and-text artwork, with Tangerine Bold as a fallback. Manual Gather buttons have been removed; Craft still automatically gathers ingredients for the selected batch.
 
-Settings now include a Font dropdown: Default, Tangerine Bold, Kalam, Great Vibes, Lora, and Cormorant Garamond. The choice is saved per character. The skill label remains Tangerine Bold; title and button lettering is image artwork. All bundled font licenses are in fonts/.
+Settings now include a Font dropdown: System font, Tangerine Bold, Kalam, Great Vibes, Lora, and Cormorant Garamond. Kalam is the default for new settings; existing choices are preserved. The choice is saved per character. The skill label remains Tangerine Bold; title and button lettering is image artwork. All bundled font licenses are in fonts/.
 
 The title skill readout shows tenths, e.g. `~ 64.3`. **Fractional skill levels are
 estimates and may not be 100% accurate.** The starting fraction and gains while the
@@ -372,3 +374,5 @@ addon is unloaded may be unknown. Self-targeted skill-gain messages are tracked
 while loaded, including manual crafts with the window hidden, and estimates are
 saved per character. Whole-level updates constrain the estimate. Skill filters
 continue using the native skill level.
+
+Recipes with a complete ingredient set show a craft-specific bead on the right. Clicking it auto-gathers and makes one synthesis attempt, regardless of the batch slider. Ingredient lines are dark green when sufficient and dark red when short, including crystals and selected portable bags.

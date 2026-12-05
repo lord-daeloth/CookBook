@@ -122,7 +122,10 @@ class CookBookTests(unittest.TestCase):
             local children,windows,recipes_drawn,tooltips,notes=0,0,0,0,0
             local child_scale=nil
             package.preload.imgui=function()return setmetatable({
-              PushStyleColor=function(id,color)assert(id==33 and color[1]==1 and color[4]==1)end,
+              PushStyleColor=function(id,color)
+                assert(color[4]==1)
+                if id==33 then assert(color[1]==1) else assert(id==0) end
+              end,
               SetWindowFontScale=function(scale)
                 assert(scale==test_config.text_size/100)
                 if children==1 then child_scale=scale end

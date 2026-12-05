@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '1.1.0'
+addon.version = '1.1.1'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 local imgui = require('native_ui')
@@ -41,7 +41,7 @@ local store = vana.settings.register({scope='character', changed=function(data)
 end, defaults={
     visible = true, craft = 'Cooking', query = '', by_ingredient = false,
     minimum = '', maximum = '', player_level = false, below = '', ahead = '5', have = false,
-    attempts = 1, source = 'All recipes', suggested = false, rankups = false, tangerine = false, font = '', skill_progress = {}, text_size = 100, book_scale = 0.7,
+    attempts = 1, source = 'All recipes', suggested = false, rankups = false, tangerine = false, font = 'Kalam', skill_progress = {}, text_size = 100, book_scale = 0.7,
     bags = {['0']=true, ['5']=true, ['6']=true, ['7']=true},
 }})
 local config = store.data
@@ -54,9 +54,9 @@ end
 local function font_dropdown()
     imgui.SetNextItemWidth(230)
     local current=book.font_name(config)
-    if imgui.BeginCombo('Font',current) then
+    if imgui.BeginCombo('Font',current=='Default' and 'System font' or current) then
         for _,option in ipairs(book.font_options) do
-            if imgui.Selectable(option.name,current==option.name) then
+            if imgui.Selectable(option.label or option.name,current==option.name) then
                 config.font=option.name
                 save()
             end
@@ -64,7 +64,7 @@ local function font_dropdown()
         imgui.EndCombo()
     end
     if current~='Default' and not book.selected_font(config) then
-        imgui.TextWrapped('Selected font unavailable; using the default font.')
+        imgui.TextWrapped('Selected font unavailable; using the system font.')
     end
 end
 local function input(label, key, width)
@@ -89,7 +89,14 @@ local function draw_rows(results, stored)
                         tostring(level), nq.name, nq.count, maximum == nil and '?' or tostring(maximum),
                         recipe.source_kind and ' | Custom' or '',
                         recipe.variant and (' | Using '..recipe.variant) or '', rankups.label(ranks), recipe.id)
-                    if imgui.CollapsingHeader(label) then
+                    local ready = maximum ~= nil and maximum >= 1
+                    local quick_plan, quick_reason
+                    if ready then quick_plan, quick_reason = batch:preview(recipe,1,stored) end
+                    local expanded, quick = book.recipe_header(recipe,label,ready,quick_plan ~= nil,quick_reason)
+                    if quick and quick_plan and not action then
+                        action = function() batch:start(recipe,1,config.bags); next_scan = 0 end
+                    end
+                    if expanded then
                         for _,entry in ipairs(ranks) do
                             imgui.TextWrapped(('Rank-up: %s (%s), skill %d-%d. Turn-in: %s.'):format(
                                 entry.rank,entry.craft,entry.minimum,entry.maximum,entry.requirements))
@@ -107,9 +114,14 @@ local function draw_rows(results, stored)
                             imgui.TextWrapped(('%s: %s x%d'):format(output.quality, output.name, output.count))
                         end
                         imgui.Separator()
+                        local required = filter.required(recipe)
                         for _, ingredient in ipairs(recipe.ingredients) do
-                            local owned = inventory and inventory[filter.normalize(ingredient.name)] or 0
+                            local key = filter.normalize(ingredient.name)
+                            local owned = inventory and inventory[key] or 0
+                            imgui.PushStyleColor(ImGuiCol_Text, owned >= required[key]
+                                and {0.12,0.32,0.12,1} or {0.48,0.10,0.08,1})
                             imgui.TextWrapped(('%s x%d | Have: %d'):format(ingredient.name, ingredient.count, owned))
+                            imgui.PopStyleColor()
                         end
                         imgui.TextDisabled('Key items and subcraft requirements are displayed, not checked.')
                         local plan, reason = batch:preview(recipe,config.attempts,stored)

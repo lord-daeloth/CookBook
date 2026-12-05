@@ -166,6 +166,68 @@ class BookTests(unittest.TestCase):
             events.d3d_present();assert(fonts==0 and pushes==0)
         """)
 
+    def test_bead_single_attempt_with_slider_six(self):
+        self.lua.execute("""
+            assert(cfg.font=='Kalam')
+            cfg.attempts=6
+            book.textures['bead-cooking']='bead-cooking'
+            local tables=0
+            ui.GetFrameHeight=function()return 28 end
+            ui.GetCursorScreenPos=function()return 10,20 end
+            ui.BeginTable=function()tables=tables+1;return true end
+            ui.EndTable=function()tables=tables-1 end
+            ui.CollapsingHeader=function()return false end
+            events.d3d_present();now=13;events.d3d_present()
+            local recipe
+            for _,r in ipairs(require('data.cooking').recipes)do
+                if r.outputs[1].name=='Roasted Corn' then recipe=r;break end
+            end
+            click='CraftOne##'..recipe.id;events.d3d_present()
+            assert(#sent==1 and tables==0 and depth==0 and cfg.attempts==6)
+            -- A second click while the synthesis is pending cannot queue another batch.
+            click='CraftOne##'..recipe.id;events.d3d_present();assert(#sent==1)
+            events.packet_in({id=0x06F,data=string.rep(string.char(0),36)})
+            now=30;events.d3d_present();now=40;events.d3d_present()
+            assert(#sent==1)
+        """)
+
+    def test_beads_hidden_without_materials_and_disabled_when_busy(self):
+        self.lua.execute("""
+            book.textures['bead-cooking']='bead-cooking'
+            ui.GetFrameHeight=function()return 28 end
+            ui.GetCursorScreenPos=function()return 10,20 end
+            ui.BeginTable=function()return true end
+            ui.CollapsingHeader=function()return false end
+            local buttons=0
+            ui.InvisibleButton=function()buttons=buttons+1;return true end
+            depth=1
+            local r={id='test',craft='Cooking'}
+            local expanded,clicked=book.recipe_header(r,'test',false,false)
+            assert(not expanded and not clicked and buttons==0)
+            expanded,clicked=book.recipe_header(r,'test',true,false,'Busy')
+            assert(not expanded and not clicked and buttons==1)
+            expanded,clicked=book.recipe_header(r,'test',true,true)
+            assert(not expanded and clicked and buttons==2)
+            depth=0
+        """)
+
+    def test_ingredient_ink_uses_selected_inventory(self):
+        self.lua.execute("""
+            local colors={};local green,red=false,false
+            ui.PushStyleColor=function(id,c)colors[#colors+1]={id=id,c=c} end
+            ui.PopStyleColor=function(n)for i=1,(n or 1)do table.remove(colors)end end
+            ui.TextWrapped=function(text)
+                if text:find(' | Have:',1,true) then
+                    local c=colors[#colors].c
+                    if text:find('Fire Crystal',1,true) then green=c[2]>c[1]
+                    elseif text:find('Millioncorn',1,true) then red=c[1]>c[2] end
+                end
+            end
+            package.loaded.game.inventory=function()return {firecrystal=12,millioncorn=0}end
+            events.d3d_present()
+            assert(green and red and #colors==0)
+        """)
+
     def test_font_selection_migration_and_fallback(self):
         self.lua.execute("""
             assert(book.font_name({tangerine=true})=='Tangerine Bold')
@@ -257,11 +319,11 @@ class BookTests(unittest.TestCase):
                 end}
             }end
             package.preload.d3d8=function()return {get_device=function()return 1 end}end
-            book.release();assert(book.prepare());assert(loads==33)
-            assert(book.prepare() and loads==33)
-            book.release();assert(releases==33)
-            fail_at=36;assert(not book.prepare());assert(releases==35 and book.failed)
-            assert(not book.prepare() and loads==36)
+            book.release();assert(book.prepare());assert(loads==41)
+            assert(book.prepare() and loads==41)
+            book.release();assert(releases==41)
+            fail_at=44;assert(not book.prepare());assert(releases==43 and book.failed)
+            assert(not book.prepare() and loads==44)
         ''')
 
     def test_clipped_pages_and_parent_balance(self):

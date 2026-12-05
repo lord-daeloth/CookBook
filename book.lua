@@ -2,7 +2,7 @@
 local imgui = require('native_ui')
 local M = {page=nil, offsets={}, textures={}, keep={}, scroll_requests={}}
 M.font_options = {
-    {name='Default'},
+    {name='Default',label='System font'},
     {name='Tangerine Bold',file='Tangerine-Bold.ttf'},
     {name='Kalam',file='Kalam-Regular.ttf'},
     {name='Great Vibes',file='GreatVibes-Regular.ttf'},
@@ -60,7 +60,10 @@ function M.prepare()
         for _,tab in ipairs(M.tabs) do
             names[#names+1] = tab[2]
             names[#names+1] = 'title-'..tab[2]
-            if tab[1]~='All crafts' and tab[1]~='Settings' then names[#names+1]='craft-'..tab[2] end
+            if tab[1]~='All crafts' and tab[1]~='Settings' then
+                names[#names+1]='craft-'..tab[2]
+                names[#names+1]='bead-'..tab[2]
+            end
         end
         for _,name in ipairs(names) do
             if not M.textures[name] then
@@ -121,6 +124,38 @@ function M.craft_button(recipe, enabled)
         imgui.BeginTooltip();imgui.TextUnformatted('Craft ('..recipe.craft..')');imgui.EndTooltip()
     end
     return clicked and enabled
+end
+
+-- Separate table cells keep the bead's hit area out of the disclosure header.
+-- Reserve its space even for recipes with missing ingredients, for aligned rows.
+function M.recipe_header(recipe,label,show,enabled,reason)
+    local texture=M.textures['bead-'..(recipe.craft or ''):lower()]
+    if not texture then return imgui.CollapsingHeader(label),false end
+    local expanded,clicked=false,false
+    local size=imgui.GetFrameHeight()
+    if imgui.BeginTable('recipe-row##'..recipe.id,2) then
+        imgui.TableSetupColumn('Recipe',8) -- WidthStretch
+        imgui.TableSetupColumn('Craft once',16,size) -- WidthFixed
+        imgui.TableNextRow()
+        imgui.TableSetColumnIndex(0)
+        expanded=imgui.CollapsingHeader(label)
+        imgui.TableSetColumnIndex(1)
+        if show then
+            local x,y=pair(imgui.GetCursorScreenPos())
+            clicked=imgui.InvisibleButton('CraftOne##'..recipe.id,{size,size}) and enabled
+            local hovered=imgui.IsItemHovered()
+            local tint=not enabled and 0x73FFFFFF or (hovered and 0xFFFFFFFF or 0xE6FFFFFF)
+            imgui.GetWindowDrawList():AddImage(texture,{x,y},{x+size,y+size},{0,0},{1,1},tint)
+            if hovered then
+                imgui.BeginTooltip()
+                imgui.TextUnformatted('Gather and craft once ('..recipe.craft..')')
+                if not enabled and reason then imgui.TextWrapped(reason) end
+                imgui.EndTooltip()
+            end
+        end
+        imgui.EndTable()
+    end
+    return expanded,clicked
 end
 
 local function color(name, value)

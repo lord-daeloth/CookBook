@@ -1,3 +1,9 @@
+# 1.1.1 — 2026-12-05
+
+- Added craft-specific beads beside recipes with a full set of ingredients. Each click auto-gathers and makes one attempt, independent of the batch slider.
+- Ingredient quantities use dark green ink when sufficient and dark red when short, counting selected portable storage and crystals.
+- New settings default to Kalam; the original font remains available as System font. Existing font choices are preserved.
+
 # 1.1.0 — 2026-12-02
 
 - Promoted the user-tested native VanaCore port to a stable release. Install under addons/vanacore/CookBook; the v1.0.0 Ashita release remains available separately.
