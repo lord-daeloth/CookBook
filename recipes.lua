@@ -1,6 +1,7 @@
 -- Build a browsing list without mutating the offline catalog or active batches.
 local M = {}
 local custom = require('data.catseye')
+local desynth = require('data.desynth')
 local cached_catalog, cached_keys, cached_list
 function M.list(catalog, stored)
     local result, keys = {}, {}
@@ -26,6 +27,7 @@ function M.list(catalog, stored)
     for _, data in pairs(catalog) do
         for _, recipe in ipairs(data.recipes) do result[#result+1] = recipe end
     end
+    for _, recipe in ipairs(desynth.recipes) do result[#result+1] = recipe end
     for _, recipe in ipairs(custom.recipes) do
         local wildcard
         for i, ingredient in ipairs(recipe.ingredients) do

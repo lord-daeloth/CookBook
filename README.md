@@ -2,10 +2,23 @@
 
 A native VanaCore offline recipe browser with 4,134 BG Wiki standard recipes across
 eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternatives).
+Also includes 225 desynthesis entries from FFXIclopedia,
+grouped into their existing craft pages (none are listed for Cooking).
+
+Use the **Desynthesis** dropdown to include all recipes, show only desynth, or hide
+desynth. Rows name the item being dismantled and use dedicated desynth buttons.
+The listed output is the typical result, not a guarantee; expanded recipes show
+possible NQ/HQ results and preserve unknown or unverified source information.
+Searching finds either the item dismantled or its possible outputs. The existing
+one-attempt bead and 1–6 attempt batch limits also apply to desynthesis.
+
+Desynthesis source: [FFXIclopedia contributors](https://ffxiclopedia.fandom.com/wiki/Desynthesis).
+The reproducible importer is `tools/import_desynth.py`; row text and source hash
+are retained in `data/desynth.json`. Conflicting source entries remain labeled.
 
 ![CookBook showing Woodworking recipes and crafting controls](docs/cookbook-screenshot.png)
 
-| Craft | Recipes |
+| Craft | Standard recipes |
 | --- | ---: |
 | Cooking | 516 |
 | Alchemy | 560 |
@@ -19,7 +32,9 @@ eight crafts, plus 98 CatsEyeXI custom recipe entries (95 recipes with alternati
 All crafts support searching, skill filters, ingredient counts, gathering and the
 bounded Craft button. Key items/subcraft requirements are displayed, not validated.
 
-## Version 1.1.1
+## Version 1.2.0
+
+- 225 desynthesis recipes, dedicated buttons, and show/hide filtering.
 
 - One-attempt craft beads beside recipes with all ingredients, plus green/red ingredient counts.
 - Kalam as the initial font, with the original System font still available.
@@ -30,13 +45,13 @@ bounded Craft button. Key items/subcraft requirements are displayed, not validat
 - Fractional skill tracking, including manual crafting while the window is hidden.
 - Up to six craft attempts per click, with automatic ingredient gathering from portable bags.
 
-[Download v1.1.1](https://github.com/lord-daeloth/CookBook/releases/tag/v1.1.1).
+[Download v1.2.0](https://github.com/lord-daeloth/CookBook/releases/tag/v1.2.0).
 This version requires native VanaCore. The [v1.0.0 release](https://github.com/lord-daeloth/CookBook/releases/tag/v1.0.0)
 remains available for Ashita v4.
 
 ## Install and use
 
-Download `CookBook-Vanacore-1.1.1.zip` from the release above. Extract its `CookBook`
+Download `CookBook-Vanacore-1.2.0.zip` from the release above. Extract its `CookBook`
 folder into **`VanaCore/addons/vanacore/`** (not `addons/ashita`).
 Unload the Ashita version first and relocate its folder outside addon search paths
 before loading the native version; both use the CookBook name and `/cb` command.

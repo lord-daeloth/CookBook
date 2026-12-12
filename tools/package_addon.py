@@ -10,6 +10,7 @@ FILES = ('CookBook.lua', 'native_ui.lua', 'book.lua', 'craft.lua', 'batch.lua', 
 FILES += tuple('images/'+name+'.png' for name in ('bottom','top','all','settings','close','arrow-up','arrow-down') + CRAFTS)
 FILES += tuple('images/craft-'+craft+'.png' for craft in CRAFTS)
 FILES += tuple('images/bead-'+craft+'.png' for craft in CRAFTS)
+FILES += ('data/desynth.lua', 'images/bead-desynth.png', 'images/craft-desynth.png')
 FILES += tuple('images/title-'+name+'.png' for name in CRAFTS+('all','settings'))
 FILES += tuple('fonts/'+name for name in ('Tangerine-Bold.ttf','OFL-Tangerine.txt','Kalam-Regular.ttf','OFL-kalam.txt','GreatVibes-Regular.ttf','OFL-greatvibes.txt','Lora[wght].ttf','OFL-lora.txt','CormorantGaramond[wght].ttf','OFL-cormorantgaramond.txt','SOURCES.txt'))
 

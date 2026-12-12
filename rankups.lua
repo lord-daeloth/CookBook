@@ -9,6 +9,7 @@ end
 -- Only matching outputs qualify; using a test item as an ingredient does not.
 function M.for_recipe(recipe, craft)
     local matches = {}
+    if recipe.desynth then return matches end
     for _, entry in ipairs(entries) do
         if (not craft or craft == 'All crafts' or craft == entry.craft)
             and (recipe.craft == entry.craft or (recipe.skills and recipe.skills[entry.craft])) then

@@ -65,10 +65,10 @@ class CustomTests(unittest.TestCase):
 
     def test_source_and_multiskill_filters(self):
         self.lua.execute('''local all=browser.list(catalog,nil)
-            assert(#all==4232)
+            assert(#all==4457)
             assert(#f.select(all,opts)==98)
-            opts.source='Standard';assert(#f.select(all,opts)==4134)
-            opts.source='All recipes';assert(#f.select(all,opts)==4232)
+            opts.source='Standard';assert(#f.select(all,opts)==4359)
+            opts.source='All recipes';assert(#f.select(all,opts)==4457)
             opts.query='Fjoturangon';opts.source='CatsEyeXI custom'
             opts.craft='Smithing';opts.minimum='40';opts.maximum='40'
             assert(#f.select(all,opts)==1)

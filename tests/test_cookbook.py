@@ -154,7 +154,7 @@ class CookBookTests(unittest.TestCase):
             require('CookBook');events.d3d_present();assert(children==0 and windows==0)
             assert(test_config.bags['1']==nil)
             for _,size in ipairs({160,75,100}) do test_config.text_size=size;events.d3d_present() end
-            test_config.source='Standard'
+            test_config.source='Standard';test_config.desynth='Hide desynth'
             for craft,data in pairs(require('data.catalog')) do
                 test_config.craft=craft;local before=recipes_drawn;events.d3d_present()
                 assert(recipes_drawn-before==#data.recipes)

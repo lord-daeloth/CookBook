@@ -1,0 +1,104 @@
+"""Import every recipe row from a saved FFXIclopedia Desynthesis page."""
+import argparse
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+from bs4 import BeautifulSoup
+from import_cooking import lua, text
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = 'https://ffxiclopedia.fandom.com/wiki/Desynthesis'
+CRAFTS = {'Alchemy', 'Smithing', 'Bonecraft', 'Goldsmithing', 'Leathercraft', 'Clothcraft', 'Woodworking'}
+
+def output(value, quality):
+    raw = value
+    value = value.replace('(unverified)', '').strip()
+    match = re.fullmatch(r'(.+?)\s*x\s*(\d+|\?)', value)
+    name, count = match.groups() if match else (value, '1')
+    result = {'name': 'Unknown' if re.fullmatch(r'\?+', name) else name.strip(), 'quality': quality}
+    if count == '?' or result['name'] == 'Unknown':
+        result['count_label'] = '?'
+    else:
+        result['count'] = int(count)
+    if '(unverified)' in raw:
+        result['note'] = 'unverified in source'
+    return result
+
+def parse(html):
+    soup = BeautifulSoup(html, 'html.parser')
+    recipes, counts = [], Counter()
+    for table in soup.find_all('table'):
+        rows = table.find_all('tr')
+        if not rows or [text(c) for c in rows[0].find_all(['th','td'], recursive=False)] != ['Item','Crystal','Ingredients','HQ','Cap']:
+            continue
+        heading = table.find_previous(['h2','h3'])
+        craft = text(heading).split(' [')[0]
+        if craft not in CRAFTS:
+            raise ValueError('Unknown craft section: '+craft)
+        for row in rows[1:]:
+            cells = row.find_all('td', recursive=False)
+            if len(cells) != 5:
+                raise ValueError('Expected five cells: '+text(row))
+            source = [text(c) for c in cells]
+            counts[craft] += 1
+            extra = [text(dl) for dl in cells[0].find_all('dl')]
+            for dl in cells[0].find_all('dl'):
+                dl.decompose()
+            nq = output(text(cells[0]), 'NQ')
+            if 'count' not in nq:
+                raise ValueError('Unknown primary output: '+str(source))
+            crystal, ingredient, cap = source[1], source[2], source[4]
+            if crystal not in {'Lightning','Wind','Fire','Water'} or not ingredient:
+                raise ValueError('Invalid ingredients: '+str(source))
+            if not re.fullmatch(r'\d+|\?+',cap):
+                raise ValueError('Invalid cap: '+cap)
+            outputs = [nq]
+            seen = set()
+            warning = []
+            for quality, value in re.findall(r'(HQ[123]):\s*(.*?)(?=HQ[123]:|$)',source[3]):
+                result = output(value.strip(),quality)
+                if quality in seen:
+                    result['note'] = 'duplicate HQ label in source'
+                    warning.append('Source repeats an HQ label; quality assignments are uncertain.')
+                seen.add(quality)
+                outputs.append(result)
+            if source[3] and not seen:
+                raise ValueError('Unparsed HQ results: '+source[3])
+            recipe = {'craft':craft, 'desynth':1, 'level':int(cap) if cap.isdigit() else -1,
+                'level_max':int(cap) if cap.isdigit() else -1, 'level_label':cap if cap.isdigit() else 'Unknown',
+                'outputs':outputs, 'ingredients':[{'name':crystal+' Crystal','count':1},{'name':ingredient,'count':1}],
+                'requirements':f'Main Craft: {craft} - ({cap}). Desynthesis: {ingredient}.',
+                'source_url':URL, 'source_row':source}
+            if extra:
+                recipe['requirements'] += ' Additional source requirements: '+'; '.join(extra)+'.'
+            if warning:
+                recipe['warning'] = ' '.join(warning)
+            recipe['id'] = 'desynth-'+hashlib.sha256(json.dumps(recipe,sort_keys=True).encode()).hexdigest()[:12]
+            recipes.append(recipe)
+    if set(counts) != CRAFTS:
+        raise ValueError('Missing craft tables: '+str(CRAFTS-set(counts)))
+    groups = defaultdict(list)
+    for recipe in recipes:
+        groups[tuple(x['name'] for x in recipe['ingredients'])].append(recipe)
+    for group in groups.values():
+        if len(group)>1:
+            for recipe in group:
+                recipe['warning'] = (recipe.get('warning','')+' Source lists multiple entries for these same ingredients; craft assignment or possible results may differ.').strip()
+    return recipes, dict(counts)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('html',type=Path)
+    args = parser.parse_args()
+    raw = args.html.read_bytes()
+    recipes, counts = parse(raw)
+    data = {'source_url':URL,'source_sha256':hashlib.sha256(raw).hexdigest(),
+            'recipe_count':len(recipes),'section_rows':counts,'recipes':recipes}
+    (ROOT/'data/desynth.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (ROOT/'data/desynth.lua').write_text('-- Generated by tools/import_desynth.py; provenance in desynth.json.\nreturn '+lua(data)+'\n',encoding='utf-8')
+    print(f'Imported {len(recipes)} desynthesis recipes: {counts}')
+
+if __name__ == '__main__':
+    main()

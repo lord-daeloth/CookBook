@@ -76,12 +76,16 @@ function M.select(recipes, options, skill, inventory)
         local source_match = not options.source or options.source == 'All recipes'
             or options.source == (recipe.source_kind or 'Standard')
         local suggested_match = not options.suggested or leveling.suggested(recipe, options.craft)
-        if craft_match and source_match and level_match and suggested_match
+        local desynth_match = (options.desynth ~= 'Desynth only' or recipe.desynth)
+            and (options.desynth ~= 'Hide desynth' or not recipe.desynth)
+        if craft_match and source_match and level_match and suggested_match and desynth_match
             and (not options.rankups or #rankups.for_recipe(recipe, options.craft)>0) then
             local matches = query == ''
             for _, entry in ipairs(options.by_ingredient and recipe.ingredients or recipe.outputs) do
                 if entry.name:lower():find(query, 1, true) then matches = true end
             end
+            if recipe.desynth and not options.by_ingredient
+                and recipe.ingredients[2].name:lower():find(query,1,true) then matches = true end
             if matches and (not options.have or M.have(recipe, inventory)) then result[#result + 1] = recipe end
         end
     end

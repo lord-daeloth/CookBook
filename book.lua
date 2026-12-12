@@ -56,7 +56,7 @@ function M.prepare()
         pcall(ffi.cdef, 'long __stdcall D3DXCreateTextureFromFileA(void* device, const char* file, void** texture);')
         local device = vana.ashita.object('device')
         if not device then return end
-        local names = {'bottom', 'top', 'close', 'arrow-up', 'arrow-down'}
+        local names = {'bottom', 'top', 'close', 'arrow-up', 'arrow-down', 'bead-desynth', 'craft-desynth'}
         for _,tab in ipairs(M.tabs) do
             names[#names+1] = tab[2]
             names[#names+1] = 'title-'..tab[2]
@@ -105,7 +105,7 @@ end
 -- Flow-layout button: uses the recipe's main craft even in All crafts view.
 function M.craft_button(recipe, enabled)
     local id='Craft##'..recipe.id
-    local texture=M.textures['craft-'..(recipe.craft or ''):lower()]
+    local texture=M.textures['craft-'..(recipe.desynth and 'desynth' or (recipe.craft or ''):lower())]
     if not texture then
         if not enabled then imgui.PushStyleVar(ImGuiStyleVar_Alpha,0.45) end
         local clicked=imgui.Button(id)
@@ -121,7 +121,7 @@ function M.craft_button(recipe, enabled)
     local tint=not enabled and 0x73FFFFFF or (hovered and 0xFFFFFFFF or 0xE6FFFFFF)
     imgui.GetWindowDrawList():AddImage(texture,{x,y},{x+width,y+height},{0,0},{1,1},tint)
     if hovered then
-        imgui.BeginTooltip();imgui.TextUnformatted('Craft ('..recipe.craft..')');imgui.EndTooltip()
+        imgui.BeginTooltip();imgui.TextUnformatted((recipe.desynth and 'Desynth' or 'Craft')..' ('..recipe.craft..')');imgui.EndTooltip()
     end
     return clicked and enabled
 end
@@ -129,7 +129,7 @@ end
 -- Separate table cells keep the bead's hit area out of the disclosure header.
 -- Reserve its space even for recipes with missing ingredients, for aligned rows.
 function M.recipe_header(recipe,label,show,enabled,reason)
-    local texture=M.textures['bead-'..(recipe.craft or ''):lower()]
+    local texture=M.textures['bead-'..(recipe.desynth and 'desynth' or (recipe.craft or ''):lower())]
     if not texture then return imgui.CollapsingHeader(label),false end
     local expanded,clicked=false,false
     local size=imgui.GetFrameHeight()
@@ -148,7 +148,7 @@ function M.recipe_header(recipe,label,show,enabled,reason)
             imgui.GetWindowDrawList():AddImage(texture,{x,y},{x+size,y+size},{0,0},{1,1},tint)
             if hovered then
                 imgui.BeginTooltip()
-                imgui.TextUnformatted('Gather and craft once ('..recipe.craft..')')
+                imgui.TextUnformatted('Gather and '..(recipe.desynth and 'desynth' or 'craft')..' once ('..recipe.craft..')')
                 if not enabled and reason then imgui.TextWrapped(reason) end
                 imgui.EndTooltip()
             end

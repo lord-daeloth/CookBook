@@ -89,7 +89,7 @@ class LevelingTests(unittest.TestCase):
             assert(l.notes({id='unknown'},'All crafts')=='')
             assert(l.notes({id='unknown',notes='Keep 100% of materials'},'All crafts'):find('100%%'))
             opts.player_level=false;opts.have=false;opts.query='';opts.craft='All crafts';opts.suggested=false
-            assert(#f.select(all,opts)==4134)
+            assert(#f.select(all,opts)==4359)
         ''')
 
 if __name__=='__main__':unittest.main()

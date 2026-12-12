@@ -1,3 +1,9 @@
+Desynthesis recipe data is adapted from FFXIclopedia contributors:
+https://ffxiclopedia.fandom.com/wiki/Desynthesis
+The saved source page identifies community content as CC-BY-SA.
+Normalized recipe rows and source hash are retained in data/desynth.json in the
+source repository; runtime data is in data/desynth.lua.
+
 CookBook bundles the unmodified Tangerine Bold font by Toshi Omagari.
 Copyright (c) 2010, Toshi Omagari (tosche@mac.com).
 Licensed under the SIL Open Font License 1.1; full license: fonts/OFL-Tangerine.txt.

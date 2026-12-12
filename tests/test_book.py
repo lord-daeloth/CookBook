@@ -153,6 +153,28 @@ class BookTests(unittest.TestCase):
             end
         """)
 
+    def test_desynth_artwork_and_possible_results(self):
+        self.lua.execute("""
+            cfg.craft='Woodworking';cfg.query='Flute';cfg.desynth='Desynth only'
+            book.textures['craft-desynth']='craft-desynth'
+            book.textures['bead-desynth']='bead-desynth'
+            ui.GetContentRegionAvail=function()return 400,400 end
+            ui.GetCursorScreenPos=function()return 10,20 end
+            ui.GetFrameHeight=function()return 28 end
+            ui.BeginTable=function()return true end
+            local header,notice
+            ui.CollapsingHeader=function(label)header=label;return true end
+            ui.TextWrapped=function(text)
+                if text:find('Possible results:',1,true) then notice=text end
+            end
+            package.loaded.game.inventory=function()return {lightngcrystal=1,flute=1}end
+            events.d3d_present()
+            assert(header:find('Desynth: Flute',1,true))
+            assert(notice:find('not a guarantee',1,true))
+            local seen={};for _,name in ipairs(draws)do seen[name]=true end
+            assert(seen['craft-desynth'] and seen['bead-desynth'])
+        """)
+
     def test_global_tangerine_font_balanced_when_collapsed_and_disabled(self):
         self.lua.execute("""
             book.title_font={};book.font_attempted=true;cfg.font='Tangerine Bold'
@@ -319,11 +341,11 @@ class BookTests(unittest.TestCase):
                 end}
             }end
             package.preload.d3d8=function()return {get_device=function()return 1 end}end
-            book.release();assert(book.prepare());assert(loads==41)
-            assert(book.prepare() and loads==41)
-            book.release();assert(releases==41)
-            fail_at=44;assert(not book.prepare());assert(releases==43 and book.failed)
-            assert(not book.prepare() and loads==44)
+            book.release();assert(book.prepare());assert(loads==43)
+            assert(book.prepare() and loads==43)
+            book.release();assert(releases==43)
+            fail_at=46;assert(not book.prepare());assert(releases==45 and book.failed)
+            assert(not book.prepare() and loads==46)
         ''')
 
     def test_clipped_pages_and_parent_balance(self):

@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '1.1.1'
+addon.version = '1.2.0'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 local imgui = require('native_ui')
@@ -41,7 +41,7 @@ local store = vana.settings.register({scope='character', changed=function(data)
 end, defaults={
     visible = true, craft = 'Cooking', query = '', by_ingredient = false,
     minimum = '', maximum = '', player_level = false, below = '', ahead = '5', have = false,
-    attempts = 1, source = 'All recipes', suggested = false, rankups = false, tangerine = false, font = 'Kalam', skill_progress = {}, text_size = 100, book_scale = 0.7,
+    attempts = 1, source = 'All recipes', desynth = 'All recipes', suggested = false, rankups = false, tangerine = false, font = 'Kalam', skill_progress = {}, text_size = 100, book_scale = 0.7,
     bags = {['0']=true, ['5']=true, ['6']=true, ['7']=true},
 }})
 local config = store.data
@@ -77,6 +77,15 @@ local function input(label, key, width)
     if color then imgui.PopStyleColor() end
     if changed then config[key] = value[1]; save() end
 end
+local function desynth_dropdown()
+    imgui.SetNextItemWidth(180)
+    if imgui.BeginCombo('Desynthesis',config.desynth or 'All recipes') then
+        for _,mode in ipairs({'All recipes','Desynth only','Hide desynth'}) do
+            if imgui.Selectable(mode,config.desynth==mode) then config.desynth=mode;save() end
+        end
+        imgui.EndCombo()
+    end
+end
 local function draw_rows(results, stored)
     local action
                 for _, recipe in ipairs(results) do
@@ -89,6 +98,10 @@ local function draw_rows(results, stored)
                         tostring(level), nq.name, nq.count, maximum == nil and '?' or tostring(maximum),
                         recipe.source_kind and ' | Custom' or '',
                         recipe.variant and (' | Using '..recipe.variant) or '', rankups.label(ranks), recipe.id)
+                    if recipe.desynth then
+                        label = ('Lv. %s | Desynth: %s | %s max###%s'):format(
+                            tostring(level),recipe.ingredients[2].name,maximum == nil and '?' or tostring(maximum),recipe.id)
+                    end
                     local ready = maximum ~= nil and maximum >= 1
                     local quick_plan, quick_reason
                     if ready then quick_plan, quick_reason = batch:preview(recipe,1,stored) end
@@ -110,8 +123,12 @@ local function draw_rows(results, stored)
                         if recipe.ingredients[2] and recipe.ingredients[2].name == 'Any Coffer Key' then
                             imgui.TextWrapped('Carry a coffer key in a selected bag to show its craftable variant.')
                         end
+                        if recipe.desynth then
+                            imgui.TextWrapped('Possible results: the listed NQ output is the typical result, not a guarantee. Desynthesis may return other materials; listed HQ results are alternatives, not additional rewards.')
+                        end
                         for _, output in ipairs(recipe.outputs) do
-                            imgui.TextWrapped(('%s: %s x%d'):format(output.quality, output.name, output.count))
+                            imgui.TextWrapped(('%s: %s x%s%s'):format(output.quality, output.name,
+                                output.count_label or tostring(output.count),output.note and (' ('..output.note..')') or ''))
                         end
                         imgui.Separator()
                         local required = filter.required(recipe)
@@ -186,6 +203,7 @@ local function draw_book(skill, stored)
                     if low then imgui.Text(('Showing levels %d-%d'):format(low,high)) end
                 end
                 checkbox('Have ingredients','have')
+                desynth_dropdown()
                 checkbox('Suggested leveling recipes','suggested')
                 checkbox('Rank-up recipes only','rankups')
                 local attempts={math.max(1,math.min(6,math.floor(tonumber(config.attempts) or 1)))}
@@ -285,6 +303,7 @@ local function draw()
         if imgui.SliderInt('Text size (%)', size, 75, 160) then config.text_size = size[1]; save() end
         font_dropdown()
         checkbox('Have ingredients (including crystal)', 'have')
+        desynth_dropdown()
         checkbox('Suggested leveling recipes', 'suggested')
         checkbox('Rank-up recipes only', 'rankups')
         local attempts={math.max(1,math.min(6,math.floor(tonumber(config.attempts) or 1)))}
@@ -324,7 +343,7 @@ local function draw()
                 if #results == 0 then imgui.TextWrapped('No recipes match. Try widening levels, clearing search, or disabling Have ingredients / Suggested leveling recipes / Rank-up recipes only.') end
             end
             imgui.EndChild()
-            imgui.TextWrapped('Source: BG Wiki craft pages and CatsEyeXI Systems/Synthesis (saved pages).')
+            imgui.TextWrapped('Source: BG Wiki craft pages, CatsEyeXI Systems/Synthesis, and FFXIclopedia Desynthesis (saved pages).')
             if config.craft == 'All crafts' then imgui.TextWrapped('All crafts: level filters match any listed skill requirement; row level is the first listed skill.') end
             imgui.TextWrapped('Uncertain levels use their lower bound; unknown levels appear only with both level boxes blank.')
         end

@@ -1,3 +1,10 @@
+# 1.2.0 — 2026-12-11
+
+- Added 225 desynthesis entries from the saved FFXIclopedia page, grouped into seven crafts (the source has no Cooking section).
+- Added All recipes / Desynth only / Hide desynth filtering and desynth-specific craft/bead artwork.
+- Desynth rows identify the item consumed; expanded recipes describe possible results, preserving unknown quantities and source uncertainties.
+- Desynthesis uses the existing bounded crafting and auto-gather flow. It is excluded from rank-up and suggested leveling matches.
+
 # 1.1.1 — 2026-12-05
 
 - Added craft-specific beads beside recipes with a full set of ingredients. Each click auto-gathers and makes one attempt, independent of the batch slider.
