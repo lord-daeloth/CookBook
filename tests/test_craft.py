@@ -108,6 +108,27 @@ class CraftTests(unittest.TestCase):
             assert(not require('data.craft_order')['bf52dcf8fd21'])
         ''')
 
+    def test_demon_arrow_short_names_and_portable_storage(self):
+        self.run_lua('''local arrow
+            for _,r in ipairs(require('data.woodworking').recipes) do
+                if r.outputs[1].name=='Demon Arrow' then arrow=r end
+            end
+            local f=require('filter')
+            local items={slot(1,4099,12,'Earth Crystal'),slot(2,705,12,'Arrowwood Lbr.'),
+                slot(3,1254,4,'Blk. Chc. Fltchg.'),slot(4,1251,6,'Demon Arrowhd.')}
+            local counts={}
+            for _,s in ipairs(items) do
+                s.stack=99
+                counts[f.normalize(s.names[1])]=s.count
+            end
+            assert(f.max_sets(arrow,counts)==4)
+            local stored={inventory={free=8,slots={items[1],items[2]}},bags={[5]={slots={items[3],items[4]}}}}
+            assert(require('gather').plan(arrow,stored,4))
+            assert(craft.plan(arrow,{free=8,slots=items}))
+            items[3].names={'Chocobo Fltchg.'}
+            assert(not craft.plan(arrow,{free=8,slots=items}))
+        ''')
+
     def test_tortilla_short_flour_name_crafting_and_gathering(self):
         self.run_lua('''local recipe
             for _,r in ipairs(require('data.cooking').recipes) do

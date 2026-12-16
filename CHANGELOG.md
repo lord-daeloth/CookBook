@@ -1,3 +1,8 @@
+# 1.2.1 — 2026-12-15
+
+- Added 55 verified item mappings for inventory counts, auto-gather, and crafting. Demon Arrow now recognizes Blk. Chc. Fltchg. and Demon Arrowhd.
+- Updated the book artwork in `images/top.png`.
+
 # 1.2.0 — 2026-12-11
 
 - Added 225 desynthesis entries from the saved FFXIclopedia page, grouped into seven crafts (the source has no Cooking section).

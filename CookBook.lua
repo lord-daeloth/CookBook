@@ -1,6 +1,6 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '1.2.0'
+addon.version = '1.2.1'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 local imgui = require('native_ui')

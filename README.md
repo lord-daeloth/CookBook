@@ -32,7 +32,9 @@ are retained in `data/desynth.json`. Conflicting source entries remain labeled.
 All crafts support searching, skill filters, ingredient counts, gathering and the
 bounded Craft button. Key items/subcraft requirements are displayed, not validated.
 
-## Version 1.2.0
+## Version 1.2.1
+
+- Improved ingredient matching for Demon Arrow and other recipes, and refreshed the book artwork.
 
 - 225 desynthesis recipes, dedicated buttons, and show/hide filtering.
 
@@ -45,13 +47,13 @@ bounded Craft button. Key items/subcraft requirements are displayed, not validat
 - Fractional skill tracking, including manual crafting while the window is hidden.
 - Up to six craft attempts per click, with automatic ingredient gathering from portable bags.
 
-[Download v1.2.0](https://github.com/lord-daeloth/CookBook/releases/tag/v1.2.0).
+[Download v1.2.1](https://github.com/lord-daeloth/CookBook/releases/tag/v1.2.1).
 This version requires native VanaCore. The [v1.0.0 release](https://github.com/lord-daeloth/CookBook/releases/tag/v1.0.0)
 remains available for Ashita v4.
 
 ## Install and use
 
-Download `CookBook-Vanacore-1.2.0.zip` from the release above. Extract its `CookBook`
+Download `CookBook-Vanacore-1.2.1.zip` from the release above. Extract its `CookBook`
 folder into **`VanaCore/addons/vanacore/`** (not `addons/ashita`).
 Unload the Ashita version first and relocate its folder outside addon search paths
 before loading the native version; both use the CookBook name and `/cb` command.
