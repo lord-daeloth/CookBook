@@ -12,6 +12,8 @@ end
 function M.new(env,crafting,gathering)
     local self={active=nil,message=''}
     function self:preview(recipe,requested,snapshot)
+        local missing = env.requirement and env.requirement(recipe)
+        if missing then return nil,missing end
         if not valid(requested) then return nil,'Choose between 1 and 6 attempts.' end
         if self.active then return nil,'A crafting batch is already running.' end
         if gathering:busy() then return nil,'Waiting for gathering to settle...' end
@@ -52,6 +54,8 @@ function M.new(env,crafting,gathering)
     end
     function self:update()
         local a=self.active;if not a then return end
+        local missing = env.requirement and env.requirement(a.recipe)
+        if missing then self:cancel('Batch stopped: '..missing);return end
         local c=env.context();local anchor=a.anchor
         if not c or c.id~=anchor.id or c.zone~=anchor.zone
             or c.x~=anchor.x or c.y~=anchor.y or c.z~=anchor.z then

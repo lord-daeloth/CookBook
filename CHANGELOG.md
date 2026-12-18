@@ -1,3 +1,10 @@
+# 1.2.2 — 2026-12-17
+
+- CookBook checks 48 key items across 571 recipes before gathering or crafting.
+- The Craft button and quick-craft bead stay disabled while key item data loads or a required key item is missing. Expand the recipe to see why.
+- For example, Lauan Lumber x3 requires Lumberjack. The single-log recipe remains available without it.
+- Ingredient counts still reflect materials alone. Subcraft levels remain unchecked.
+
 # 1.2.1 — 2026-12-15
 
 - Added 55 verified item mappings for inventory counts, auto-gather, and crafting. Demon Arrow now recognizes Blk. Chc. Fltchg. and Demon Arrowhd.

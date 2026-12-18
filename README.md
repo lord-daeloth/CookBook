@@ -30,9 +30,13 @@ are retained in `data/desynth.json`. Conflicting source entries remain labeled.
 | Woodworking | 506 |
 
 All crafts support searching, skill filters, ingredient counts, gathering and the
-bounded Craft button. Key items/subcraft requirements are displayed, not validated.
+bounded Craft button. Both the Craft button and quick-craft bead check the listed
+key item before gathering. Missing or unavailable key item data disables both
+controls. Expand the recipe to see the reason. Subcraft levels are not checked.
 
-## Version 1.2.1
+## Version 1.2.2
+
+- Checks 48 crafting key items across 571 recipes before gathering or crafting.
 
 - Improved ingredient matching for Demon Arrow and other recipes, and refreshed the book artwork.
 
@@ -47,13 +51,13 @@ bounded Craft button. Key items/subcraft requirements are displayed, not validat
 - Fractional skill tracking, including manual crafting while the window is hidden.
 - Up to six craft attempts per click, with automatic ingredient gathering from portable bags.
 
-[Download v1.2.1](https://github.com/lord-daeloth/CookBook/releases/tag/v1.2.1).
+[Download v1.2.2](https://github.com/lord-daeloth/CookBook/releases/tag/v1.2.2).
 This version requires native VanaCore. The [v1.0.0 release](https://github.com/lord-daeloth/CookBook/releases/tag/v1.0.0)
 remains available for Ashita v4.
 
 ## Install and use
 
-Download `CookBook-Vanacore-1.2.1.zip` from the release above. Extract its `CookBook`
+Download `CookBook-Vanacore-1.2.2.zip` from the release above. Extract its `CookBook`
 folder into **`VanaCore/addons/vanacore/`** (not `addons/ashita`).
 Unload the Ashita version first and relocate its folder outside addon search paths
 before loading the native version; both use the CookBook name and `/cb` command.
@@ -112,8 +116,8 @@ and Locker entirely, including old saved selections. No browsing, gathering or
 crafting scan uses those bags. Items must be in Inventory before synthesis. Temporary
 items, wardrobes, delivery boxes and other characters are not scanned. Item names
 are matched against English short and singular resource names; unmatched wiki names
-conservatively count as missing. Key items, subcrafts and access restrictions are
-displayed but not validated.
+conservatively count as missing. The max count and Have ingredients filter reflect
+materials only. Key items are checked separately when enabling crafting.
 
 ## Craft: 1–6 attempts with auto-gather (0.5.0)
 
@@ -154,7 +158,7 @@ bounded batch continues if the window is hidden. Reloading/unloading discards th
 batch; it never resumes automatically. Results remain in the game's normal log.
 
 This version does not open clusters, select HQ
-crystals, or verify key items/subcrafts. Recipes are wiki-sourced and the server
+crystals, or verify subcrafts. Recipes are wiki-sourced and the server
 decides whether a synthesis is valid. Packet behavior is covered by offline tests;
 actual synthesis still needs in-game testing. Start with a familiar inexpensive
 recipe such as Roasted Corn (Fire Crystal + Millioncorn).

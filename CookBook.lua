@@ -1,12 +1,14 @@
 addon.name = 'CookBook'
 addon.author = 'Daeloth'
-addon.version = '1.2.1'
+addon.version = '1.2.2'
 addon.desc = 'Offline crafting recipe browser with ingredient and skill filters.'
 
 local imgui = require('native_ui')
 local filter = require('filter')
 local rankups = require('rankups')
 local game = require('game')
+local key_items = require('key_items')
+local owned_keys
 local book = require('book')
 local skill_progress=require('skill_progress').new()
 local skill_packets={}
@@ -15,6 +17,7 @@ local crafting = require('craft').new({now=os.time, context=game.craft_context,
 local gathering = require('gather').new({now=os.time,context=game.craft_context,
     snapshot=game.gather_inventory,send=game.send_move,blocked=function()return crafting:reason()end})
 local batch = require('batch').new({now=os.time,context=game.craft_context,
+    requirement=function(recipe) return key_items.reason(recipe,owned_keys) end,
     stored=game.gather_inventory,inventory=game.craft_inventory,complete=game.batch_complete},crafting,gathering)
 local catalog = require('data.catalog')
 local recipes = require('recipes')
@@ -34,6 +37,7 @@ local function normalize_settings(data)
 end
 local store = vana.settings.register({scope='character', changed=function(data)
     normalize_settings(data)
+    owned_keys=nil
     skill_progress:reset();skill_packets={}
     inventory=nil; next_scan=0
     batch:cancel('Batch stopped: character settings changed.')
@@ -140,7 +144,7 @@ local function draw_rows(results, stored)
                             imgui.TextWrapped(('%s x%d | Have: %d'):format(ingredient.name, ingredient.count, owned))
                             imgui.PopStyleColor()
                         end
-                        imgui.TextDisabled('Key items and subcraft requirements are displayed, not checked.')
+                        imgui.TextDisabled('Subcraft levels are not checked.')
                         local plan, reason = batch:preview(recipe,config.attempts,stored)
                         local clicked = book.craft_button(recipe, plan ~= nil)
                         if clicked and plan and not action then
@@ -228,7 +232,7 @@ local function draw_book(skill, stored)
                 imgui.TextWrapped('Choose a bookmark to browse a craft. The checklist bookmark includes all crafts. Hover a ribbon to see its name.')
                 imgui.TextWrapped('Expand a recipe to see its ingredients and crafting buttons. Max means complete synthesis sets, including crystals, across your selected bags.')
                 imgui.TextWrapped('Craft gathers the ingredients for up to six attempts. Each click starts one bounded batch; it never refills or extends itself.')
-                imgui.TextWrapped('Key items and subcraft requirements are shown but are not checked automatically.')
+                imgui.TextWrapped('Craft and bead buttons require the listed key item. Subcraft levels are not checked.')
                 imgui.TextWrapped('/cb shows or hides the book. /cb stop cancels a running batch. Close hides the book without cancelling a batch.')
                 imgui.Separator()
                 imgui.TextWrapped('Recipes: BG Wiki and CatsEyeXI Systems/Synthesis. Suggested leveling recipes: CatsEyeXI Crafting Guide.')
@@ -372,6 +376,7 @@ local resume_after = 0
 local queued_result = nil
 local unavailable = false
 local function suspend()
+    owned_keys=nil
     skill_progress:reset();skill_packets={}
     batch:cancel('Batch stopped: player/zone unavailable.')
     if gathering.active then gathering:stop('Gathering stopped: player/zone unavailable. Sent transfers may still finish.') end
@@ -388,6 +393,7 @@ vana.events.on('present', function()
         return
     end
     unavailable = false
+    if config.visible or batch.active then owned_keys=key_items.read() end
     local player_context=game.craft_context()
     local progress_changed=false
     for _,data in ipairs(skill_packets) do

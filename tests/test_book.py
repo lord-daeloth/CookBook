@@ -76,6 +76,41 @@ class BookTests(unittest.TestCase):
             click='bookmark##cooking';events.d3d_present();assert(book.page==nil and cfg.craft=='Cooking')
         ''')
 
+    def test_lumberjack_gates_both_controls_before_gathering(self):
+        self.lua.execute("""
+            cfg.craft='Woodworking';cfg.query='Lauan Lumber';cfg.desynth='Hide desynth'
+            local bits, reason, bead, button, single
+            vana.game={key_items=function()assert(depth==0);return bits end}
+            local bag={free=5,slots={}}
+            local counts={}
+            for i,item in ipairs({{4098,'Wind Crystal'},{689,'Lauan Log'},{1657,'Bundling Twine'}})do
+                bag.slots[i]={id=item[1],names={item[2]},slot=i,count=12,flags=0,price=0,stack=12}
+                counts[require('filter').normalize(item[2])]=12
+            end
+            local game=package.loaded.game
+            game.inventory=function()return counts end
+            game.gather_inventory=function()return {inventory=bag,bags={}} end
+            game.craft_inventory=function()return bag end
+            -- Controllers capture their inventory providers at addon load.
+            package.loaded.CookBook=nil
+            require('CookBook')
+            cfg.craft='Woodworking';cfg.query='Lauan Lumber';cfg.desynth='Hide desynth'
+            book.recipe_header=function(r,label,show,enabled,why)
+                if r.outputs[1].count==3 then
+                    assert(show);bead=enabled;reason=why;return true,true
+                end
+                single=enabled;return false,false
+            end
+            book.craft_button=function(r,enabled)button=enabled;return true end
+            events.d3d_present();now=13;events.d3d_present()
+            assert(single and not bead and not button and reason:find('Waiting') and #sent==0)
+            local function keys(byte)return string.rep(string.char(0),248)..string.char(byte)..string.rep(string.char(0),263)end
+            bits=keys(2);events.d3d_present()
+            assert(single and not bead and not button and reason=='Missing key item: Lumberjack' and #sent==0)
+            bits=keys(4);events.d3d_present()
+            assert(bead and button and #sent==1)
+        """)
+
     def test_animation_is_bounded_and_relaxes(self):
         self.lua.execute('''
             events.d3d_present();assert(book.offsets.cooking>0)
